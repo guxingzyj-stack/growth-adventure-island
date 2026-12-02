@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.view.View
 import org.json.JSONObject
+import java.util.concurrent.Executor
 
 /** 首页静态插画只解码一次；身份与成长信息保持真实动态文字。 */
 class AdventureHomeView(ctx: Context) : View(ctx) {
@@ -11,9 +12,24 @@ class AdventureHomeView(ctx: Context) : View(ctx) {
     private fun asset(name: String, sample: Int = 1) = runCatching {
         context.assets.open("www/assets/adventure/$name").use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
     }.getOrNull()
-    private val background = asset("forest-home.webp")
-    private val logo = asset("forest-logo.webp")
-    private val spirit = asset("guide-spirit-xingya-v1.png", 2)
+    private var background: Bitmap? = null
+    private var logo: Bitmap? = null
+    private var spirit: Bitmap? = null
+
+    fun loadArtwork(worker: Executor) {
+        worker.execute {
+            val home = asset("forest-home.webp")
+            val mark = asset("forest-logo.webp")
+            val guide = asset("guide-spirit-xingya-v1.png", 2)
+            post {
+                if (!isAttachedToWindow) return@post
+                background = home
+                logo = mark
+                spirit = guide
+                invalidate()
+            }
+        }
+    }
     var snapshot: JSONObject? = null
     var activeChildId = ""
     var mission = "准备好，一起出发"

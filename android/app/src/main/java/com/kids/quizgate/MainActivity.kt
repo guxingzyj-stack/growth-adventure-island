@@ -67,7 +67,10 @@ class MainActivity : Activity() {
         for(i in 1..3)buttons[i].setOnClickListener { startActivity(Intent(this, ChildHubActivity::class.java).putExtra("page",arrayOf("growth","rewards","review")[i-1])) }
         buttons[4].setOnClickListener { returnToTV() }
         buttons[5].setOnClickListener { ParentGuard.clearNative(); ParentDialogs.verify(this) { startActivity(Intent(this, SetupActivity::class.java)) } }
-        setContentView(root); buttons[0].requestFocus(); refresh()
+        setContentView(root)
+        buttons[0].requestFocus()
+        adventure.loadArtwork(previewWorker)
+        refresh()
         handler.post { DebugConnectionImport.consume(applicationContext) }
         if (intent.getBooleanExtra(EXTRA_ASK_SCREEN, false)) handler.post { openScreenRequest() }
     }

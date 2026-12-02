@@ -1075,10 +1075,27 @@ class GateService : Service(), WebHost {
             Prefs.MODE_OVERLAY -> {
                 if (Settings.canDrawOverlays(this)) {
                     showGateOverlay()
-                    if (overlayRoot != null) {
+                    val opened = overlayRoot
+                    if (opened != null) {
                         gateOpen = true
+                        gateProbing = true
                         applyPause()
-                        noteWorked(Prefs.MODE_OVERLAY)
+                        handler.postDelayed({
+                            if (overlayRoot !== opened) return@postDelayed
+                            gateProbing = false
+                            if (!running || !screenOn || ParentGuard.nativeAllowed() || LearningVideoActivity.visible) {
+                                closeGate()
+                                return@postDelayed
+                            }
+                            if (opened.hasWindowFocus()) {
+                                noteWorked(Prefs.MODE_OVERLAY)
+                                return@postDelayed
+                            }
+                            noteFail("悬浮答题窗未取得遥控焦点，改用备用答题页")
+                            closeGate()
+                            pausePlaybackForGate()
+                            tryGatePaths(order, index + 1)
+                        }, 1800)
                         return
                     }
                 }
@@ -1404,6 +1421,7 @@ class GateService : Service(), WebHost {
 
     /** 关掉遮罩：孩子做完题就调 */
     private fun closeGate() {
+        gateProbing = false
         LearningTasks.pauseReading()
         SpeechPlayback.stop(); VoiceInput.cancel()
         /* 弹层一关，计时就该恢复（刚才答题那段时间不算看片） */
