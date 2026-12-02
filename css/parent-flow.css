@@ -33,3 +33,16 @@
 .rule-quantity h3{margin:0 0 12px;color:#315342;font-size:15px}
 .rule-quantity .pfield small{color:#4b6253;font-size:12px;line-height:1.55;font-weight:400}
 .rule-quantity .rule-round-note{background:#f1e7ce;border-radius:8px;padding:8px 10px;color:#584926;font-size:12px;margin:7px 0 9px}
+
+.guard-control{margin-top:12px}
+.guard-control .guard-switch{gap:12px;justify-content:space-between;width:100%;text-align:left}
+.guard-switch-track{
+  display:flex;align-items:center;flex:none;width:44px;height:25px;padding:3px;
+  border-radius:16px;background:#666c67;box-sizing:border-box
+}
+.guard-switch-track::after{content:"";width:19px;height:19px;border-radius:50%;background:#fff}
+.guard-switch[aria-checked="true"] .guard-switch-track{justify-content:flex-end;background:#315e47}
+.guard-control #btnGuardRecover{margin-top:8px}
+.guard-control #guardFeedback{margin:6px 0 0}
+.guard-control #guardFeedback:empty{display:none}
+.guard-control #guardFeedback.error{color:#932d29}

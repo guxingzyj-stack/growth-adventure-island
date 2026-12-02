@@ -12,7 +12,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  }const f=path.join(root,decodeURIComponent(p));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png'})[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({channel:'msedge',headless:true});const errors=[];
 const reports=[];
 async function fixture(width,legacy=false){
- const p=await browser.newPage({viewport:{width,height:844},isMobile:true}),cs={'child-1':cfg('child-1'),'child-2':cfg('child-2')},rev={'child-1':1,'child-2':1},kids=structuredClone(children),writes=[],viewers=['child-1'];let childRev=1,guard=false,failEcho=false,failAdd=false,failNextSettings=false,allowViewer=false;
+ const p=await browser.newPage({viewport:{width,height:844},isMobile:true}),cs={'child-1':cfg('child-1'),'child-2':cfg('child-2')},rev={'child-1':1,'child-2':1},kids=structuredClone(children),writes=[],viewers=['child-1'];let childRev=1,guard=false,guardRunning=false,failGuard=false,failEcho=false,failAdd=false,failNextSettings=false,allowViewer=false;
  if(legacy)cs['child-1'].gate.dailyMinutes=27;
  p.on('pageerror',error=>errors.push(error.message));p.on('dialog',d=>d.accept());
  await p.addInitScript(base=>{sessionStorage.setItem('kb_parent_connection',JSON.stringify({base}));sessionStorage.setItem('kb_parent_session',JSON.stringify({base,session:'visual-fixture'}));},base);
@@ -32,18 +32,69 @@ async function fixture(width,legacy=false){
    else if(failEcho){failEcho=false;return reply({error:'读取失败'},503);}
    return reply({config:cs[id],revision:id+':'+rev[id],childId:id});
   }
-  if(path==='/api/device-health')return reply({displayAvailable:true,webViewAvailable:true,running:guard,enabled:guard,verified:false});
-  if(path==='/api/service'){writes.push({path,body});guard=true;return reply({running:true});}
+  if(path==='/api/device-health')return reply({displayAvailable:true,webViewAvailable:true,running:guardRunning,enabled:guard,verified:false});
+  if(path==='/api/status')return reply({version:'5.59',phase:guard&&guardRunning?'counting':'stopped',running:guardRunning,enabled:guard});
+  if(path==='/api/service'){
+   writes.push({path,body,child:u.searchParams.get('child')});
+   if(failGuard)return reply({ok:false,error:'盒子拒绝了操作'});
+   guard=guardRunning=body.action==='start';
+   return reply({ok:true});
+  }
   if(path==='/api/study'&&post){writes.push({path,id,body});return reply({supported:true});}
   if(post)return reply({error:'Unexpected mutation '+path},400);
   return route.fallback();
  });
  await p.goto(base+'/parent.html');await p.waitForFunction(()=>document.body.dataset.ready==='true'&&document.querySelector('#familyChild'));await p.locator('#pTabs [data-page=setup]').click();
- return {p,cs,rev,kids,writes,viewers,setEchoFailure:()=>{failNextSettings=true;},setAddFailure:()=>{failAdd=true;}};
+ return {p,cs,rev,kids,writes,viewers,setGuardFailure(value){failGuard=value;},setGuardState(enabled,running){guard=enabled;guardRunning=running;},setEchoFailure:()=>{failNextSettings=true;},setAddFailure:()=>{failAdd=true;}};
 }
 async function openWizard(p){await p.locator('.setup-entry button').click();await p.locator('#setupChild').waitFor();}
 async function courseSteps(p){await p.locator('#setupNext').click();await p.selectOption('#setupMode','auto');await p.selectOption('#setupSubject','数学');await p.selectOption('#setupBook','f547036d-8c1a-4dca-b8ef-b148a180bac8');await p.locator('#setupBookConfirmed').check();await p.locator('#setupNext').click();await p.selectOption('#setupInterval','15');await p.selectOption('#setupMinutes','5');await p.selectOption('#setupQuestions','30');await p.locator('#setupQuestions').evaluate(el=>{if(el.tagName!=='SELECT'||Number(el.value)!==30)throw Error('30 questions must be valid');});await p.locator('#setupNext').click();}
 try{
+ {
+  const f=await fixture(390),{p}=f;
+  await p.locator('#pTabs [data-page=board]').click();
+  const toggle=p.getByRole('switch',{name:'守护总开关'});
+  const feedback=p.locator('#guardFeedback');
+  await toggle.waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'false');
+  f.setGuardFailure(true);
+  await toggle.click();
+  await feedback.filter({hasText:'盒子拒绝了操作'}).waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'false');
+  f.setGuardFailure(false);
+  await toggle.click();
+  await feedback.filter({hasText:'电视已开启守护'}).waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  p.removeAllListeners('dialog');p.once('dialog',d=>d.dismiss());
+  await toggle.click();
+  assert.equal(f.writes.length,2);
+  p.on('dialog',d=>d.accept());
+  await toggle.click();
+  await feedback.filter({hasText:'电视已暂停守护'}).waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'false');
+  f.setGuardState(true,false);
+  await p.getByRole('button',{name:'重新启动守护'}).click();
+  await feedback.filter({hasText:'电视已开启守护'}).waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  assert.equal(await p.getByRole('button',{name:'重新启动守护'}).count(),0);
+  assert.deepEqual(f.writes.map(w=>[w.path,w.body.action,w.child]),[
+   ['/api/service','start',null],['/api/service','start',null],['/api/service','stop',null],['/api/service','start',null]
+  ]);
+  reports.push('电视总开关：拒绝操作、确认取消、开启、暂停、异常恢复及全局作用范围');
+  await p.close();
+ }
+ {
+  role='viewer';
+  const f=await fixture(360),{p}=f;
+  await p.locator('#pTabs [data-page=board]').click();
+  const toggle=p.getByRole('switch',{name:'守护总开关'});
+  await toggle.waitFor();
+  assert.equal(await toggle.isDisabled(),true);
+  assert.equal(f.writes.length,0);
+  await p.close();
+  role='owner';
+  reports.push('手机只读家长可查看总开关状态');
+ }
  {
   const f=await fixture(390),{p}=f,config=f.cs['child-1'];
   Object.assign(config.profile,{subjects:['语文','数学'],unitIds:['yw-g2-s1-u1','sx-g2-s1-u2']});

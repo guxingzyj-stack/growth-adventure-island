@@ -11,6 +11,7 @@
   var bank = { QUESTIONS: [], BY_ID: {} }, bankRevision = -1;
   var epoch = 0, reloadRequested = false, saveFeedback = '', busyText = '正在读取电视数据…', recordsLoaded = false;
   var courses = [], officialBooks = [], connectionError = false;
+  var guardStatus = null;
   function learningSettings(){if(!draft.gate.learning)draft.gate.learning=D.clone(C.defaults().gate.learning);return draft.gate.learning;}
   function renderLearningCourses(){var l=learningSettings(),p=draft.profile,available=courses.filter(function(c){return c.grade===p.grade&&(!p.semester||!c.semester||c.semester===p.semester)&&p.subjects.indexOf(c.subject)>=0&&(!p.unitIds.length||c.unitIds.some(function(id){return p.unitIds.indexOf(id)>=0;}));});
     var poolIds={};C.buildPool(currentState(),bank).forEach(function(q){poolIds[q.id]=true;});
@@ -80,7 +81,9 @@
     $('#btnReset').disabled = !ready || busy || archived;
     $('#btnReset').hidden = !!(Family&&Family.actor()&&Family.actor().role!=='owner');
     $('#btnConnect').disabled = busy;
-    $('#btnGuardStart').disabled = !ready || busy || readOnly;
+    var guardDisabled = !ready || busy || readOnly || !guardStatus;
+    $('#btnGuardToggle').disabled = guardDisabled;
+    $('#btnGuardRecover').disabled = guardDisabled;
     $('#saveStatus').textContent = busy ? busyText : !ready ? '读取电视配置后可编辑。' :
       saveFeedback || (dirty ? '有未保存修改，电视仍使用上次保存的设置。' : demo ? '本机演示设置已保存。' : '已读取电视当前配置。');
     if(readOnly&&ready)$('#saveStatus').textContent='当前家长账号仅可查看，管理权限由主管理员设置。';
@@ -179,13 +182,19 @@
       '来自电视的学习记录 · ' + new Date().toLocaleTimeString() + ' 更新。' : '尚未读取电视记录。';
   }
   function showStatus(s) {
+    var known = typeof s.enabled === 'boolean' && typeof s.running === 'boolean';
+    guardStatus = known ? { enabled: s.enabled, running: s.running } : null;
     var names = { counting: '正在计时', answering: '正在答题', learning:'学习任务中', stopped: '闸门未运行', standby: '屏幕待机', paused: '计时暂停' };
-    $('#gatePhase').textContent = demo ? '本机演示' : (names[s.phase] || '状态未知')+(s.childName?' · '+s.childName:'');
+    var phase = known && !s.enabled ? '守护已暂停' : known && !s.running ? '守护待恢复' : names[s.phase] || '状态未知';
+    $('#gatePhase').textContent = demo ? '本机演示' : phase + (s.childName && s.phase !== 'stopped' ? ' · ' + s.childName : '');
     var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前学习任务':s.phase==='answering'?'当前练习进度':'下次任务倒计时';
     $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选择本次任务') : s.phase === 'answering' ? '第 ' + ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + ' 题' :
       s.phase === 'counting' ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
     $('#verInfo').textContent = '盒子程序 ' + (s.version || '—') + ' · 核心 ' + C.CORE_VER;
-    $('#btnGuardStart').hidden = s.phase !== 'stopped' || demo;
+    $('#guardControl').hidden = demo || !known;
+    $('#btnGuardToggle').setAttribute('aria-checked', String(known && s.enabled));
+    $('#btnGuardRecover').hidden = !known || !s.enabled || s.running;
+    updateControls();
   }
   function adopt(snapshot) {
     if (!snapshot || !snapshot.config || !snapshot.revision) throw new Error('盒子返回的设置不完整。');
@@ -228,6 +237,7 @@
       if (requestEpoch !== epoch) return;
       $('#connectionStatus').textContent = '连接中断：' + e.message;
       $('#gatePhase').textContent = '离线 · 上次数据'; $('#nextGate').textContent = '—';
+      guardStatus = null; updateControls();
       message('暂未读到电视数据，已保留上次数据和未保存修改。' + errorText(e), true);
       connectionError = true;
     }).then(function () { polling = false; if (reloadRequested) { reloadRequested = false; return readAll(true); } });
@@ -241,7 +251,7 @@
       if (!/^https?:$/.test(u.protocol) || u.username || u.password) throw new Error();
       base = u.origin; token = $('#boxToken').value.trim() || u.searchParams.get('t') || new URLSearchParams(u.hash.slice(1)).get('pair') || '';
     } catch (_) { message('请填写盒子首页显示的 HTTP 地址。', true); return; }
-    var mine = ++epoch; ready = false; recordsLoaded = false; busyText = '正在读取电视数据…'; busy = true; updateControls();
+    var mine = ++epoch; ready = false; recordsLoaded = false; guardStatus = null; guardFeedback(''); busyText = '正在读取电视数据…'; busy = true; updateControls();
     $('#connectionStatus').textContent = '请使用家长管理密码登录'; message('');
     $('#connectionPanel').open = false;
     (Auth ? Auth.ensure({base:base,token:token}) : Promise.reject(new Error('家长登录组件未加载，请刷新页面。'))).then(function () {
@@ -304,6 +314,49 @@
     busyText = '正在处理操作…'; busy = true; updateControls(); message('');
     request(path, body || {}).then(function () { message(label); }).catch(function (e) { message('操作失败：' + e.message, true); })
       .then(function () { busy = false; updateControls(); return readAll(false); });
+  }
+  function guardFeedback(text, isError) {
+    var el = $('#guardFeedback');
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+  }
+  async function changeGuard(enable) {
+    var actor = Auth && Auth.actor();
+    if (!ready || busy || demo || !guardStatus || !actor || actor.role === 'viewer') return;
+    if (!enable && !window.confirm('暂停整台电视的守护？暂停期间不会计时或自动出题，已有任务和学习进度会保留。')) return;
+    var mine = ++epoch;
+    busyText = enable ? '正在开启守护…' : '正在暂停守护…';
+    busy = true;
+    guardFeedback(busyText);
+    updateControls();
+    try {
+      var result = await request('/api/service', { action: enable ? 'start' : 'stop' });
+      if (result.ok !== true) throw new Error([result.error, result.hint].filter(Boolean).join('。') || '电视未接受操作。');
+      for (var attempt = 0; attempt < 5; attempt++) {
+        var status = await request('/api/status');
+        if (mine !== epoch) return;
+        showStatus(status);
+        if (status.enabled === enable && status.running === enable) {
+          guardFeedback(enable ? '电视已开启守护。' : '电视已暂停守护。');
+          return;
+        }
+        if (attempt < 4) await new Promise(function (resolve) { setTimeout(resolve, 500); });
+      }
+      throw new Error('电视暂未确认操作结果。');
+    } catch (error) {
+      if (mine === epoch) {
+        guardFeedback(error.message, true);
+        try {
+          var latest = await request('/api/status');
+          if (mine === epoch) showStatus(latest);
+        } catch (_) {
+          if (mine === epoch) { guardStatus = null; $('#gatePhase').textContent = '状态待确认'; }
+        }
+      }
+    } finally {
+      busy = false;
+      updateControls();
+    }
   }
   function bind() {
     window.addEventListener('kb-study-changed',function(){if(!dirty&&!busy)$('#btnReload').click();});
@@ -371,7 +424,8 @@
     window.addEventListener('kb-child-change',function(){ready=false;recordsLoaded=false;connect();});
     window.addEventListener('kb-family-updated',updateControls);
     $('#btnForce').addEventListener('click', function () { action('/api/force', '盒子已接受弹题请求；待其显示题页。'); });
-    $('#btnGuardStart').addEventListener('click', function () { action('/api/service','已请求开启守护，正在读取电视状态。',{action:'start'}); });
+    $('#btnGuardToggle').addEventListener('click', function () { if (guardStatus) changeGuard(!guardStatus.enabled); });
+    $('#btnGuardRecover').addEventListener('click', function () { changeGuard(true); });
     var armed = false;
     $('#btnReset').addEventListener('click', function () {
       if (!ready || busy) return;

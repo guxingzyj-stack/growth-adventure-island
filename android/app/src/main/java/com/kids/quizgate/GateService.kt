@@ -523,6 +523,10 @@ class GateService : Service(), WebHost {
         backgroundGuard = null
         status?.close()
         status = null
+        if (!Prefs.app(this).getBoolean(Prefs.P_ENABLED, false)) {
+            GateActivity.dismissAutomatic()
+            QuizDreamService.dismiss()
+        }
         closeGate()
         releasePlaybackFocus()
         /* ⚠️ 这里**不要**停局域网服务：

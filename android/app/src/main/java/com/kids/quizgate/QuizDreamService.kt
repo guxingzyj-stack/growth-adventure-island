@@ -40,6 +40,10 @@ class QuizDreamService : DreamService(), WebHost {
     }
 
     override fun onAttachedToWindow() {
+        if (!Prefs.app(this).getBoolean(Prefs.P_ENABLED, false)) {
+            closeNow()
+            return
+        }
         /* 允许触摸和遥控器操作，不然孩子按不动 */
         setInteractive(true)
         /* 铺满整块屏幕，别在四周留一圈空隙 */
@@ -69,6 +73,7 @@ class QuizDreamService : DreamService(), WebHost {
         setContentView(root)
         web = w
         QuizRemote.attach(w)
+        active = this
         running = true
 
         w.loadUrl(GateService.ASSET_ROOT + "gate.html?build=1")
@@ -103,6 +108,7 @@ class QuizDreamService : DreamService(), WebHost {
 
     override fun onDetachedFromWindow() {
         SpeechPlayback.stop(); VoiceInput.cancel()
+        if (active === this) active = null
         running = false
         try {
             QuizRemote.detach(web)
@@ -113,6 +119,10 @@ class QuizDreamService : DreamService(), WebHost {
     }
 
     companion object {
+        private var active: QuizDreamService? = null
+
+        fun dismiss() { active?.closeNow() }
+
         /**
          * 屏保是不是正开着。
          *

@@ -311,6 +311,13 @@ class GateActivity : Activity(), WebHost {
         fun isResumed(): Boolean = live?.let { it.learningResumed && !it.isFinishing } == true
         fun refreshCurrent(){live?.let{activity->activity.main.post{activity.refreshTask()}}}
         fun releaseForCourse(){live?.let{activity->if(!activity.learningResumed)activity.releasePage()}}
+        fun dismissAutomatic() {
+            val activity = live ?: return
+            if (!activity.isPlayMode && !activity.isFinishing) {
+                activity.releaseService()
+                activity.closeNow()
+            }
+        }
         /** 服务用这个 extra 让已经开着的备用弹层自己关掉 */
         const val EXTRA_CLOSE = "close"
 
