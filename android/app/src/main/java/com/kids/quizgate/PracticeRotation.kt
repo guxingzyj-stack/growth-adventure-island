@@ -25,20 +25,29 @@ object PracticeRotation {
         }
         list
     }.distinctBy{key(it)}
-    fun history(ctx:Context,child:String):List<QuestionRotation.Item>{
-        val sp=Prefs.tv(ctx);val progress=Kv.readTv(sp,child).getJSONObject("progress");val app=sp.getString(FamilyStore.key(child,Prefs.APP_KEY),null)?.let{JSONObject(it)};val done=app?.optJSONObject("done")
+    fun history(
+        ctx: Context,
+        child: String,
+        progress: JSONObject = Kv.readTv(Prefs.tv(ctx), child).getJSONObject("progress"),
+        catalog: JSONObject = BankStore.catalog(ctx)
+    ): List<QuestionRotation.Item> {
+        val sp=Prefs.tv(ctx);val app=sp.getString(FamilyStore.key(child,Prefs.APP_KEY),null)?.let{JSONObject(it)};val done=app?.optJSONObject("done")
         fun item(q:JSONObject):QuestionRotation.Item{val id=q.getString("id");val p=progress.optJSONObject(id) ?: JSONObject();val d=done?.optJSONObject(id);val right=maxOf(p.optInt("right"),d?.optInt("r") ?: 0);val wrong=maxOf(p.optInt("wrong"),d?.optInt("w") ?: 0);return QuestionRotation.Item(id,key(q),family(q),maxOf(p.optInt("seen"),right+wrong),right,wrong,p.optLong("last"),q.optDouble("difficulty",3.0))}
         // Only resolve identities for practiced IDs. Hashing the entire bank on every TV click is unnecessary.
-        val bank=BankStore.catalog(ctx).getJSONArray("questions");val history=(0 until bank.length()).asSequence().map{bank.getJSONObject(it)}.filter{progress.has(it.getString("id"))||done?.has(it.getString("id"))==true}.map{item(it)}.toMutableList()
+        val bank=catalog.getJSONArray("questions");val history=(0 until bank.length()).asSequence().map{bank.getJSONObject(it)}.filter{progress.has(it.getString("id"))||done?.has(it.getString("id"))==true}.map{item(it)}.toMutableList()
         for(id in progress.keys()){val p=progress.getJSONObject(id);if(p.has("contentKey"))history.add(QuestionRotation.Item(id,p.getString("contentKey"),p.optString("familyKey",p.getString("contentKey")),p.optInt("seen"),p.optInt("right"),p.optInt("wrong"),p.optLong("last"),3.0))}
         return history
     }
-    fun choose(ctx:Context,child:String,candidates:List<JSONObject>,count:Int,review:Boolean=false,history:List<QuestionRotation.Item> = history(ctx,child),excluded:List<JSONObject> = emptyList()):Pair<List<JSONObject>,String>{
-        val sp=Prefs.tv(ctx);val progress=Kv.readTv(sp,child).getJSONObject("progress")
+    data class SelectionSnapshot(val progress: JSONObject, val difficulty: Double, val now: Long)
+
+    fun choose(ctx:Context,child:String,candidates:List<JSONObject>,count:Int,review:Boolean=false,history:List<QuestionRotation.Item> = history(ctx,child),excluded:List<JSONObject> = emptyList(),snapshot:SelectionSnapshot? = null):Pair<List<JSONObject>,String>{
+        val progress=snapshot?.progress ?: Kv.readTv(Prefs.tv(ctx),child).getJSONObject("progress")
         val usedKeys=excluded.map{key(it)}.toSet();val usedFamilies=excluded.map{family(it)}.toSet()
         val eligible=candidates.filter{key(it) !in usedKeys&&family(it) !in usedFamilies}
         val items=eligible.map{q->val p=progress.optJSONObject(q.getString("id")) ?: JSONObject();QuestionRotation.Item(q.getString("id"),key(q),family(q),p.optInt("seen"),p.optInt("right"),p.optInt("wrong"),p.optLong("last"),q.optDouble("difficulty",3.0))}
-        val selected=QuestionRotation.select(items,history,count,System.currentTimeMillis(),Kv.readCfg(sp,child).getJSONObject("adaptive").optDouble("currentDifficulty",3.0),review)
+        val difficulty = snapshot?.difficulty ?: Kv.readCfg(Prefs.tv(ctx), child)
+            .getJSONObject("adaptive").optDouble("currentDifficulty", 3.0)
+        val selected=QuestionRotation.select(items,history,count,snapshot?.now ?: System.currentTimeMillis(),difficulty,review)
         val byId=candidates.associateBy{it.getString("id")};val notice=when{selected.isEmpty()->"本课题目正在轮换休息，暂不重复刚练过的题。可以换个任务，或稍后再来。";selected.size<count->"本轮先练${selected.size}道不同题组的题，暂不重复近期题。";review->"间隔复习任务：换题检查，原题至少间隔24小时。";selected.any{it.seen>0}->"本轮包含已到间隔的复习题。";else->""}
         return selected.map{byId.getValue(it.id)} to notice
     }

@@ -215,6 +215,9 @@
       tutorSpeakPoll: function (id) { return raw.tutorSpeakPoll(id); },
       tutorStopSpeaking: function () { if(typeof raw.tutorStopSpeaking==='function')raw.tutorStopSpeaking(); },
       rewardBonus: function (id) { return typeof raw.rewardBonus === 'function' ? raw.rewardBonus(id) : 0; },
+      learningPreparationVersion: function () {
+        return typeof raw.learningPreparationVersion === 'function' ? raw.learningPreparationVersion() : null;
+      },
       learningSnapshot: function (id) { return typeof raw.learningSnapshot === 'function' ? raw.learningSnapshot(id) : '{"error":"请更新电视应用"}'; },
       learningVisible: function () { return typeof raw.learningVisible === 'function' && raw.learningVisible(); },
       learningVideo: function (childId, taskId) { return raw.learningVideo(childId, taskId); },

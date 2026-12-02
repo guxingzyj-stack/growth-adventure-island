@@ -86,10 +86,17 @@ object AdaptiveStudy {
     }
     fun retryPreparation(ctx:Context,id:String):JSONObject{require(settings(ctx,id).optBoolean("enabled")&&settings(ctx,id).optBoolean("automatic")){"请先开启课程自动学练"};kick(ctx,id,true);return summary(ctx,id)}
     private fun kick(ctx:Context,id:String,retry:Boolean=false){if(!settings(ctx,id).optBoolean("automatic"))return;val cs=scopeCourses(ctx,id);val st=state(root(ctx),id,scopeId(cs),cs);val unknown=StudyModel.diagnosticCourses(st,cs);for(c in unknown.take(3))PrimaryPractice.ensure(ctx,c,retry)}
-    private fun questions(ctx:Context,id:String,course:JSONObject):List<JSONObject>{
-        val bank=BankStore.catalog(ctx);val profile=Kv.readCfg(Prefs.tv(ctx),id).getJSONObject("profile")
+    private fun questions(
+        ctx: Context,
+        id: String,
+        course: JSONObject,
+        bank: JSONObject = BankStore.catalog(ctx),
+        profile: JSONObject = Kv.readCfg(Prefs.tv(ctx), id).getJSONObject("profile")
+    ): List<JSONObject> {
         val base=CoursePracticeStore.pool(ctx,course,bank,profile).filter{it.getString("type")=="choice"}
-        val contextual=base.map{original->val q=JSONObject(original.toString());q.put("studyKp",course.getJSONArray("kpIds").getString(0));val effective=if(course.optBoolean("primarySource"))PrimaryPractice.enrich(ctx,JSONObject(course.toString()))else course;val mapping=effective.optJSONObject("questionCapabilities")?.optJSONObject(q.getString("id"));q.put("studyCapabilities",LessonCoverage.capabilities(q,mapping,"main"));q.optJSONObject("variant")?.let{v->v.put("studyCapabilities",LessonCoverage.capabilities(JSONObject(v.toString()).put("type",q.getString("type")),mapping,"variant"))};q}
+        if (base.isEmpty()) return emptyList()
+        val effective = if (course.optBoolean("primarySource")) PrimaryPractice.enrich(ctx,JSONObject(course.toString())) else course
+        val contextual=base.map{original->val q=JSONObject(original.toString());q.put("studyKp",course.getJSONArray("kpIds").getString(0));val mapping=effective.optJSONObject("questionCapabilities")?.optJSONObject(q.getString("id"));q.put("studyCapabilities",LessonCoverage.capabilities(q,mapping,"main"));q.optJSONObject("variant")?.let{v->v.put("studyCapabilities",LessonCoverage.capabilities(JSONObject(v.toString()).put("type",q.getString("type")),mapping,"variant"))};q}
         return PracticeRotation.expand(contextual)
     }
     fun rotationCoverage(ctx:Context,id:String):JSONObject{
@@ -97,15 +104,32 @@ object AdaptiveStudy {
         return JSONObject().put("courses",entries.size).put("targetPerBatch",need).put("lowDiversityCount",entries.count{it.getInt("families")<need}).put("examples",JSONArray(entries.filter{it.getInt("families")<need}.take(5)))
     }
     /** Legacy content timestamps have no family evidence: never assign another lesson's family to them. */
-    private fun rotationHistory(ctx:Context,id:String,s:JSONObject):List<QuestionRotation.Item>{
+    private fun rotationHistory(
+        ctx: Context,
+        id: String,
+        s: JSONObject,
+        progress: JSONObject = Kv.readTv(Prefs.tv(ctx), id).getJSONObject("progress"),
+        bank: JSONObject = BankStore.catalog(ctx)
+    ): List<QuestionRotation.Item> {
         val used=s.getJSONObject("used")
-        return PracticeRotation.history(ctx,id)+used.keys().asSequence().map{key->QuestionRotation.Item("legacy-"+key,key,key,1,0,0,used.optLong(key),3.0)}.toList()
+        return PracticeRotation.history(ctx,id,progress,bank)+used.keys().asSequence().map{key->QuestionRotation.Item("legacy-"+key,key,key,1,0,0,used.optLong(key),3.0)}.toList()
     }
     /** Only inspect alternatives when a recommendation has no eligible question; do not change scope. */
     private fun rotationPlan(ctx:Context,id:String,s:JSONObject,courses:List<JSONObject>,now:Long):JSONArray{
         val plan=StudyModel.plan(s,courses,now);if(plan.length()==0)return plan
-        val history=rotationHistory(ctx,id,s);val availability=mutableMapOf<String,Boolean>()
-        fun ready(c:JSONObject,review:Boolean=false)=availability.getOrPut(c.getString("id")+":"+review){PracticeRotation.choose(ctx,id,questions(ctx,id,c),1,review,history).first.isNotEmpty()}
+        val bank = BankStore.catalog(ctx)
+        val cfg = Kv.readCfg(Prefs.tv(ctx), id)
+        val profile = cfg.getJSONObject("profile")
+        val progress = Kv.readTv(Prefs.tv(ctx), id).getJSONObject("progress")
+        val selection = PracticeRotation.SelectionSnapshot(
+            progress, cfg.getJSONObject("adaptive").optDouble("currentDifficulty", 3.0), now
+        )
+        val history = rotationHistory(ctx, id, s, progress, bank)
+        val availability=mutableMapOf<String,Boolean>()
+        fun ready(c:JSONObject,review:Boolean=false)=availability.getOrPut(c.getString("id")+":"+review){
+            val candidates = questions(ctx, id, c, bank, profile)
+            PracticeRotation.choose(ctx, id, candidates, 1, review, history, snapshot = selection).first.isNotEmpty()
+        }
         val targets=StudyModel.diagnosticCourses(s,courses)
         val blocked=rows(plan).any{rec->if(rec.optString("kind")=="diagnostic")targets.none{ready(it)}else courses.firstOrNull{it.getString("id")==rec.optString("courseId")}?.let{!ready(it,rec.optString("kind")=="review")} ?: false}
         if(!blocked)return plan

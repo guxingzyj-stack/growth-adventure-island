@@ -92,6 +92,7 @@ class WebBridge(private val host: WebHost) {
     }
 
     @JavascriptInterface fun rewardBonus(childId: String): Int = RewardStore.bonus(host.prefs, childId)
+    @JavascriptInterface fun learningPreparationVersion(): String = PrimaryPractice.version()
     @JavascriptInterface fun learningSnapshot(childId: String): String = try {
         LearningTasks.resumeSelection(host as Context, childId)
         LearningTasks.snapshot(host as Context, childId).toString()

@@ -12,13 +12,15 @@ import java.util.concurrent.Executors
 /** TV-side, source-bound preparation. Network work never runs on a UI or settings lock. */
 internal object PrimaryPractice {
     private val worker=Executors.newSingleThreadExecutor()
+    private val preparationVersion = java.util.concurrent.atomic.AtomicLong()
+    fun version(): String = preparationVersion.get().toString()
     private val active=java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
     private val states=java.util.concurrent.ConcurrentHashMap<String,JSONObject>()
     private val packs=object:LinkedHashMap<String,JSONObject>(6,.75f,true){override fun removeEldestEntry(e:MutableMap.MutableEntry<String,JSONObject>?)=size>6}
     private fun id(c:JSONObject)=c.getString("id")+":g"+c.getInt("grade")
     private fun file(ctx:Context,c:JSONObject):AtomicFile{val k=MessageDigest.getInstance("SHA-256").digest(id(c).toByteArray()).joinToString(""){"%02x".format(it)};return AtomicFile(File(ctx.filesDir,"primary-practice/$k.json").apply{parentFile?.mkdirs()})}
     @Synchronized private fun read(ctx:Context,c:JSONObject):JSONObject{packs[id(c)]?.let{return it};val f=file(ctx,c);val p=runCatching{JSONObject(String(f.readFully(),Charsets.UTF_8))}.getOrNull() ?: JSONObject().put("state","new").put("questions",JSONArray());packs[id(c)]=p;return p}
-    @Synchronized private fun write(ctx:Context,c:JSONObject,p:JSONObject){val f=file(ctx,c);val s=f.startWrite();try{s.write(p.toString().toByteArray());f.finishWrite(s)}catch(e:Exception){f.failWrite(s);throw e};packs[id(c)]=p;states.remove(id(c))}
+    @Synchronized private fun write(ctx:Context,c:JSONObject,p:JSONObject){val f=file(ctx,c);val s=f.startWrite();try{s.write(p.toString().toByteArray());f.finishWrite(s)}catch(e:Exception){f.failWrite(s);throw e};packs[id(c)]=p;states.remove(id(c));preparationVersion.incrementAndGet()}
     fun status(ctx:Context,c:JSONObject):JSONObject{states[id(c)]?.let{return JSONObject(it.toString())};val p=read(ctx,c);val state=if(p.optString("sourceDigest").isNotBlank()&&p.optString("sourceDigest")!=c.optString("sourceDigest"))"outdated" else if(p.optString("state") in listOf("queued","preparing")&&id(c) !in active)"interrupted" else p.optString("state","new");val result=JSONObject().put("state",state).put("message",if(state=="interrupted")"上次准备已中断，请重新准备本段" else if(state=="outdated")"课程依据已更新，请重新准备配套题" else p.optString("message")).put("questions",if(state=="ready")p.getJSONArray("questions").length()else 0);states[id(c)]=result;return JSONObject(result.toString())}
     fun questions(ctx:Context,c:JSONObject):List<JSONObject>{if(status(ctx,c).optString("state")!="ready")return emptyList();return StudyModel.rows(read(ctx,c).getJSONArray("questions"))}
     fun enrich(ctx:Context,c:JSONObject):JSONObject {val state=status(ctx,c);c.put("preparation",state);if(state.optString("state")=="ready"){val p=read(ctx,c);c.put("questionCapabilities",p.getJSONObject("questionCapabilities")).put("questionIds",p.getJSONArray("questionIds"))};return c}

@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var A = window.KBAndroid, C = window.KBTVCore, root, env, snapshot, timer, courseId, mode, lastTaskId, optionsOpen=false, paused = true;
+  var planPreparationVersion = null, planRefreshAt = 0;
   var labels = {learn:'只学习',practice:'只练习',both:'先学后练'};
   var modeMarks = {learn:'▶',practice:'✎',both:'★'};
   var taskActions = ['pulse', 'pause', 'studyPulse', 'studyAnswer', 'studyNext', 'studyHint', 'studyDiagnose', 'studyStart', 'studyRetry'];
@@ -11,7 +12,28 @@
     if(value.error) throw Error(value.error); snapshot = value.partial?Object.assign({},snapshot,value):value;delete snapshot.partial;return snapshot;
   }
   function openChosenVideo(action){var f=snapshot.task&&snapshot.task.flow;if(['choose','studyStart'].indexOf(action)>=0&&f&&f.stage==='learning'&&f.mode==='learn'&&f.course&&f.course.webResource){var d=JSON.parse(A.learningVideo(env.childId,f.id));if(d.error)throw Error(d.error);}}
-  function read() { var d = JSON.parse(A.learningSnapshot(env.childId)); if(d.error)throw Error(d.error); snapshot=d; }
+  function preparationVersion() {
+    return typeof A.learningPreparationVersion === 'function' ? A.learningPreparationVersion() : null;
+  }
+  function read() {
+    var versionBeforeRead = preparationVersion();
+    var d = JSON.parse(A.learningSnapshot(env.childId));
+    if (d.error) throw Error(d.error);
+    snapshot = d;
+    planPreparationVersion = versionBeforeRead;
+    planRefreshAt = Date.now() + 60000;
+  }
+  function planView() {
+    var study = snapshot.study;
+    return JSON.stringify([study.plan, study.preparing, study.preparation, study.preparationError]);
+  }
+  function pollPlan() {
+    // Recheck occasionally for manual course edits or a rotation window ending.
+    if (preparationVersion() === planPreparationVersion && Date.now() < planRefreshAt) return;
+    var before = planView();
+    read();
+    if (before !== planView()) render();
+  }
   function buttons() { return [].slice.call(root.querySelectorAll('button:not([disabled])')).filter(function(b){return !b.closest('[hidden]');}); }
   function focus() { var f=snapshot.task&&snapshot.task.flow;var b=(f&&f.study&&f.mode==='both'&&f.stage==='learning'?root.querySelector('#learningVideoStart'):null)||root.querySelector('#learningDone:not([disabled])')||buttons()[0]; if(b)b.focus(); }
   function error(e) { var el=root.querySelector('.learning-message'); if(el)el.textContent=e.message; }
@@ -81,7 +103,7 @@
 
   function stop(){clearInterval(timer);timer=null;paused=true;if(window.KBTutor)window.KBTutor.clear();}
   function start(options){env=options;root=document.getElementById('learningScreen');mode='';courseId='';lastTaskId='';optionsOpen=false;paused=true;try{read();if(!snapshot.task)call('prepare');render();}catch(e){shell('暂时无法准备任务');error(e);return;}
-    timer=setInterval(function(){try{var f=snapshot.task&&snapshot.task.flow;if(f&&f.stage==='learning'){var active=typeof A.learningVisible==='function'?A.learningVisible():(!document.hidden&&document.hasFocus());if(active){call('pulse');paused=false;updateClock();}else if(!paused){call('pause');paused=true;}}else if(f&&f.stage==='studyQuiz'){call('studyPulse');if(window.KBStudyUI)window.KBStudyUI.budget(root,snapshot,function(){call('studyBudgetFinish');render();});}else if(f&&f.stage==='studyPlan'&&snapshot.study&&(snapshot.study.preparing||snapshot.study.preparationError)&&!(snapshot.study.plan||[]).length){var before=JSON.stringify([snapshot.study.plan,snapshot.study.preparation,snapshot.study.preparationError]);read();var after=JSON.stringify([snapshot.study.plan,snapshot.study.preparation,snapshot.study.preparationError]);if(before!==after)render();}else if(f&&f.stage==='selecting'){read();if(snapshot.task&&snapshot.task.flow.stage!=='selecting')render();}}catch(e){error(e);}},2000);
+    timer=setInterval(function(){try{var f=snapshot.task&&snapshot.task.flow;if(f&&f.stage==='learning'){var active=typeof A.learningVisible==='function'?A.learningVisible():(!document.hidden&&document.hasFocus());if(active){call('pulse');paused=false;updateClock();}else if(!paused){call('pause');paused=true;}}else if(f&&f.stage==='studyQuiz'){call('studyPulse');if(window.KBStudyUI)window.KBStudyUI.budget(root,snapshot,function(){call('studyBudgetFinish');render();});}else if(f&&f.stage==='studyPlan'&&snapshot.study&&(snapshot.study.preparing||snapshot.study.preparationError)&&!(snapshot.study.plan||[]).length){if (!document.hidden) pollPlan();}else if(f&&f.stage==='selecting'){read();if(snapshot.task&&snapshot.task.flow.stage!=='selecting')render();}}catch(e){error(e);}},2000);
   }
   document.addEventListener('visibilitychange',function(){if(root&&!root.hidden&&document.hidden&&snapshot.task&&snapshot.task.flow.stage==='learning'){try{call('pause');paused=true;}catch(_) {}}});
   document.addEventListener('keydown',function(e){if(!root||root.hidden)return;var tutor=window.KBTutor,open=tutor&&tutor.isOpen();if(open&&e.key==='Escape'){e.preventDefault();tutor.close();return;}if(open&&document.activeElement&&document.activeElement.id==='tutorInput')return;var list=open?tutor.focusables():buttons(),i=list.indexOf(document.activeElement);if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key)>=0){e.preventDefault();if(window.KBChildFocus)window.KBChildFocus.move(list,e.key);else{var d=e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1;if(list.length)list[(i+d+list.length)%list.length].focus();}}else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(document.activeElement&&document.activeElement.click)document.activeElement.click();}else if(e.key==='Escape'){e.preventDefault();var help=root.querySelector('#studyHelpChoices:not([hidden])');if(help){help.hidden=true;var b=root.querySelector('#studyHelp');b.setAttribute('aria-expanded','false');b.focus();}else if(optionsOpen&&root.querySelector('#learningOptions')){optionsOpen=false;root.querySelector('#learningChoices').hidden=true;var b=root.querySelector('#learningOptions');b.setAttribute('aria-expanded','false');b.focus();}}},true);
