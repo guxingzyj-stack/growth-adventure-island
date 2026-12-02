@@ -153,7 +153,13 @@ object AdaptiveStudy {
     }
     private fun addQuestion(ctx:Context,id:String,task:JSONObject,course:JSONObject,s:JSONObject):Boolean{
         val q=chooseQuestion(ctx,id,task,course,s) ?: return false;val key=PracticeRotation.key(q)
-        task.getJSONObject("studyUsed").put(key,true);task.getJSONArray("questionIds").put(q.getString("id"));task.getJSONObject("questionSnapshot").put(q.getString("id"),q)
+        val ids = task.getJSONArray("questionIds")
+        val snapshots = task.getJSONObject("questionSnapshot")
+        val previous = (0 until ids.length()).map { snapshots.getJSONObject(ids.getString(it)) }
+        val snapshot = StudyOptionOrder.arrange(q, previous)
+        task.getJSONObject("studyUsed").put(key, true)
+        ids.put(q.getString("id"))
+        snapshots.put(q.getString("id"), snapshot)
         return true
     }
     private fun startQuiz(ctx:Context,id:String,task:JSONObject,s:JSONObject,diagnostic:Boolean){
