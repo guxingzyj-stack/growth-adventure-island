@@ -43,6 +43,6 @@
 .guard-switch-track::after{content:"";width:19px;height:19px;border-radius:50%;background:#fff}
 .guard-switch[aria-checked="true"] .guard-switch-track{justify-content:flex-end;background:#315e47}
 .guard-control #btnGuardRecover{margin-top:8px}
-.guard-control #guardFeedback{margin:6px 0 0}
-.guard-control #guardFeedback:empty{display:none}
+.guard-control #guardStatusNote,.guard-control #guardFeedback{margin:6px 0 0}
+.guard-control #guardStatusNote:empty,.guard-control #guardFeedback:empty{display:none}
 .guard-control #guardFeedback.error{color:#932d29}

@@ -52,10 +52,15 @@ async function courseSteps(p){await p.locator('#setupNext').click();await p.sele
 try{
  {
   const f=await fixture(390),{p}=f;
-  await p.locator('#pTabs [data-page=board]').click();
   const toggle=p.getByRole('switch',{name:'守护总开关'});
   const feedback=p.locator('#guardFeedback');
-  await toggle.waitFor();
+  await p.reload();
+  await p.waitForFunction(()=>document.body.dataset.ready==='true'&&document.body.dataset.page==='setup'&&!document.querySelector('#btnGuardToggle').disabled);
+  assert.equal(await toggle.isVisible(),true,'从上次停留的规则页重新进入，仍应看到电视守护总开关');
+  const bounds=await toggle.boundingBox();
+  assert.ok(bounds.y>=0&&bounds.y+bounds.height<844,'规则页首屏应显示总开关');
+  await p.locator('#pTabs [data-page=board]').click();
+  assert.equal(await toggle.isVisible(),true);
   assert.equal(await toggle.getAttribute('aria-checked'),'false');
   f.setGuardFailure(true);
   await toggle.click();
@@ -80,7 +85,15 @@ try{
   assert.deepEqual(f.writes.map(w=>[w.path,w.body.action,w.child]),[
    ['/api/service','start',null],['/api/service','start',null],['/api/service','stop',null],['/api/service','start',null]
   ]);
-  reports.push('电视总开关：拒绝操作、确认取消、开启、暂停、异常恢复及全局作用范围');
+  await p.route('**/api/status',route=>route.fulfill({status:503,json:{error:'电视状态暂不可用'}}));
+  await p.reload();
+  await p.locator('#guardStatusNote').filter({hasText:'暂未读到电视守护状态'}).waitFor();
+  assert.equal(await toggle.isVisible(),true);
+  assert.equal(await toggle.isDisabled(),true);
+  await p.unroute('**/api/status');
+  await p.waitForFunction(()=>!document.querySelector('#btnGuardToggle').disabled);
+  assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  reports.push('电视总开关：规则页重新登录后首屏可见、概况页可见、拒绝操作、确认取消、开启、暂停、异常恢复及全局作用范围');
   await p.close();
  }
  {

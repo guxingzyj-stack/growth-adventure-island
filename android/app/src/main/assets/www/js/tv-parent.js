@@ -82,8 +82,13 @@
     $('#btnReset').hidden = !!(Family&&Family.actor()&&Family.actor().role!=='owner');
     $('#btnConnect').disabled = busy;
     var guardDisabled = !ready || busy || readOnly || !guardStatus;
+    $('#guardControl').hidden = demo;
     $('#btnGuardToggle').disabled = guardDisabled;
+    $('#btnGuardToggle').setAttribute('aria-checked', String(!!(guardStatus && guardStatus.enabled)));
     $('#btnGuardRecover').disabled = guardDisabled;
+    $('#btnGuardRecover').hidden = !guardStatus || !guardStatus.enabled || guardStatus.running;
+    $('#guardStatusNote').textContent = !guardStatus ? (busy ? '正在读取守护状态…' : '暂未读到电视守护状态，连接恢复后可操作。') :
+      readOnly ? '当前账号仅可查看守护状态。' : '';
     $('#saveStatus').textContent = busy ? busyText : !ready ? '读取电视配置后可编辑。' :
       saveFeedback || (dirty ? '有未保存修改，电视仍使用上次保存的设置。' : demo ? '本机演示设置已保存。' : '已读取电视当前配置。');
     if(readOnly&&ready)$('#saveStatus').textContent='当前家长账号仅可查看，管理权限由主管理员设置。';
@@ -191,9 +196,6 @@
     $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选择本次任务') : s.phase === 'answering' ? '第 ' + ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + ' 题' :
       s.phase === 'counting' ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
     $('#verInfo').textContent = '盒子程序 ' + (s.version || '—') + ' · 核心 ' + C.CORE_VER;
-    $('#guardControl').hidden = demo || !known;
-    $('#btnGuardToggle').setAttribute('aria-checked', String(known && s.enabled));
-    $('#btnGuardRecover').hidden = !known || !s.enabled || s.running;
     updateControls();
   }
   function adopt(snapshot) {
@@ -440,6 +442,7 @@
     fetch('data/official-catalog.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){officialBooks=d.books||[];renderLearningCourses();}).catch(function(){});
     fetch('data/courses.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(d){courses=d.courses||[];renderLearningCourses();}).catch(function(){ $('#cfgLearningCourses').innerHTML='<p class="pnote">课程清单暂未加载，请刷新页面；原练习规则仍可使用。</p>'; });
     if (demo) {
+      $('#deviceSummary').dataset.page = 'board';
       state = C.load(); records = { daily: state.daily, progress: state.progress, gateState: state.gateState, app: C.appState() }; recordsLoaded = true;
       saved = D.editable(state); draft = D.clone(saved); ready = true;
       $('#demoNotice').hidden = false; $('#connectionStatus').textContent = '本机演示，未连接盒子';
