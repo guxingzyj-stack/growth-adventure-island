@@ -177,11 +177,21 @@ object AdaptiveStudy {
         val cq=currentQuestion(task);val kp=cq.optString("studyKp",cq.getJSONArray("kp").getString(0));val helped=f.getJSONArray("helpedKps");if((0 until helped.length()).none{helped.getString(it)==kp})helped.put(kp)
         f.put("lastInputAt",SystemClock.elapsedRealtime());writeTask(ctx,id,task)
     }
-    fun pulse(ctx:Context,id:String,task:JSONObject,visible:Boolean){
-        val f=task.getJSONObject("flow");val taskId=f.getString("id");val now=SystemClock.elapsedRealtime();val before=clocks[taskId]
-        if(!visible){clocks.remove(taskId);return}
-        if(before!=null&&now-before in 1..5000&&now-f.optLong("lastInputAt",now) in 0..60000)f.put("studyActiveSeconds",f.optDouble("studyActiveSeconds")+(now-before)/1000.0)
-        clocks[taskId]=now;writeTask(ctx,id,task)
+    private fun pulse(ctx: Context, id: String, task: JSONObject, visible: Boolean) {
+        val flow = task.getJSONObject("flow")
+        val taskId = flow.getString("id")
+        if (!visible) {
+            clocks.remove(taskId)
+            return
+        }
+
+        val now = SystemClock.elapsedRealtime()
+        val previous = clocks.put(taskId, now) ?: return
+        val elapsed = now - previous
+        if (elapsed !in 1..5000 || now - flow.optLong("lastInputAt", now) !in 0..60000) return
+
+        flow.put("studyActiveSeconds", flow.optDouble("studyActiveSeconds") + elapsed / 1000.0)
+        writeTask(ctx, id, task)
     }
     fun learned(ctx:Context,id:String,task:JSONObject,videoDone:Boolean):JSONObject{
         val f=task.getJSONObject("flow");val root=root(ctx);val s=state(root,id,f.getString("studyScope"));val c=f.getJSONObject("course");val kp=c.getJSONArray("kpIds").getString(0)
@@ -192,10 +202,22 @@ object AdaptiveStudy {
         return LearningTasks.snapshot(ctx,id)
     }
     fun action(ctx:Context,id:String,task:JSONObject,input:JSONObject,visible:Boolean):JSONObject{
-        val f=task.getJSONObject("flow");val root=root(ctx);val s=state(root,id,f.getString("studyScope"));val courses=rows(f.getJSONArray("scopeCourses"));val now=System.currentTimeMillis()
-        require(f.optBoolean("study")){"当前不是自动学练任务"}
-        when(input.getString("action")){
-            "studyPulse"->{if(f.getString("stage")=="studyQuiz")pulse(ctx,id,task,visible)}
+        val f = task.getJSONObject("flow")
+        require(f.optBoolean("study")) { "当前不是自动学练任务" }
+        val action = input.getString("action")
+        if (action == "studyPulse") {
+            if (f.optString("stage") == "studyQuiz") {
+                pulse(ctx, id, task, visible)
+                if (input.optBoolean("taskOnly")) return LearningTasks.taskSnapshot(id, task)
+            }
+            return LearningTasks.snapshot(ctx, id)
+        }
+
+        val root = root(ctx)
+        val s = state(root, id, f.getString("studyScope"))
+        val courses = rows(f.getJSONArray("scopeCourses"))
+        val now = System.currentTimeMillis()
+        when (action) {
             "studyDiagnose"->{require(f.getString("stage")=="studyIntro");startQuiz(ctx,id,task,s,true);writeTask(ctx,id,task)}
             "studyStart"->{
                 require(f.getString("stage")=="studyPlan");val plan=rotationPlan(ctx,id,s,courses,now);require(plan.length()>0){"当前题目正在轮换，稍后再来，或请家长补充本课题目"};val wanted=input.optString("courseId",plan.getJSONObject(0).optString("courseId"));val rec=rows(plan).firstOrNull{it.optString("courseId")==wanted} ?: error("请选择当前计划内的课程")
@@ -243,7 +265,7 @@ object AdaptiveStudy {
         val stage = flow.optString("stage")
         val taskOnly = when (input.optString("action")) {
             "studyStart" -> stage == "studyQuiz" || stage == "learning"
-            "studyPulse", "studyAnswer", "studyNext", "studyHint", "studyDiagnose", "studyRetry" -> stage == "studyQuiz"
+            "studyAnswer", "studyNext", "studyHint", "studyDiagnose", "studyRetry" -> stage == "studyQuiz"
             else -> false
         }
         // The quiz and video screens read task fields. A finished round returns the full report above.

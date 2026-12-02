@@ -4,13 +4,14 @@
 // 重要：changes 是给孩子看的文案，用大白话，不写术语。
 // 面向维护者的技术细节记录在 tools/changes.md，不要写进这里。
 window.KB_VERSION = {
-  version: 'v1.5',
-  date: '2026-11-23',
+  version: 'v1.6',
+  date: '2026-12-02',
   title: '题库更新啦',
   changes: [
-    '修正了读钟、凑十和辨认位置的题，练习时请仔细看每个选项。'
+    '修正了比大小、估长度的题和数图形的提示。'
   ],
   history: [
+    { version: 'v1.6', date: '2026-12-02', title: '修正比大小、估长度和数图形的提示', count: 2448 },
     { version: 'v1.5', date: '2026-11-23', title: '修正数学题和单选答案位置', count: 2448 },
     { version: 'v1.4', date: '2026-11-18', title: '修正数数和位置题', count: 2448 },
     { version: 'v1.3', date: '2026-11-02', title: '一键交给大人', count: 2448 },

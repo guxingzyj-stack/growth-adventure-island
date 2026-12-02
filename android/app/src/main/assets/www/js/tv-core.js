@@ -306,12 +306,16 @@
   }
   function matchesOldContent(previous, current) {
     var old = current && current.replaces;
-    if (!previous || !old || previous.stem !== old.stem || previous.answer !== old.answer) return false;
+    if (!previous || !old || previous.stem !== old.stem) return false;
+    if (old.tip !== undefined && previous.tip !== old.tip) return false;
+    if (previous.answer !== old.answer &&
+        (!Array.isArray(old.answer) || JSON.stringify(previous.answer) !== JSON.stringify(old.answer))) return false;
     if (old.analysis && previous.analysis !== old.analysis) return false;
     return JSON.stringify(previous.options) === JSON.stringify(old.options || current.options);
   }
   function isCorrection(previous, current) {
     if (!previous || !current || previous.id !== current.id) return false;
+    if (!current.replaces && !(current.variant && current.variant.replaces)) return false;
     var oldTip = current.replaces && current.replaces.tip;
     if (previous.tip !== current.tip && previous.tip !== oldTip) return false;
     if (matchesOldContent(previous, current)) return true;

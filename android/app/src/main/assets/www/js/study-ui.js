@@ -27,9 +27,19 @@
    content=shell(root,'今日路线',env.childName);var plan=(study.plan||[]).slice(0,3);
    if(plan.length){
     root.classList.add('journey-page');var progress=study.progress;
-    content.innerHTML='<div class="journey-route">'+plan.map(function(p,i){var kind=p.kind==='diagnostic'?'起点测试':p.kind==='review'?'复习':modes[p.mode]||'学习';return '<article class="journey-card route-stop '+(i===0?'recommended':'')+'"><span class="journey-mark" aria-hidden="true">'+(i===0?'★':'→')+'</span><div><span class="study-kicker">'+(i===0?'星芽推荐':'也可选')+' · '+e(kind)+'</span><h2>'+e(p.title)+'</h2></div><button class="gbtn '+(i===0?'primary':'')+'" data-study-course="'+e(p.courseId)+'">'+(i===0?'开始任务':'选这课')+'</button></article>';}).join('')+'</div>'+(progress?'<p class="journey-facts"><span>已了解 '+e(progress.assessed)+' / '+e(progress.total)+'</span><span>已掌握 '+e(progress.mastered)+'</span></p>':'');
+    content.innerHTML=(study.preparationError||study.preparing?'<p class="journey-note">这项任务已备好，可以先做。</p>':'')+'<div class="journey-route">'+plan.map(function(p,i){var kind=p.kind==='diagnostic'?'起点测试':p.kind==='review'?'复习':modes[p.mode]||'学习';return '<article class="journey-card route-stop '+(i===0?'recommended':'')+'"><span class="journey-mark" aria-hidden="true">'+(i===0?'★':'→')+'</span><div><span class="study-kicker">'+(i===0?'星芽推荐':'也可选')+' · '+e(kind)+'</span><h2>'+e(p.title)+'</h2></div><button class="gbtn '+(i===0?'primary':'')+'" data-study-course="'+e(p.courseId)+'">'+(i===0?'开始任务':'选这课')+'</button></article>';}).join('')+'</div>'+(progress?'<p class="journey-facts"><span>已了解 '+e(progress.assessed)+' / '+e(progress.total)+'</span><span>已掌握 '+e(progress.mastered)+'</span></p>':'');
    }
-   if(!plan.length){root.querySelector('h1').textContent=study.preparing?'准备下一次冒险':study.preparationError?'请家长帮帮忙':'暂时没有新任务';KBChildState.render(content,{busy:!!study.preparing,title:study.preparing?'星芽正在备题':study.preparationError?'这次没准备好':'过会儿再看看吧',message:study.preparing?'准备好后，就可以开始啦。':study.preparationError?'再试一次，还不行就找家长。':'也可以请家长看看课程和题目。',facts:study.preparing?[['备题中','准备新挑战'],['已保存','之前的记录']]:[['已保存','学习记录']],actions:[{id:'studyPlanRefresh',label:study.preparationError?'再试一次':'再看看',run:function(){act(study.preparationError?'studyPrepare':'studyOther');}},{id:'studyPlanHelp',label:'找家长',run:function(){content.querySelector('.child-state-note').textContent='请家长在手机端查看课程和题目。';}}],note:'这次还没有完成练习。'});}root.querySelectorAll('[data-study-course]').forEach(function(b){b.onclick=function(){act('studyStart',{courseId:b.dataset.studyCourse});};});return true;}
+   if(!plan.length){
+    var waiting=!!study.preparing,failed=!!study.preparationError;
+    root.querySelector('h1').textContent=waiting?'正在备题':failed?'这次没备好题':'暂时没有可练的题';
+    KBChildState.render(content,{
+     busy:waiting,title:waiting?'星芽在准备新题':failed?'请家长看一下':'过会儿再来看看',
+     message:waiting?'题目准备好后，会自动显示。':'请家长打开手机「概况」，看看怎样继续。',
+     actions:[{id:'studyPlanRefresh',label:'看看可做的任务',run:function(){act('studyOther');}}],
+     note:'你的学习记录已保存。'
+    });
+   }
+   root.querySelectorAll('[data-study-course]').forEach(function(b){b.onclick=function(){act('studyStart',{courseId:b.dataset.studyCourse});};});return true;}
   if(f.stage==='studyWait'){content=shell(root,'稍后再练这组题',env.childName);KBChildState.render(content,{title:'刚练过的题，先不重复啦',message:f.learningDone?'这次学习记好了，练习稍后继续。':'去看看还有什么任务吧。',facts:[['不重复','刚练过的题'],['已保存',f.learningDone?'这次的学习':'之前的记录']],actions:[{id:'studyWaitOther',label:f.learningDone?'保存学习':'看看任务'},{id:'studyWaitRetry',label:'再看看'}],note:'这次还没有完成练习。'});root.querySelector('#studyWaitOther').onclick=function(){act(f.learningDone?'studySaveLearning':'studyOther');};root.querySelector('#studyWaitRetry').onclick=function(){act('studyRetry');};return true;}
   if(f.stage!=='studyQuiz')return false;
   var task=snapshot.task,q=task.questionSnapshot[task.questionIds[task.idx]],answer=task.answers[q.id];

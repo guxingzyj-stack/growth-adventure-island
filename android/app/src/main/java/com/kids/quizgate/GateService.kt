@@ -994,10 +994,10 @@ class GateService : Service(), WebHost {
             .onFailure { Log.w(TAG, "释放临时播放焦点失败", it) }
     }
 
-    private fun showGate() {
-        if(LearningVideoActivity.visible) return
-        /* 已经在弹着、或者正在等某条路的探测结果 → 别再叠一层 */
-        if (gateOpen || gateProbing) return
+    private fun showGate(recovering: Boolean = false) {
+        if (LearningVideoActivity.visible || overlayRoot != null || gateProbing) return
+        val returningToActivity = recovering && activityAlive && !GateActivity.isResumed()
+        if (gateOpen && !returningToActivity) return
         lastError = ""
         failNotes.clear()
 
@@ -1006,6 +1006,8 @@ class GateService : Service(), WebHost {
          * ⚠️ 兜底链里**没有屏保**（真机实测的原因，见下面 order 的注释）。
          */
         val order = LinkedHashSet<String>()
+        // If the existing fullscreen fallback was sent behind by Home, bring back that task.
+        if (returningToActivity) order.add(Prefs.MODE_ACTIVITY)
         // A fullscreen Activity backgrounds the player. Some TV firmware then kills it.
         // An overlay keeps the original activity foregrounded during a viewing break.
         if (!bootQuizPending && screenOn && !appInForeground && Settings.canDrawOverlays(this)) {
@@ -1092,14 +1094,14 @@ class GateService : Service(), WebHost {
                     gateProbing = true
                     handler.postDelayed({
                         gateProbing = false
-                        if (!GateService.activityAlive && overlayRoot == null && gateOpen) {
+                        if (!GateActivity.isResumed() && overlayRoot == null && gateOpen) {
                             Log.w(TAG, "全屏通知没弹出来，换下一条路")
                             cancelFsNotification()
                             gateOpen = false
                             applyPause()
                             noteFail("全屏通知发了但没弹出来（这电视可能直接忽略全屏通知）")
                             tryGatePaths(order, index + 1)
-                        } else if (GateService.activityAlive) {
+                        } else if (GateActivity.isResumed()) {
                             /* 答题页真的被系统拉起来了 → 这条路在这台电视上是通的，记下来 */
                             noteWorked(Prefs.MODE_FS)
                         }
@@ -1115,7 +1117,7 @@ class GateService : Service(), WebHost {
                     gateProbing = true
                     handler.postDelayed({
                         gateProbing = false
-                        if (GateService.activityAlive) {
+                        if (GateActivity.isResumed()) {
                             gateOpen = true
                             applyPause()
                             noteWorked(Prefs.MODE_ACTIVITY)
@@ -1259,33 +1261,45 @@ class GateService : Service(), WebHost {
      *   所以服务一起来就检查一下：有没做完的题？那就接着弹，
      *   规则是「整批全部做完才放行」，不能因为中途被打断就作废。
      */
-    private fun resumePendingTask() {
-        if(LearningVideoActivity.visible) return
+    private val pendingRecoveryCheck = object : Runnable {
+        override fun run() {
+            if (!running || !screenOn || appInForeground || overlayRoot != null) return
+            if (gateProbing) {
+                handler.postDelayed(this, GATE_OPEN_PROBE_MS)
+                return
+            }
+            if (!gateOpen) {
+                noteGateNote("答题窗口未能恢复，保留未完成题目，稍后重试")
+                resumePendingTask(30000L)
+            }
+        }
+    }
+
+    private val pendingRecovery = Runnable {
+        if (!running || !screenOn || appInForeground || managementVisible || LearningVideoActivity.visible ||
+            overlayRoot != null || gateProbing || (gateOpen && !activityAlive) ||
+            !Prefs.app(this).getBoolean(Prefs.P_ENABLED, false)) return@Runnable
+        if (ParentGuard.nativeAllowed()) {
+            resumePendingTask(2000L)
+            return@Runnable
+        }
         try {
-            val sp = Prefs.tv(this)
-            val tv = Kv.readTv(sp)
-            val gs = tv.optJSONObject("gateState") ?: return
-            val p = gs.optJSONObject("pending") ?: return
-            val ids = p.optJSONArray("questionIds") ?: return
-            if (ids.length() == 0 && p.optJSONObject("flow") == null) return
+            val pending = Kv.readTv(Prefs.tv(this)).optJSONObject("gateState")?.optJSONObject("pending")
+                ?: return@Runnable
+            if ((pending.optJSONArray("questionIds")?.length() ?: 0) == 0 && pending.optJSONObject("flow") == null)
+                return@Runnable
             Log.i(TAG, "有一批没做完的题，接着弹出来")
-            handler.postDelayed({
-                if (!running) return@postDelayed
-                if (managementVisible || ParentGuard.nativeAllowed()) return@postDelayed
-                if (gateOpen || overlayRoot != null) return@postDelayed
-                showGate()
-                /* 弹不出来就别硬撑：
-                   留着 pending 只会让闸门永远不再出题（见 abandonPendingTask 的说明）。 */
-                handler.postDelayed({
-                    if (!gateOpen && overlayRoot == null) {
-                        noteGateNote("答题窗口未能恢复，保留未完成题目，稍后重试")
-                        handler.postDelayed({ if (running) resumePendingTask() }, 30000)
-                    }
-                }, GATE_OPEN_PROBE_MS)
-            }, 3000)
+            showGate(recovering = true)
+            handler.removeCallbacks(pendingRecoveryCheck)
+            handler.postDelayed(pendingRecoveryCheck, GATE_OPEN_PROBE_MS)
         } catch (e: Exception) {
             Log.w(TAG, "检查没做完的题失败", e)
         }
+    }
+
+    private fun resumePendingTask(delay: Long = 3000L) {
+        handler.removeCallbacks(pendingRecovery)
+        handler.postDelayed(pendingRecovery, delay)
     }
 
     /** 发「进入屏保」的指令（不管系统认不认） */
@@ -1314,7 +1328,7 @@ class GateService : Service(), WebHost {
 
     /** 备用模式：开一个全屏 Activity */
     private fun showGateActivity(): Boolean {
-        if (activityAlive) return true
+        if (GateActivity.isResumed()) return true
         return try {
             val i = Intent(this, GateActivity::class.java).addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
@@ -1354,6 +1368,7 @@ class GateService : Service(), WebHost {
 
     /** 全屏页退出后解除服务的答题暂停；未完成时恢复原任务。 */
     fun onQuizActivityDestroyed() {
+        if (overlayRoot != null) return
         releasePlaybackFocus()
         if (!running) return
         gateOpen = false
@@ -1363,16 +1378,7 @@ class GateService : Service(), WebHost {
     }
 
     /** Home 等系统键不能让未完成题目悄悄留在后台。 */
-    fun ensurePendingActivityVisible() {
-        handler.postDelayed({
-            if (LearningVideoActivity.visible || !running || !screenOn || appInForeground || !Prefs.app(this).getBoolean(Prefs.P_ENABLED, false)) return@postDelayed
-            if (ParentGuard.nativeAllowed()) { handler.postDelayed({ ensurePendingActivityVisible() }, 2000); return@postDelayed }
-            if (Kv.readTv(prefs).optJSONObject("gateState")?.optJSONObject("pending") == null) return@postDelayed
-            try {
-                startActivity(Intent(this, GateActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            } catch (e: Exception) { Log.w(TAG, "恢复未完成题页失败", e) }
-        }, 1000)
-    }
+    fun ensurePendingActivityVisible() = resumePendingTask(1000L)
 
     /**
      * 远程发起屏幕截取授权：把系统那个授权框直接弹到电视上。
@@ -1405,7 +1411,7 @@ class GateService : Service(), WebHost {
         handler.removeCallbacks(gateIdleRunnable)
         applyPause()
 
-        if (Prefs.gateMode(this) == Prefs.MODE_ACTIVITY && activityAlive) {
+        if (overlayRoot == null && Prefs.gateMode(this) == Prefs.MODE_ACTIVITY && activityAlive) {
             try {
                 val i = Intent(this, GateActivity::class.java).addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP

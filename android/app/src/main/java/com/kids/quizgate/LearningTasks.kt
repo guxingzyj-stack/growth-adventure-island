@@ -14,16 +14,33 @@ object LearningTasks {
     fun pauseReading() = synchronized(Kv) { clocks.clear();AdaptiveStudy.pause() }
     private val videoRemainders = mutableMapOf<String, Double>()
     fun videoProgress(ctx: Context, id: String, taskId: String, position: Double, seconds: Double, duration:Double=0.0) = synchronized(Kv) {
-        val task = pending(ctx, id) ?: return@synchronized
-        val f = task.optJSONObject("flow") ?: return@synchronized
-        if(f.optString("id") != taskId || f.optString("stage") != "learning" || !position.isFinite()) return@synchronized
-        if(duration.isFinite()&&duration>=3.0){
-            val planned=f.optInt("plannedVideoSeconds",f.getInt("targetSeconds"));f.put("plannedVideoSeconds",planned).put("videoDuration",duration).put("targetSeconds",StudyModel.videoTarget(planned,duration))
+        if (!position.isFinite() || !seconds.isFinite()) return@synchronized
+        val tv = Kv.readTv(Prefs.tv(ctx), id)
+        val task = tv.getJSONObject("gateState").optJSONObject("pending") ?: return@synchronized
+        val flow = task.optJSONObject("flow") ?: return@synchronized
+        if (flow.optString("id") != taskId || flow.optString("stage") != "learning") return@synchronized
+
+        val durationChanged = duration.isFinite() && duration >= 3.0 &&
+            (!flow.has("plannedVideoSeconds") || duration != flow.optDouble("videoDuration"))
+        val total = (videoRemainders[taskId] ?: 0.0) + seconds.coerceIn(0.0, 6.0)
+        val wholeSeconds = total.toInt()
+        val evidence = "original-page-player"
+        if (durationChanged || wholeSeconds > 0 || position != flow.optDouble("videoPosition") ||
+            flow.optString("videoEvidence") != evidence
+        ) {
+            if (durationChanged) {
+                val planned = flow.optInt("plannedVideoSeconds", flow.getInt("targetSeconds"))
+                flow.put("plannedVideoSeconds", planned)
+                    .put("videoDuration", duration)
+                    .put("targetSeconds", StudyModel.videoTarget(planned, duration))
+            }
+            flow.put("learningSeconds", flow.optInt("learningSeconds") + wholeSeconds)
+                .put("videoSeconds", flow.optInt("videoSeconds") + wholeSeconds)
+                .put("videoPosition", position)
+                .put("videoEvidence", evidence)
+            write(ctx, id, task, tv)
         }
-        val total = (videoRemainders[taskId] ?: 0.0) + seconds.coerceIn(0.0, 6.0); val whole = total.toInt(); videoRemainders[taskId] = total - whole
-        f.put("learningSeconds", f.optInt("learningSeconds") + whole).put("videoPosition", position).put("videoEvidence", "original-page-player")
-        f.put("videoSeconds", f.optInt("videoSeconds") + whole)
-        write(ctx, id, task)
+        videoRemainders[taskId] = total - wholeSeconds
     }
     fun defaults() = JSONObject().put("enabled", false).put("modes", JSONArray(listOf("learn", "practice", "both")))
         .put("defaultMode", "both").put("minutes", 8).put("questions", 3).put("courseIds", JSONArray())
@@ -89,13 +106,15 @@ object LearningTasks {
         clocks.remove(taskId); videoRemainders.remove(taskId); write(ctx, id, null); snapshot(ctx, id)
     } }
     private fun pending(ctx: Context, id: String) = Kv.readTv(Prefs.tv(ctx), id).getJSONObject("gateState").optJSONObject("pending")
-    private fun write(ctx: Context, id: String, task: JSONObject?) {
-        val sp = Prefs.tv(ctx); val tv = Kv.readTv(sp, id); val g = tv.getJSONObject("gateState")
+    private fun write(ctx: Context, id: String, task: JSONObject?, tv: JSONObject = Kv.readTv(Prefs.tv(ctx), id)) {
+        val sp = Prefs.tv(ctx); val g = tv.getJSONObject("gateState")
         g.put("pending", task ?: JSONObject.NULL).put("force", false).put("pendingDue", false).put("seenForceAt", Kv.readCfg(sp, id).getJSONObject("signal").optLong("forceAt")).put("lastTickAt", System.currentTimeMillis())
         if (task == null) g.put("accumulatedSec", 0)
         check(sp.edit().putString(FamilyStore.key(id, Prefs.TV_KEY), tv.toString()).commit()) { "任务未能保存，请重试" }
     }
-    internal fun taskSnapshot(ctx:Context,id:String)=JSONObject().put("partial",true).put("childId",id).put("task",pending(ctx,id) ?: JSONObject.NULL)
+    internal fun taskSnapshot(ctx: Context, id: String) = taskSnapshot(id, pending(ctx, id))
+    internal fun taskSnapshot(id: String, task: JSONObject?) =
+        JSONObject().put("partial", true).put("childId", id).put("task", task ?: JSONObject.NULL)
     fun snapshot(ctx: Context, id: String): JSONObject {
         val task=pending(ctx,id)
         // The automatic journey has its own bounded plan. Do not expand all 40 courses on each answer.

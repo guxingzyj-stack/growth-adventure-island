@@ -20,7 +20,8 @@ const body = { schema: 1, baseVersion: context.window.KB_VERSION.version, units,
 // This revision corrects built-in questions without changing their IDs or units.
 body.compatibleBaseHashes = [
   'c7e019393cd4e783adb9e65e37abce78503e1e65bff3b7d59a4a62454f4e2253',
-  'db25d3ac4d1902a008068bfb33dbb98a74a9c48d49186564e2a050f9195a5d3f'
+  'db25d3ac4d1902a008068bfb33dbb98a74a9c48d49186564e2a050f9195a5d3f',
+  'b7256158a1d82f2dd68d22dbb81d22cf05f98a580a96491ef5afe7a9fb271821'
 ];
 body.baseHash = crypto.createHash('sha256').update(JSON.stringify(body)).digest('hex');
 const text = JSON.stringify(body);

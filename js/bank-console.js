@@ -324,7 +324,11 @@
     if (!conn || !conn.base) { $('#bankConnection').textContent = '请先从电视“手机管理”扫码进入。'; controls(); return; }
     for (var n=1;n<=6;n++) { $('#filterGrade').add(new Option(n+'年级',n)); $('#qGrade').add(new Option(n+'年级',n)); }
     bind(); controls();
-    (Auth ? Auth.ensure(conn) : Promise.resolve()).then(function(){return Family?Family.load(conn):null;}).then(function () { document.body.dataset.ready = 'true'; return refresh(); }).then(function () {
+    (Auth ? Auth.ensure(conn) : Promise.resolve()).then(function(){return Family?Family.load(conn):null;}).then(function () { document.body.dataset.ready = 'true';
+      if(location.hash==='#aiConnectionSettings'&&Auth&&Auth.actor()&&Auth.actor().role==='owner'){
+        var settings=$('#aiConnectionSettings');settings.hidden=false;settings.open=true;settings.scrollIntoView({block:'start'});
+      }
+      return refresh(); }).then(function () {
       $('#filterGrade').value = rememberedView ? rememberedView.grade : profile.grade;
       if (rememberedView) { $('#filterSubject').value = rememberedView.subject; $('#filterStatus').value = rememberedView.status; $('#bankSearch').value = rememberedView.search; page = rememberedView.page || 0; }
       renderRows();

@@ -112,8 +112,12 @@ class LearningVideoActivity : Activity() {
     private var lastVideo=JSONObject()
     private var pageEpoch=0L
     private var lastRetryAt=0L
-    private var retryNoticeUntil=0L
     private var retryAttempts=0
+    private val reconnectCourse = Runnable {
+        if (foreground === this && !isFinishing && nativePlayer == null && courseWeb != null &&
+            playerCover.visibility == View.VISIBLE && Uri.parse(pageUrl).host != "auth.smartedu.cn" &&
+            !lastVideo.optBoolean("loginRequired")) reloadCourseForRetry()
+    }
     private var restorePending=false
     private var lastPlaying=false
     private var playerKeyConsumed=false
@@ -237,7 +241,7 @@ class LearningVideoActivity : Activity() {
             }
             override fun onPageStarted(view: WebView, value: String, icon: android.graphics.Bitmap?) {
                 if(webReleased||isFinishing)return
-                pageEpoch++;restorePending=false;lastVideo=JSONObject();retryAttempts=0;pageLoadFailed=false;nativeAttempted=false
+                pageEpoch++;restorePending=false;lastVideo=JSONObject();pageLoadFailed=false;nativeAttempted=false
                 if(Uri.parse(value).host=="auth.smartedu.cn")hadAuthPage=true
                 if(purePlayer){loadingAt=SystemClock.elapsedRealtime();showPlayerCover("正在加载教学视频…",false)}
                 if(Uri.parse(value).host=="auth.smartedu.cn"&&extraRow!=null){extraRow?.visibility=View.VISIBLE;controls=mainControls+extraControls;more.text="收起选项"}
@@ -323,24 +327,68 @@ class LearningVideoActivity : Activity() {
         playerBar.visibility=View.GONE;playerHint.text=message;playerLogin.visibility=if(login)View.VISIBLE else View.GONE
     }
     private fun retryPlayer(){
-        val now=SystemClock.elapsedRealtime();if(now-lastRetryAt<2000)return
-        val loading=now-loadingAt
-        val failed=pageLoadFailed||lastVideo.optBoolean("error")
-        lastRetryAt=now;retryNoticeUntil=now+8000;retryAttempts++
-        pageLoadFailed=false;loadingAt=now
-        nativePlayer?.let{if(it.state().optInt("errorExtra") in listOf(401,403)){recreate();return};if(it.state().optBoolean("error")&&retryAttempts>=2){intent.putExtra("webCourseCompatibility",true);recreate();return};it.retry();showPlayerCover("正在重新连接视频，已学进度会保留。",false);return}
-        if(webReleased){recreate();return}
-        playerRetry.text="正在重试…";handler.postDelayed({if(!isFinishing)playerRetry.text="重试播放"},2000)
-        if(Uri.parse(pageUrl).host=="auth.smartedu.cn"||lastVideo.optBoolean("loginRequired")){showPlayerCover("请先登录课程平台，完成后返回视频。",true);return}
-        if(!failed&&(!pageFinished||!lastVideo.optBoolean("found"))&&loading<45000){showPlayerCover("课程正在连接，请稍候，已学进度会保留。",false);return}
-        if(!failed&&eligible()&&lastVideo.optBoolean("found")&&!(retryAttempts>=2&&loading>45000)){
-            val epoch=pageEpoch
-            web.evaluateJavascript("JSON.stringify(("+playerScript+")({action:'retry'}))"){raw->if(epoch==pageEpoch&&!isFinishing)runCatching{updatePlayer(JSONObject(JSONTokener(raw).nextValue() as? String ?: "{}"))}}
-            showPlayerCover("已重试当前视频，正在等待画面…",false);return
+        val now = SystemClock.elapsedRealtime()
+        if (lastRetryAt != 0L && now - lastRetryAt < 2000L) return
+        if (Uri.parse(pageUrl).host == "auth.smartedu.cn" || lastVideo.optBoolean("loginRequired")) {
+            showPlayerCover("请先登录课程平台，再继续观看。", true)
+            return
         }
-        if(!loginOnly)runCatching{val f=LearningTasks.snapshot(this,childId).getJSONObject("task").getJSONObject("flow");if(f.optString("id")==taskId)restorePosition=f.optDouble("videoPosition",restorePosition)}
-        pageEpoch++;pageFinished=false;restored=false;restorePending=false;previousTime=0;previousPosition=-1.0
-        showPlayerCover("正在重新连接课程，已学进度会保留。",false);web.stopLoading();web.loadUrl(originalUrl)
+        handler.removeCallbacks(reconnectCourse)
+        val failed = pageLoadFailed || lastVideo.optBoolean("error")
+        lastRetryAt = now
+        retryAttempts++
+        pageLoadFailed = false
+        nativePlayer?.let { player ->
+            val state = player.state()
+            if (state.optInt("errorExtra") in listOf(401, 403)) { recreate(); return }
+            if (state.optBoolean("error") && retryAttempts >= 2) {
+                intent.putExtra("webCourseCompatibility", true)
+                recreate()
+                return
+            }
+            lastVideo = JSONObject()
+            previousTime = 0L
+            previousPosition = -1.0
+            player.retry()
+            showPlayerCover("正在重新连接视频…", false)
+            return
+        }
+        if (webReleased) { recreate(); return }
+        if (!failed && retryAttempts == 1 && eligible() && lastVideo.optBoolean("found")) {
+            // Give the official player a brief chance to recover its existing media session.
+            // If its JavaScript never replies or the video stays stuck, reload the course.
+            val epoch = pageEpoch
+            showPlayerCover("正在重新连接视频…", false)
+            handler.postDelayed(reconnectCourse, 5000L)
+            web.evaluateJavascript("JSON.stringify(("+playerScript+")({action:'retry'}))") { raw ->
+                if (epoch == pageEpoch && foreground === this && !isFinishing) {
+                    runCatching { JSONObject(JSONTokener(raw).nextValue() as? String ?: "{}") }
+                        .getOrNull()?.let { updatePlayer(it) }
+                }
+            }
+            return
+        }
+        reloadCourseForRetry()
+    }
+
+    private fun reloadCourseForRetry() {
+        if (!loginOnly) runCatching {
+            val flow = LearningTasks.taskSnapshot(this, childId).optJSONObject("task")?.optJSONObject("flow")
+                ?: return@runCatching
+            if (flow.optString("id") == taskId)
+                restorePosition = flow.optDouble("videoPosition", restorePosition)
+        }
+        pageEpoch++
+        pageFinished = false
+        pageLoadFailed = false
+        restored = false
+        restorePending = false
+        lastVideo = JSONObject()
+        previousTime = 0L
+        previousPosition = -1.0
+        showPlayerCover("正在重新连接课程…", false)
+        web.stopLoading()
+        web.loadUrl(originalUrl)
     }
     private fun openPlayerLogin(){startActivityForResult(Intent(this,LearningVideoActivity::class.java).putExtra("loginOnly",true).putExtra("returnToPlayer",true),701)}
     private fun showPlayerControls(showLogin:Boolean=false){val auth=showLogin&&CourseWebPolicy.official(Uri.parse(originalUrl));playerAuthControl.visibility=if(auth)View.VISIBLE else View.GONE;controls=listOf(playerBackStep,play,playerForwardStep,playerAuthControl,playerExit).filter{it.visibility==View.VISIBLE};playerBar.visibility=View.VISIBLE;handler.removeCallbacks(hidePlayerBar);if(lastPlaying)handler.postDelayed(hidePlayerBar,3000)}
@@ -359,13 +407,25 @@ class LearningVideoActivity : Activity() {
         lastVideo=d
         if(pageLoadFailed||d.optBoolean("error")||!d.optBoolean("found")||!d.optBoolean("isolated")||!d.optBoolean("ready")){
             val needsLogin=Uri.parse(pageUrl).host=="auth.smartedu.cn"||d.optBoolean("loginRequired")
-            val elapsed=((SystemClock.elapsedRealtime()-loadingAt)/1000).coerceAtLeast(0)
-            val retry=if(SystemClock.elapsedRealtime()<retryNoticeUntil)"已重试 · " else ""
-            val failed=pageLoadFailed||d.optBoolean("error")
-            val slow=elapsed>=45
-            showPlayerCover(if(needsLogin)"请家长登录课程平台，再继续观看。" else if(failed)"视频暂时无法播放，可重试播放。" else retry+(if(d.optBoolean("found"))"正在缓冲视频" else "正在连接课程")+" · ${elapsed}秒"+(if(slow)"\n等待较久，可继续等待或重试播放。" else ""),needsLogin,failed||slow)
+            val retrying = retryAttempts > 0
+            val since = if (retrying) lastRetryAt else loadingAt
+            val elapsed = ((SystemClock.elapsedRealtime() - since) / 1000).coerceAtLeast(0)
+            val failed = pageLoadFailed || d.optBoolean("error")
+            val slow = elapsed >= if (retrying) 15 else 45
+            val message = when {
+                needsLogin -> "请家长登录课程平台，再继续观看。"
+                failed -> "视频暂时无法播放，可重试播放。"
+                else -> {
+                    val status = if (retrying) "正在重新连接" else if (d.optBoolean("found")) "正在缓冲视频" else "正在连接课程"
+                    "$status · ${elapsed}秒" + if (slow) "\n等待较久，可重试播放。" else ""
+                }
+            }
+            if (needsLogin) handler.removeCallbacks(reconnectCourse)
+            showPlayerCover(message, needsLogin, failed || slow)
             return
         }
+        handler.removeCallbacks(reconnectCourse)
+        retryAttempts = 0
         val first=playerCover.visibility==View.VISIBLE;playerCover.visibility=View.GONE;courseWeb?.alpha=1f
         val seekable=d.optBoolean("seekable");playerBackStep.isEnabled=seekable;playerForwardStep.isEnabled=seekable
         val wasPlaying=lastPlaying;lastPlaying=d.optBoolean("playing");if(pendingPlay==null)desiredPlaying=lastPlaying
@@ -514,9 +574,16 @@ class LearningVideoActivity : Activity() {
                 if (BuildConfig.APPLICATION_ID.endsWith(".logintest")) java.io.File(filesDir, "course-page-state.json").writeText(JSONObject().put("host", Uri.parse(pageUrl).host).put("path", Uri.parse(pageUrl).path).put("video", d).put("loginOnly", loginOnly).toString())
                 if (credit && eligible() && d.optBoolean("found") && !d.optBoolean("seeking") && position.isFinite() && (!purePlayer || (d.optBoolean("ready")&&d.optBoolean("isolated")&&playerCover.visibility!=View.VISIBLE))) {
                     if (pendingPlay != null) applyPlay()
-                    if (!restored && !restorePending && restorePosition > 0 && d.optBoolean("ready") && d.optDouble("duration",0.0)>0) {
+                    if (!restored && !restorePending && restorePosition > 0 &&
+                        d.optBoolean("ready") && d.optBoolean("seekable") && d.optDouble("duration", 0.0) > 0) {
                         val target=minOf(restorePosition,(d.getDouble("duration")-1).coerceAtLeast(0.0));restorePending=true
                         web.evaluateJavascript("(function(){var v=document.querySelector('video[data-adventure-video]')||document.querySelector('video');if(!v||v.readyState<2||!v.seekable.length||v.seekable.end(v.seekable.length-1)<"+target+")return false;if(Math.abs(v.currentTime-"+target+")>2)v.currentTime="+target+";return true;})()"){result->if(epoch==pageEpoch){restorePending=false;if(result=="true")restored=true}}
+                    }
+                    // Do not replace the last saved position with the page's initial position while seeking back.
+                    if (restorePending) {
+                        previousTime = 0L
+                        previousPosition = -1.0
+                        return@evaluateJavascript
                     }
                     val elapsed = if (previousTime == 0L) 0L else now - previousTime; val advance = position - previousPosition
                     if (d.optBoolean("playing") && previousPosition >= 0 && advance > 0 && advance <= elapsed / 1000.0 + 2 && elapsed in 1..6000) LearningTasks.videoProgress(this, childId, taskId, position, minOf(advance, elapsed / 1000.0),d.optDouble("duration"))

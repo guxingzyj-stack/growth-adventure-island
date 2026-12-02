@@ -52,4 +52,42 @@ const oldQueue = {...structuredClone(row('011')), ...row('011').replaces};
 delete oldQueue.replaces;
 assert.equal(resume({[oldQueue.id]:oldQueue})[oldQueue.id].stem, row('011').stem);
 assert.deepEqual(resume({[oldOrder.id]:oldOrder})[oldOrder.id],oldOrder);
+assert.ok(base.compatibleBaseHashes.includes('b7256158a1d82f2dd68d22dbb81d22cf05f98a580a96491ef5afe7a9fb271821'));
+const bigNumber = questions['sx-g4-s1-002'];
+const length = questions['sx-g2-s1-004'];
+const corners = questions['sx-g1-s2-003'];
+for (const [item, correct] of [[bigNumber, '8030'], [length, '18厘米'], [length.variant, '1米']]) {
+  assert.ok(item.options.includes(correct));
+  item.options.forEach((value, i) => assert.equal(core.judge(item, ['ABCD'[i]]), value === correct));
+}
+assert.deepEqual(corners.answer, ['4', '4']);
+assert.deepEqual(corners.variant.answer, ['4', '3']);
+assert.equal(corners.tip, '沿着图形的边数一圈，每到一个拐角就数一次。');
+for (const current of [bigNumber, length, corners]) {
+  const old = {...structuredClone(current), ...structuredClone(current.replaces)};
+  delete old.replaces;
+  const form = old.variant;
+  if (form.replaces) {
+    const {tip, ...attributes} = form.replaces;
+    Object.assign(form, attributes);
+    delete form.replaces;
+  }
+  const previous = {[old.id]:old};
+  if (current.variant.replaces) {
+    const variantId = old.id + '~study-v1';
+    previous[variantId] = {...old,...form,id:variantId,variantOf:old.id};
+  }
+  const updated = resume(previous);
+  assert.deepEqual(updated[current.id], current);
+  if (current.variant.replaces) {
+    const restored = updated[old.id + '~study-v1'];
+    assert.equal(restored.stem, current.variant.stem);
+    assert.equal(restored.tip, current.tip);
+    assert.deepEqual(restored.answer, current.variant.answer);
+    assert.deepEqual(restored.options, current.variant.options);
+  }
+  const answered = Object.fromEntries(Object.keys(previous).map(id => [id, {result:'wrong'}]));
+  assert.deepEqual(resume(previous, answered), previous);
+  assert.deepEqual(resume(previous, {}, {questions:[{...current, tip:'家长自编提示'}]}), previous);
+}
 console.log('原题与变式、旧发布版本、未答题快照、已作答快照、家庭修订和旧选项顺序通过。');
