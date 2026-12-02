@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      启动器页面的主题：暖调浅色，和电视端、弹层同一套颜色。
+      windowBackground 直接在这里给，布局里就不用再刷一遍底色（省一次重绘）。
+    -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F3EFE8</item>
+    </style>
+
+    <!--
+      备用弹层（GateActivity）用的主题：
+      全屏、无标题栏、底色不透明（底下就是电视画面，透出来就露馅了）。
+    -->
+    <style name="GateTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F3EFE8</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+</resources>

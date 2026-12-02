@@ -1,0 +1,5164 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "curriculumId": "pep-math-g2-s2-2026",
+  "bookId": "397e9ca4-1930-4f30-8698-8244f870d9eb",
+  "checkedAt": "2026-11-17T11:28:09.375Z",
+  "coverage": {
+    "expectedLessons": 42,
+    "alignedLessons": 28,
+    "pendingLessons": 14,
+    "complete": false
+  },
+  "videoContentReviewed": false,
+  "teacherCertified": false,
+  "priorQuestions": 697,
+  "priorQuestionHash": "922eb86a1b41136adef290a42318f7a4c86c49ebd99712074b1afc08589c4723",
+  "lessons": [
+    {
+      "courseId": "math-g2-s2-lesson-01",
+      "order": 1,
+      "title": "认识时间",
+      "goals": [
+        {
+          "id": "clock",
+          "text": "识别钟面和读出时刻"
+        },
+        {
+          "id": "units",
+          "text": "联系时、分、秒的进率"
+        },
+        {
+          "id": "interpret",
+          "text": "解释指针转动与时间的关系"
+        }
+      ],
+      "bounds": {
+        "hourFormat": 12
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4001",
+        "sx-g2-s2-4002",
+        "sx-g2-s2-4003",
+        "sx-g2-s2-4004",
+        "sx-g2-s2-4005",
+        "sx-g2-s2-4006",
+        "sx-g2-s2-4007",
+        "sx-g2-s2-4008",
+        "sx-g2-s2-4009",
+        "sx-g2-s2-4010"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4001": {
+          "main": [
+            "clock"
+          ],
+          "variant": [
+            "clock"
+          ],
+          "mainKey": "26fdbfac:b661c0b5",
+          "variantKey": "8291f1a7:e89efc82",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4002": {
+          "main": [
+            "clock"
+          ],
+          "variant": [
+            "clock"
+          ],
+          "mainKey": "e6e2d632:f968420f",
+          "variantKey": "e9feca5c:c10efe23",
+          "mainAnswer": "D",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4003": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "033bcc34:b704f7ef",
+          "variantKey": "9d52dc48:087be3b3",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4004": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "06204fdc:51c9d591",
+          "variantKey": "abb5a9a2:f6370313",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4005": {
+          "main": [
+            "clock"
+          ],
+          "variant": [
+            "clock"
+          ],
+          "mainKey": "0c3d30c0:707fb341",
+          "variantKey": "642a2105:5cfef600",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4006": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "242fb385:05131556",
+          "variantKey": "9059deb2:cda08089",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4007": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "c04e51aa:47d75e69",
+          "variantKey": "0493e9ae:4900a765",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4008": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "aff318db:2146a850",
+          "variantKey": "141dbf62:f258df55",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4009": {
+          "main": [
+            "clock"
+          ],
+          "variant": [
+            "clock"
+          ],
+          "mainKey": "a78ed0dc:63a0f7a1",
+          "variantKey": "dc657e5a:dd3f1939",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4010": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "268b9b73:35d40c0c",
+          "variantKey": "0c51d63d:f4149594",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "6981002e-7cad-1acd-45b4-b3eccd6c4ee5",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/6981002e-7cad-1acd-45b4-b3eccd6c4ee5.t/zh-CN/1772593565773/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "216fcd9ddc10c93302bfa7e201debae7e693aa3b9862f22dda985ecb74c5edf7",
+          "8397dca96e6a6cb0348da581588f30aab0f640f5a664a214e1be86644c96f15d",
+          "144fc914f841d8b05141ebade478a04e3378aa852ea756b07761202492ec70b2",
+          "aefc5dad244ea313cee5c3aae304a6dc715e8edb394c75149b2644d214682e97",
+          "9ae0a280912df7e93a767697af6f54c9317991b5272253eac4b148ce9072ef99",
+          "c34f2e11978fab3a765d6617b32a6cf41bbcbe276ea1403de374421f99c4680a"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-02",
+      "order": 2,
+      "title": "我与时间的故事",
+      "goals": [
+        {
+          "id": "units",
+          "text": "按生活活动选择时间单位"
+        },
+        {
+          "id": "experience",
+          "text": "理解体验和估计时长的方法"
+        },
+        {
+          "id": "record",
+          "text": "根据观察记录比较活动用时"
+        }
+      ],
+      "bounds": {},
+      "activeQuestionIds": [
+        "sx-g2-s2-4021",
+        "sx-g2-s2-4022",
+        "sx-g2-s2-4023",
+        "sx-g2-s2-4024",
+        "sx-g2-s2-4025",
+        "sx-g2-s2-4026",
+        "sx-g2-s2-4027",
+        "sx-g2-s2-4028",
+        "sx-g2-s2-4029",
+        "sx-g2-s2-4030"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4021": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "92e8bfd5:be770ba8",
+          "variantKey": "b5962021:d4b35346",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4022": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "b80142e5:ba543cb8",
+          "variantKey": "dc800fe5:0dc85d7a",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4023": {
+          "main": [
+            "units"
+          ],
+          "variant": [
+            "units"
+          ],
+          "mainKey": "fcb2ea1f:cdb433ec",
+          "variantKey": "e1cca20f:0966c1ae",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4024": {
+          "main": [
+            "experience"
+          ],
+          "variant": [
+            "experience"
+          ],
+          "mainKey": "bb00398d:95460f0c",
+          "variantKey": "b1d13738:0cc13fc3",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4025": {
+          "main": [
+            "record"
+          ],
+          "variant": [
+            "record"
+          ],
+          "mainKey": "81bf15fe:1419b32b",
+          "variantKey": "46a51659:bd7f6446",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4026": {
+          "main": [
+            "experience"
+          ],
+          "variant": [
+            "experience"
+          ],
+          "mainKey": "788ea52c:60bea12b",
+          "variantKey": "71c57b89:c8d6db28",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4027": {
+          "main": [
+            "record"
+          ],
+          "variant": [
+            "record"
+          ],
+          "mainKey": "52fa63c7:95074d9e",
+          "variantKey": "764d6bf5:f863dad0",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4028": {
+          "main": [
+            "experience"
+          ],
+          "variant": [
+            "experience"
+          ],
+          "mainKey": "e9c453b9:5bce0c66",
+          "variantKey": "932b84d4:f64475db",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4029": {
+          "main": [
+            "record"
+          ],
+          "variant": [
+            "record"
+          ],
+          "mainKey": "c5d89f29:dd57f9be",
+          "variantKey": "64f34790:9ed31ded",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4030": {
+          "main": [
+            "experience"
+          ],
+          "variant": [
+            "experience"
+          ],
+          "mainKey": "941d92b2:fe0137d9",
+          "variantKey": "305ef4cb:02e228e2",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "8a0fd2e3-177d-0871-fc3d-e252a1b9afe7",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/8a0fd2e3-177d-0871-fc3d-e252a1b9afe7.t/zh-CN/1772593565956/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "347b340b16beee254f18b912e9f52e4a6a1949380f5de672d93c67eb035aa38e",
+          "92349c3993d313cced0f024279bdd9bb497c6111241caeb5061c4cf1c11101a0",
+          "e2fba01ad4cd0184468230394d3b86363eeb0efe3f14ac1199c8ba8f2c92cf28",
+          "dc0d12b8b648322fb25d62421ba0df35f7afa4fd6273f11e90c389abc4e784ed",
+          "677664b8f72b3214fb797b6e973152a8723f906d8e63b47c8511c358275a28ca"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-03",
+      "order": 3,
+      "title": "我的时间小书",
+      "goals": [
+        {
+          "id": "order",
+          "text": "记录时刻并排列活动顺序"
+        },
+        {
+          "id": "elapsed",
+          "text": "计算简单的经过时间"
+        },
+        {
+          "id": "plan",
+          "text": "检查时间安排是否合理"
+        }
+      ],
+      "bounds": {
+        "sameMorningOnly": true,
+        "maxDurationMinutes": 60
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4041",
+        "sx-g2-s2-4042",
+        "sx-g2-s2-4043",
+        "sx-g2-s2-4044",
+        "sx-g2-s2-4045",
+        "sx-g2-s2-4046",
+        "sx-g2-s2-4047",
+        "sx-g2-s2-4048",
+        "sx-g2-s2-4049",
+        "sx-g2-s2-4050"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4041": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "7cf72798:bf3639e1",
+          "variantKey": "bb0c0dab:d1fda1ec",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4042": {
+          "main": [
+            "elapsed"
+          ],
+          "variant": [
+            "elapsed"
+          ],
+          "mainKey": "1b39632d:f11b0932",
+          "variantKey": "0615b84c:80478c87",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4043": {
+          "main": [
+            "elapsed"
+          ],
+          "variant": [
+            "elapsed"
+          ],
+          "mainKey": "11ea8d35:3759bc78",
+          "variantKey": "dba38eff:3407f6f6",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4044": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "e5f04685:f19c7516",
+          "variantKey": "01947a79:ccc8b5be",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4045": {
+          "main": [
+            "plan"
+          ],
+          "variant": [
+            "plan"
+          ],
+          "mainKey": "eeca14fc:cfaa51f7",
+          "variantKey": "9f0ff27a:78336399",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4046": {
+          "main": [
+            "elapsed"
+          ],
+          "variant": [
+            "elapsed"
+          ],
+          "mainKey": "2005d21b:89804b1c",
+          "variantKey": "0db79e49:dd666b9a",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4047": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "1cd3ba21:e5e01da0",
+          "variantKey": "cf423759:4447526e",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4048": {
+          "main": [
+            "plan"
+          ],
+          "variant": [
+            "plan"
+          ],
+          "mainKey": "d4178eea:9d3aa0ef",
+          "variantKey": "64b79080:1069f2f9",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4049": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "227acb6a:431b2223",
+          "variantKey": "4ba47c6e:393b02d3",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4050": {
+          "main": [
+            "plan"
+          ],
+          "variant": [
+            "plan"
+          ],
+          "mainKey": "c9a4a8ed:5953a548",
+          "variantKey": "b19cd153:6459ae14",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "5cc1744e-6640-fc1e-e37d-fb61fc0107a9",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/5cc1744e-6640-fc1e-e37d-fb61fc0107a9.t/zh-CN/1772593566062/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pageSha256": [
+          "fd7a4128777612579d4b71ac8b78d87cc89bff56b3c654de1684c138a8ba4d83",
+          "045ef33b0099b5f9e6f865ccf6ec8286e1b54f80c2e8faa0c5fc02bc65eb3381",
+          "c4f5ffc2f861533757e5bd25fa567f5920ab5214eb3ea03ad1d6fc633e4ae5fa",
+          "552f8c2f66c30dec5229e9af6cda6162f6f20051472d1067d7ffab55f312300e"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-04",
+      "order": 4,
+      "title": "小讲堂",
+      "goals": [
+        {
+          "id": "evidence",
+          "text": "选择支持时间结论的观察资料"
+        },
+        {
+          "id": "explain",
+          "text": "清楚表达时间研究的过程与结论"
+        },
+        {
+          "id": "reflect",
+          "text": "根据记录调整时间安排"
+        }
+      ],
+      "bounds": {
+        "practicalPresentationNotVerified": true
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4061",
+        "sx-g2-s2-4062",
+        "sx-g2-s2-4063",
+        "sx-g2-s2-4064",
+        "sx-g2-s2-4065",
+        "sx-g2-s2-4066",
+        "sx-g2-s2-4067",
+        "sx-g2-s2-4068",
+        "sx-g2-s2-4069",
+        "sx-g2-s2-4070"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4061": {
+          "main": [
+            "evidence"
+          ],
+          "variant": [
+            "evidence"
+          ],
+          "mainKey": "9b353799:e592e6fa",
+          "variantKey": "20922b99:616d3040",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4062": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "4d1ccc23:848aefac",
+          "variantKey": "4405633c:64b19441",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4063": {
+          "main": [
+            "evidence"
+          ],
+          "variant": [
+            "evidence"
+          ],
+          "mainKey": "3adb815c:f1505f1b",
+          "variantKey": "3a7f1957:ed761aec",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4064": {
+          "main": [
+            "reflect"
+          ],
+          "variant": [
+            "reflect"
+          ],
+          "mainKey": "8441e612:88518e2d",
+          "variantKey": "1adeb40e:d1b9dd45",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4065": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "8edbead8:3d2da2c3",
+          "variantKey": "0ad39abc:2d26c7d3",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4066": {
+          "main": [
+            "evidence"
+          ],
+          "variant": [
+            "evidence"
+          ],
+          "mainKey": "bdca44ae:4d1043b3",
+          "variantKey": "94b29d46:7661f3e5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4067": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "48933380:cff44715",
+          "variantKey": "e12bed5a:12a82ca9",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4068": {
+          "main": [
+            "reflect"
+          ],
+          "variant": [
+            "reflect"
+          ],
+          "mainKey": "a10886fe:4e042687",
+          "variantKey": "5d492ae7:8c3f0506",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4069": {
+          "main": [
+            "evidence"
+          ],
+          "variant": [
+            "evidence"
+          ],
+          "mainKey": "af0e3d97:da73b1e2",
+          "variantKey": "22173880:bb8cc351",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4070": {
+          "main": [
+            "reflect"
+          ],
+          "variant": [
+            "reflect"
+          ],
+          "mainKey": "364cb172:9ee6fc2d",
+          "variantKey": "b721a8a1:a0e2b11a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "24eb1736-24fe-0a3e-a3a4-30c2db1e5acd",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/24eb1736-24fe-0a3e-a3a4-30c2db1e5acd.t/zh-CN/1772593566263/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3
+        ],
+        "pageSha256": [
+          "f3bc645526cfd90748f8235b6c058b66e9e9659a996262397e5e1aaf26185be3",
+          "5ade70adb0c294d92e2258cfd4d77f6975424121575af7754882387fca61e3eb",
+          "50481807142e8fd3cabb1686f1bab0734bfa27b7698c72fb63f7fbb2a5e34024"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-05",
+      "order": 5,
+      "title": "有余数的除法及余数的含义",
+      "goals": [
+        {
+          "id": "meaning",
+          "text": "把分组中的剩余联系到余数"
+        },
+        {
+          "id": "notation",
+          "text": "读写有余数的除法算式"
+        },
+        {
+          "id": "parts",
+          "text": "解释商和余数在分物中的意义"
+        }
+      ],
+      "bounds": {
+        "divisorMax": 9,
+        "quotientMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4081",
+        "sx-g2-s2-4082",
+        "sx-g2-s2-4083",
+        "sx-g2-s2-4084",
+        "sx-g2-s2-4085",
+        "sx-g2-s2-4086",
+        "sx-g2-s2-4087",
+        "sx-g2-s2-4088",
+        "sx-g2-s2-4089",
+        "sx-g2-s2-4090"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4081": {
+          "main": [
+            "meaning"
+          ],
+          "variant": [
+            "meaning"
+          ],
+          "mainKey": "7b6a32b4:1d5c4715",
+          "variantKey": "74dc8eff:ebb83376",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4082": {
+          "main": [
+            "meaning"
+          ],
+          "variant": [
+            "meaning"
+          ],
+          "mainKey": "155ff5b1:3a9703c0",
+          "variantKey": "f3f5ec89:cf8f0828",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4083": {
+          "main": [
+            "notation"
+          ],
+          "variant": [
+            "notation"
+          ],
+          "mainKey": "d84d0ebf:4515d342",
+          "variantKey": "796e943d:19c23ada",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4084": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "75fa4980:c8b327f1",
+          "variantKey": "98bb77dd:fab0737a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4085": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "9478cb62:b8757a89",
+          "variantKey": "ba96ec1a:80e4840f",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4086": {
+          "main": [
+            "notation"
+          ],
+          "variant": [
+            "notation"
+          ],
+          "mainKey": "4c9a795b:6527427a",
+          "variantKey": "e3bff593:167bf5fa",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4087": {
+          "main": [
+            "meaning"
+          ],
+          "variant": [
+            "meaning"
+          ],
+          "mainKey": "05c9e16c:4820a501",
+          "variantKey": "09537f77:f3038802",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4088": {
+          "main": [
+            "notation"
+          ],
+          "variant": [
+            "notation"
+          ],
+          "mainKey": "50789bf9:6614f9a0",
+          "variantKey": "853f2dc3:39ba9a3a",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4089": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "4bc064ce:a2bd0e9d",
+          "variantKey": "59d9228a:ce74c835",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4090": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "304905ae:793d8d67",
+          "variantKey": "7cdd7b90:41d143fb",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "7d597437-6b6b-4293-abd7-19ddb31c8423",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/7d597437-6b6b-4293-abd7-19ddb31c8423.t/zh-CN/1776909194241/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "67a569b838393ea56509fd913fca917375f3c43d770bb74357d61fb29d00eef1",
+          "68f746c0579834817d265442dba50e027f60016d06f3515391095f148b109172",
+          "bce5862f120fdad94d9c0be5fee94473edfd0c5f69b0831bb920a38d9d20ff38",
+          "8cf2c4d006e18b0a3ffe139a0948b4425e7c23c2fd834d3f78841446a6907187",
+          "c92b79adfaeca651312c0d0a5b34fb2354c5ef296073aca535616aa841f920ff"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-06",
+      "order": 6,
+      "title": "余数与除数关系",
+      "goals": [
+        {
+          "id": "bound",
+          "text": "理解余数必须小于除数"
+        },
+        {
+          "id": "check",
+          "text": "检查分组和除法结果"
+        },
+        {
+          "id": "connection",
+          "text": "联系整除与有余数的情况"
+        }
+      ],
+      "bounds": {
+        "divisorMax": 9,
+        "quotientMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4101",
+        "sx-g2-s2-4102",
+        "sx-g2-s2-4103",
+        "sx-g2-s2-4104",
+        "sx-g2-s2-4105",
+        "sx-g2-s2-4106",
+        "sx-g2-s2-4107",
+        "sx-g2-s2-4108",
+        "sx-g2-s2-4109",
+        "sx-g2-s2-4110"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4101": {
+          "main": [
+            "bound"
+          ],
+          "variant": [
+            "bound"
+          ],
+          "mainKey": "fbcd7a47:ae280aaa",
+          "variantKey": "40e56b1a:b0c6c2ef",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4102": {
+          "main": [
+            "bound"
+          ],
+          "variant": [
+            "bound"
+          ],
+          "mainKey": "2bbf8013:90a728ae",
+          "variantKey": "fb608130:a744c98f",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4103": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "e74abd24:cbe92269",
+          "variantKey": "360a5d33:ed8fc218",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4104": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "2b71e899:87ec973a",
+          "variantKey": "a1d3f546:46c2ffc9",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4105": {
+          "main": [
+            "connection"
+          ],
+          "variant": [
+            "connection"
+          ],
+          "mainKey": "495e247c:9bb8e265",
+          "variantKey": "760f9cce:c2bacf89",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4106": {
+          "main": [
+            "connection"
+          ],
+          "variant": [
+            "connection"
+          ],
+          "mainKey": "ce6f9c91:760048fc",
+          "variantKey": "8b98e7b0:ee13bf5b",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4107": {
+          "main": [
+            "bound"
+          ],
+          "variant": [
+            "bound"
+          ],
+          "mainKey": "9ae36a26:abba1509",
+          "variantKey": "0936b8b8:45e4718b",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4108": {
+          "main": [
+            "bound"
+          ],
+          "variant": [
+            "bound"
+          ],
+          "mainKey": "4695d365:4fe7cc36",
+          "variantKey": "4ea0cc2f:c6c40074",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4109": {
+          "main": [
+            "connection"
+          ],
+          "variant": [
+            "connection"
+          ],
+          "mainKey": "4171fefe:4a816115",
+          "variantKey": "146b5073:7d716988",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4110": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "b2db52b0:d8b6ebe1",
+          "variantKey": "a9321a00:9b015abb",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "f817726c-74b3-0238-6be5-605db8e7f513",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/f817726c-74b3-0238-6be5-605db8e7f513.t/zh-CN/1776909194453/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "4d713ea1b82c40fac5564398b667c57ceaa4e4e791afef93b562755de38dc17f",
+          "a3bdb760ca6b32405177d73a7ed71c318ca36e19942ef1ed66f290e4b91f232e",
+          "08e4aa3e53cf24b7bfe8216a85a1303fb19e456e6577b0ee48c2b16ed2e7c2f5",
+          "d606dfceee8173501644baf3ddfdd7f0c1f58ffe9d5d8b2dcb91a29331cc84ef",
+          "d3b82bca8418031d8c6642cccd25165c242e832f444d81e8ce5b4af8de16c100"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-07",
+      "order": 7,
+      "title": "除法竖式及各部分名称",
+      "goals": [
+        {
+          "id": "parts",
+          "text": "辨认竖式中各数的意义"
+        },
+        {
+          "id": "steps",
+          "text": "联系分物理解竖式步骤"
+        },
+        {
+          "id": "calculate",
+          "text": "正确计算并核对商和余数"
+        }
+      ],
+      "bounds": {
+        "divisorMax": 9,
+        "quotientMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4121",
+        "sx-g2-s2-4122",
+        "sx-g2-s2-4123",
+        "sx-g2-s2-4124",
+        "sx-g2-s2-4125",
+        "sx-g2-s2-4126",
+        "sx-g2-s2-4127",
+        "sx-g2-s2-4128",
+        "sx-g2-s2-4129",
+        "sx-g2-s2-4130"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4121": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "22847664:d8576909",
+          "variantKey": "1ef6beed:3af28b2e",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4122": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "ab6bed63:df3480a8",
+          "variantKey": "64007f81:33240802",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4123": {
+          "main": [
+            "parts"
+          ],
+          "variant": [
+            "parts"
+          ],
+          "mainKey": "6da20f6f:91ec141e",
+          "variantKey": "a9c8efcc:737df1fd",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4124": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "27c10e2c:3a572c89",
+          "variantKey": "9e670e06:96527cb5",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4125": {
+          "main": [
+            "steps"
+          ],
+          "variant": [
+            "steps"
+          ],
+          "mainKey": "39c6414d:f157c342",
+          "variantKey": "d4738fc7:fd8149f8",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4126": {
+          "main": [
+            "steps"
+          ],
+          "variant": [
+            "steps"
+          ],
+          "mainKey": "23964533:0ec05f34",
+          "variantKey": "7fbb5aaf:8d1fbd38",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4127": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "d8de4193:e2ffbb72",
+          "variantKey": "3759bad7:c648dc38",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4128": {
+          "main": [
+            "steps"
+          ],
+          "variant": [
+            "steps"
+          ],
+          "mainKey": "a8d51a2b:1e986584",
+          "variantKey": "0dc5b9f2:a4f8d685",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4129": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "69f49582:8e565d23",
+          "variantKey": "bdb6f351:333f1886",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4130": {
+          "main": [
+            "steps"
+          ],
+          "variant": [
+            "steps"
+          ],
+          "mainKey": "e630a757:2bf3a182",
+          "variantKey": "a6f41f23:30bcc726",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "3eaaf9bf-e5d1-aea7-9015-7ff172520e08",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/3eaaf9bf-e5d1-aea7-9015-7ff172520e08.t/zh-CN/1776909194548/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pageSha256": [
+          "b531cc8dc0c3dea82bcfcd35748eee8d6feb1986277c62a2dd1fcd6c65af48eb",
+          "a21be6058e248b5873ada5b5bc9b778a1e12fa511eecf6242e309d0d5bba80de",
+          "c70c263dab1966f553ae01da96c1436474a15380bb8bf8b5701c8e784be9d913",
+          "7b5ec6ee80452f773fc8ae3201689a75a58081d995ac52d7849460b5ef7d1f7b",
+          "61b9ec44ec81500542a1651e81b1dbb8028023f5bdd461ff65b417aa7069930a",
+          "f6fa89063502c3236c36865cdd58a5a211660c047ef8632d461f8a2508d43507",
+          "47371252fdf35b52d80dfe4342af733379ba3fc7e5980dc09009ea2b5c458710"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-08",
+      "order": 8,
+      "title": "有余数除法的试商",
+      "goals": [
+        {
+          "id": "estimate",
+          "text": "用口诀选择合适的试商"
+        },
+        {
+          "id": "adjust",
+          "text": "根据乘积或余数调整商"
+        },
+        {
+          "id": "check",
+          "text": "用数量关系核对试商结果"
+        }
+      ],
+      "bounds": {
+        "divisorMax": 9,
+        "quotientMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4141",
+        "sx-g2-s2-4142",
+        "sx-g2-s2-4143",
+        "sx-g2-s2-4144",
+        "sx-g2-s2-4145",
+        "sx-g2-s2-4146",
+        "sx-g2-s2-4147",
+        "sx-g2-s2-4148",
+        "sx-g2-s2-4149",
+        "sx-g2-s2-4150"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4141": {
+          "main": [
+            "estimate"
+          ],
+          "variant": [
+            "estimate"
+          ],
+          "mainKey": "dffce726:f027f64f",
+          "variantKey": "8af0851a:ec0c7df9",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4142": {
+          "main": [
+            "adjust"
+          ],
+          "variant": [
+            "adjust"
+          ],
+          "mainKey": "3c83123b:26fda31e",
+          "variantKey": "fd14193b:975a70ee",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4143": {
+          "main": [
+            "adjust"
+          ],
+          "variant": [
+            "adjust"
+          ],
+          "mainKey": "4f161142:95f216db",
+          "variantKey": "b71a53e2:6ffa4fe5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4144": {
+          "main": [
+            "estimate"
+          ],
+          "variant": [
+            "estimate"
+          ],
+          "mainKey": "a0b7e81e:a888656f",
+          "variantKey": "f1eeda4e:9a339e87",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4145": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "ce7d33fb:151b3208",
+          "variantKey": "86b01191:d4301210",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4146": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "341e46e7:37d038ea",
+          "variantKey": "241357c8:c75e1ab5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4147": {
+          "main": [
+            "estimate"
+          ],
+          "variant": [
+            "estimate"
+          ],
+          "mainKey": "b5e1a471:b660da9a",
+          "variantKey": "f3b326d2:af502051",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4148": {
+          "main": [
+            "adjust"
+          ],
+          "variant": [
+            "adjust"
+          ],
+          "mainKey": "e73a746e:eae03563",
+          "variantKey": "19582f5b:f6db88c6",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4149": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "25c1897d:e6357706",
+          "variantKey": "378f51f0:97b2434d",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4150": {
+          "main": [
+            "estimate"
+          ],
+          "variant": [
+            "estimate"
+          ],
+          "mainKey": "483659a4:27933a05",
+          "variantKey": "12770911:dc8b30dc",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "b23f8a77-1adb-67d6-88d6-b9b8cebb3ad9",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/b23f8a77-1adb-67d6-88d6-b9b8cebb3ad9.t/zh-CN/1780541609215/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pageSha256": [
+          "2364294d7b2ba601687d31491ab09b36affa4d9af943827d72306d9d829fa16d",
+          "c885fca967783069b0c5d2e2e96a96b969d01397e56b49c1dbc6daecf8307fc2",
+          "9542dbcf5af32c39903af64260fc1c546247826cdee6a66bfc183bdf1267bbd3",
+          "537051938d186899047751104dc4d3424067b116053f960ab09e529d6f33c97c"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-09",
+      "order": 9,
+      "title": "用“进一法”或“去尾法”解决问题",
+      "goals": [
+        {
+          "id": "roundup",
+          "text": "全部装下时根据余数增加一份"
+        },
+        {
+          "id": "discard",
+          "text": "只计算完整份时正确处理剩余"
+        },
+        {
+          "id": "interpret",
+          "text": "解释实际问题中结果的单位与含义"
+        }
+      ],
+      "bounds": {
+        "oneDivisionOnly": true
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4161",
+        "sx-g2-s2-4162",
+        "sx-g2-s2-4163",
+        "sx-g2-s2-4164",
+        "sx-g2-s2-4165",
+        "sx-g2-s2-4166",
+        "sx-g2-s2-4167",
+        "sx-g2-s2-4168",
+        "sx-g2-s2-4169",
+        "sx-g2-s2-4170"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4161": {
+          "main": [
+            "roundup"
+          ],
+          "variant": [
+            "roundup"
+          ],
+          "mainKey": "74a1b8b3:ed605b66",
+          "variantKey": "d6ffa7aa:33aa0b75",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4162": {
+          "main": [
+            "discard"
+          ],
+          "variant": [
+            "discard"
+          ],
+          "mainKey": "6192be3f:984c5cd4",
+          "variantKey": "f87118c1:c715705a",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4163": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "f704b7db:d3f8e246",
+          "variantKey": "c7dd5b31:de6a09c6",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4164": {
+          "main": [
+            "roundup"
+          ],
+          "variant": [
+            "roundup"
+          ],
+          "mainKey": "e0f79a02:30b8cc8d",
+          "variantKey": "42f9c753:9c242de2",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4165": {
+          "main": [
+            "roundup"
+          ],
+          "variant": [
+            "roundup"
+          ],
+          "mainKey": "7966b8f4:e411d0ed",
+          "variantKey": "d8f8ab80:6939271b",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4166": {
+          "main": [
+            "discard"
+          ],
+          "variant": [
+            "discard"
+          ],
+          "mainKey": "805dc3fc:43932405",
+          "variantKey": "2bd9f19d:c06c2b0a",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4167": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "77587bb9:67100bd6",
+          "variantKey": "7c814bc6:812b8a75",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4168": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "09dec3c2:afe3864f",
+          "variantKey": "67e72615:3e1de180",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4169": {
+          "main": [
+            "discard"
+          ],
+          "variant": [
+            "discard"
+          ],
+          "mainKey": "e6b3777f:bef6479a",
+          "variantKey": "1a49625b:3efe7d64",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4170": {
+          "main": [
+            "interpret"
+          ],
+          "variant": [
+            "interpret"
+          ],
+          "mainKey": "cc615599:3641c666",
+          "variantKey": "e3fae684:74c8ba1d",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "e15a8573-884a-503f-db83-77c296981804",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/e15a8573-884a-503f-db83-77c296981804.t/zh-CN/1776909195302/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "2d48f851fc7a25e658e425475c9acaaf11c95d5bfececc6030a56bae6fe1f174",
+          "7e612142229c0c1c86335c20457c9282d943f035fb25b7f66ce4875c2f5c15ad",
+          "69f8150392a5dc0cbefa78d8d2ff4e7eea88c420a862bfc38152ad47f7f156a0",
+          "d6f0c9ec6ea05c2dbb5ff2f7b10f36bfb2fd4b9947fec0b3919648f2968ef6d4",
+          "0c450cdcfcffab0d58f8e3c2d0d6ea2f49c10a614491afa7953746c3f39bb138"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-10",
+      "order": 10,
+      "title": "用有余数的除法解决周期问题",
+      "goals": [
+        {
+          "id": "cycle",
+          "text": "找出重复排列的一组"
+        },
+        {
+          "id": "position",
+          "text": "用余数或整除定位组内位置"
+        },
+        {
+          "id": "check",
+          "text": "检查组界与排列结果"
+        }
+      ],
+      "bounds": {
+        "periodMax": 4
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4181",
+        "sx-g2-s2-4182",
+        "sx-g2-s2-4183",
+        "sx-g2-s2-4184",
+        "sx-g2-s2-4185",
+        "sx-g2-s2-4186",
+        "sx-g2-s2-4187",
+        "sx-g2-s2-4188",
+        "sx-g2-s2-4189",
+        "sx-g2-s2-4190"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4181": {
+          "main": [
+            "cycle"
+          ],
+          "variant": [
+            "cycle"
+          ],
+          "mainKey": "e5518cc6:a49c51b9",
+          "variantKey": "66adcc28:656970d9",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4182": {
+          "main": [
+            "position"
+          ],
+          "variant": [
+            "position"
+          ],
+          "mainKey": "4eea37b8:03c430d7",
+          "variantKey": "b531c4d8:c6508031",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4183": {
+          "main": [
+            "position"
+          ],
+          "variant": [
+            "position"
+          ],
+          "mainKey": "c76b508c:c1f07ddb",
+          "variantKey": "104bd30d:e3daf988",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4184": {
+          "main": [
+            "cycle"
+          ],
+          "variant": [
+            "cycle"
+          ],
+          "mainKey": "4a022897:19244a48",
+          "variantKey": "e9561d4c:2b8869c9",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4185": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "190a467f:d648c30c",
+          "variantKey": "306eb56f:820c679a",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4186": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "a2768a89:f486aaec",
+          "variantKey": "bb1c344f:4de9f918",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4187": {
+          "main": [
+            "cycle"
+          ],
+          "variant": [
+            "cycle"
+          ],
+          "mainKey": "55f4209c:f62ae63f",
+          "variantKey": "fa65a791:62112b8a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4188": {
+          "main": [
+            "position"
+          ],
+          "variant": [
+            "position"
+          ],
+          "mainKey": "058220d8:39967675",
+          "variantKey": "32deedce:8e3e4879",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4189": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "a16cd846:88bef44d",
+          "variantKey": "7514711b:65b67e0c",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4190": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "834470bc:c82054fd",
+          "variantKey": "b720fcf3:b922ac22",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "8675ca33-6388-fadf-3722-59657ca5c5c4",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/8675ca33-6388-fadf-3722-59657ca5c5c4.t/zh-CN/1776909195176/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "1b94854ebd83117bd857fba76f3fa5d40cd163d5e0d96671e3e96240d72a3810",
+          "8306716d82945435455ac64eb59a09225691b102645a728b4dd51696199be456",
+          "cc5000eb2fa242f6cc5a182a868c907a1c8d0c5084facbbea729f207c5e03a5e",
+          "4d498dcb5c8f27d09ede66eb79360ba50b593764ec2a43b14e0cfbdbf6fb6ec0",
+          "4671521e929fb97c72e05c5b5e7cf7ade51193c1afb93f9eefffaf7628487667",
+          "8d33dc1d5ac955c3795ea42eedca7aeb669f864be3ab208293658eb8f0cde23a"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-11",
+      "order": 11,
+      "title": "整理和复习",
+      "goals": [
+        {
+          "id": "organize",
+          "text": "整理有余数除法的知识联系"
+        },
+        {
+          "id": "calculate",
+          "text": "核对商、余数及其关系"
+        },
+        {
+          "id": "apply",
+          "text": "按情境选择处理余数的方法"
+        }
+      ],
+      "bounds": {},
+      "activeQuestionIds": [
+        "sx-g2-s2-4201",
+        "sx-g2-s2-4202",
+        "sx-g2-s2-4203",
+        "sx-g2-s2-4204",
+        "sx-g2-s2-4205",
+        "sx-g2-s2-4206",
+        "sx-g2-s2-4207",
+        "sx-g2-s2-4208",
+        "sx-g2-s2-4209",
+        "sx-g2-s2-4210"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4201": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "9b843a8e:4df2f937",
+          "variantKey": "f49c0b9b:212e0652",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4202": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "cc439325:90cd427c",
+          "variantKey": "bc7b96ae:58293d09",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4203": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "27c10e2c:3a572c89",
+          "variantKey": "9e670e06:96527cb5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4204": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "74a1b8b3:ed605b66",
+          "variantKey": "d6ffa7aa:33aa0b75",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4205": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "6192be3f:984c5cd4",
+          "variantKey": "f87118c1:c715705a",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4206": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "d704c49e:c2102d81",
+          "variantKey": "48810c4d:aefa8fbc",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4207": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "69f49582:8e565d23",
+          "variantKey": "bdb6f351:333f1886",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4208": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "cc615599:3641c666",
+          "variantKey": "e3fae684:74c8ba1d",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4209": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "d3ffe5fb:0c15686a",
+          "variantKey": "13dd6260:af11c4f5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4210": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "84a8e743:e5f6b43a",
+          "variantKey": "ac64f53c:ec15b2cd",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "7a281c8e-842c-8657-db1d-f3cedecfb8c6",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/7a281c8e-842c-8657-db1d-f3cedecfb8c6.t/zh-CN/1776909195101/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "75fda20363e8f6421fadf0de74f66e094a6a1a93fb67ff4fef96527f7f398487",
+          "6fa6fd63033919c9eac8052dd93d3bbb2c89c64f3f400abdd45bbeea185b43f7",
+          "b858b6cb05214a77b138d2abf57d1effcf1eaccaa3f565993c7d4e9394af3ba6",
+          "fb383aec60a64729ba806a30023c62a97f0ef7f38798317159743bc9343f2640",
+          "ed8ef92328748205c86498fd5edcfa1bd8f79cdf08f4a525df0847441ba87b07"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-12",
+      "order": 12,
+      "title": "数量间的乘除关系、倍的认识",
+      "goals": [
+        {
+          "id": "unit",
+          "text": "确定用作一份的比较量"
+        },
+        {
+          "id": "multiple",
+          "text": "把倍理解为包含几个相同数量"
+        },
+        {
+          "id": "model",
+          "text": "联系一份数、份数与总数"
+        }
+      ],
+      "bounds": {
+        "factorMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4221",
+        "sx-g2-s2-4222",
+        "sx-g2-s2-4223",
+        "sx-g2-s2-4224",
+        "sx-g2-s2-4225",
+        "sx-g2-s2-4226",
+        "sx-g2-s2-4227",
+        "sx-g2-s2-4228",
+        "sx-g2-s2-4229",
+        "sx-g2-s2-4230"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4221": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "35cd75b7:96523d0a",
+          "variantKey": "ed5a15fb:65dd448e",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4222": {
+          "main": [
+            "multiple"
+          ],
+          "variant": [
+            "multiple"
+          ],
+          "mainKey": "86d342d7:de516394",
+          "variantKey": "d37399f9:3438a138",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4223": {
+          "main": [
+            "multiple"
+          ],
+          "variant": [
+            "multiple"
+          ],
+          "mainKey": "beb7a0c5:557ada9e",
+          "variantKey": "c6bd2c53:3dd8a4bc",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4224": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "60dc81db:50c5dbf8",
+          "variantKey": "071fefef:b14605f4",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4225": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "f8f426e1:db141870",
+          "variantKey": "12860908:cfbfc577",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4226": {
+          "main": [
+            "multiple"
+          ],
+          "variant": [
+            "multiple"
+          ],
+          "mainKey": "7e7d679d:3cf140a4",
+          "variantKey": "3f51e6a1:b6b89964",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4227": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "ef83e31c:43b4ef17",
+          "variantKey": "2bebd0c0:cfe7f953",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4228": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "876da8da:9aa4907f",
+          "variantKey": "806fc835:afec9d84",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4229": {
+          "main": [
+            "multiple"
+          ],
+          "variant": [
+            "multiple"
+          ],
+          "mainKey": "64b7c089:302ee940",
+          "variantKey": "971acf49:0b2e0332",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4230": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "8d82c1c5:1fa622e6",
+          "variantKey": "7a83bc7b:e38b2808",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "ff1f2f88-03b2-c32e-f997-ec8ab2673c06",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/ff1f2f88-03b2-c32e-f997-ec8ab2673c06.t/zh-CN/1778661342466/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "1f1c644e97c18a2a6ba38d21d13075da54d6f2db42a8efc1a93c9f6d3042bd05",
+          "3cddbb8699928d707012b8f723cce09fd0660ff97f2f7eed91e20fa08dff49eb",
+          "97340dd1190498bd4a77d528b3c9e226428cbaf40d811d0b7531fa68785ec02a",
+          "666479794c0e3126df46f7f77ff9ffe6bb5de357ccaefdaa75e9506d7ceb44d1",
+          "d8b86f89b1dbff4dd071e4ad885d5c36b93d4d5a16e745f73cbb572b8af4cfb3",
+          "324d68e2e18c0a5595a17a9458905409461d78b3d9d54c5ce4072f93735ed0a8"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-13",
+      "order": 13,
+      "title": "求一个数是另一个数的几倍",
+      "goals": [
+        {
+          "id": "unit",
+          "text": "明确被比较的标准量"
+        },
+        {
+          "id": "model",
+          "text": "用除法表示求几倍"
+        },
+        {
+          "id": "check",
+          "text": "检查倍数及其含义"
+        }
+      ],
+      "bounds": {
+        "factorMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4241",
+        "sx-g2-s2-4242",
+        "sx-g2-s2-4243",
+        "sx-g2-s2-4244",
+        "sx-g2-s2-4245",
+        "sx-g2-s2-4246",
+        "sx-g2-s2-4247",
+        "sx-g2-s2-4248",
+        "sx-g2-s2-4249",
+        "sx-g2-s2-4250"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4241": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "6caee3f3:68ebe0a8",
+          "variantKey": "595552a5:140d2b16",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4242": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "d146b390:e6b98e83",
+          "variantKey": "85df090a:2a202da7",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4243": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "b363493d:9af773ec",
+          "variantKey": "5b4e3703:949ecb32",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4244": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "86c3d81d:6a2d7212",
+          "variantKey": "14e034c3:dec89df4",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4245": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "f3f08d04:76706007",
+          "variantKey": "35133ff9:8b92d1e6",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4246": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "e493df67:29ad8d38",
+          "variantKey": "9f50d49d:80da7cd8",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4247": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "25862dde:2dc2ad0f",
+          "variantKey": "f8a82e50:85d404ad",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4248": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "107fb6b6:56461f53",
+          "variantKey": "d878bef0:ee5dfb49",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4249": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "6a6b9237:4633d97c",
+          "variantKey": "0ce1c5ba:4b505857",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4250": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "e1d4efca:92f319ef",
+          "variantKey": "5749c4b8:05219fcf",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "142bc84d-c631-0500-a1eb-177b80565382",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/142bc84d-c631-0500-a1eb-177b80565382.t/zh-CN/1778661342646/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "6afa243d8a924ef99d0dd77b79a30e8350bdda1871da59fa03d617eef731f6af",
+          "dab00041f0acb7aab7271478924808f120c5c50be3f4dd7208137946f9f89550",
+          "b3def8037191297f6aeca4749da2b591ebcefb60692542c89a4775c010a12ebb",
+          "f9f881ee343aa044868909ae4ce16711104dd5d9f8fa8178052d5b3789d0266f",
+          "450943013264c6bf84337143d916fcdc14dd083110a77313be130c12a234ab2f"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-14",
+      "order": 14,
+      "title": "求一个数的几倍是多少",
+      "goals": [
+        {
+          "id": "model",
+          "text": "把求几倍转化为几个几"
+        },
+        {
+          "id": "calculate",
+          "text": "用乘法求对应数量"
+        },
+        {
+          "id": "check",
+          "text": "联系表示方法核对结果"
+        }
+      ],
+      "bounds": {
+        "factorMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4261",
+        "sx-g2-s2-4262",
+        "sx-g2-s2-4263",
+        "sx-g2-s2-4264",
+        "sx-g2-s2-4265",
+        "sx-g2-s2-4266",
+        "sx-g2-s2-4267",
+        "sx-g2-s2-4268",
+        "sx-g2-s2-4269",
+        "sx-g2-s2-4270"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4261": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "b79ab80b:9562cfce",
+          "variantKey": "4f4049c9:b4d05934",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4262": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "b2765f3b:f6030a74",
+          "variantKey": "96165ab9:55b15054",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4263": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "28e2cb3f:b2a9f766",
+          "variantKey": "213a9ed4:51548ac3",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4264": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "097839f7:cff3fd2c",
+          "variantKey": "e140dbda:e0611bc1",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4265": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "814567ec:6658bef7",
+          "variantKey": "b0f49e5a:c091ef65",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4266": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "4877a968:197a96ab",
+          "variantKey": "c940fa4e:403065cb",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4267": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "f5f45b6b:f72ed8d8",
+          "variantKey": "b5e5090f:5ed21516",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4268": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "38d5c390:7a6088c3",
+          "variantKey": "7a7c6dae:aee14fe5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4269": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "0c798a2f:bdeabb3c",
+          "variantKey": "0d951c1a:e994d76d",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4270": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "cf916871:5c9b43c8",
+          "variantKey": "5155fab6:c786a7eb",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "6e4209b5-03a5-0a8f-f3f3-868b73f2fdb4",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/6e4209b5-03a5-0a8f-f3f3-868b73f2fdb4.t/zh-CN/1778661342832/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "bd567ed1a54d15fed71500d4c927ea1ec3c96de17e597424af2e8bcffbdc3574",
+          "707e5dffd2b2c0f5e79a1c34e1f5b5b9b4af79b2d8d71be897ab09c1385149b1",
+          "39e19976649a6f6d7192b3ac8be2545b923ab4e509f72766f65d73d346f042f7",
+          "23fd736e8271a63fb2bfeab799b2a9693ca19a5fce108eeea36285733fb5dd42",
+          "47def909a4722c7bd99343abaf8bc27382d167f7942e47353b7fc0a143495bb7"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-15",
+      "order": 15,
+      "title": "已知一个数的几倍是多少，求这个数",
+      "goals": [
+        {
+          "id": "unit",
+          "text": "明确未知的一份量"
+        },
+        {
+          "id": "model",
+          "text": "用除法求一份量"
+        },
+        {
+          "id": "check",
+          "text": "把结果代回倍数关系检查"
+        }
+      ],
+      "bounds": {
+        "factorMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4281",
+        "sx-g2-s2-4282",
+        "sx-g2-s2-4283",
+        "sx-g2-s2-4284",
+        "sx-g2-s2-4285",
+        "sx-g2-s2-4286",
+        "sx-g2-s2-4287",
+        "sx-g2-s2-4288",
+        "sx-g2-s2-4289",
+        "sx-g2-s2-4290"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4281": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "03d152bf:9eefd596",
+          "variantKey": "072b72c8:6bac8283",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4282": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "ebd0497f:8240a034",
+          "variantKey": "2457c7c5:f40d1852",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4283": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "69567a37:8427488a",
+          "variantKey": "696b0742:bf44ddf1",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4284": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "5f20ad30:56335271",
+          "variantKey": "905cd13e:7eb8bf1f",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4285": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "258c2195:802a5206",
+          "variantKey": "c194cf4e:c19ccf0b",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4286": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "4a8df06f:f22f3bd6",
+          "variantKey": "c5e61123:24413c96",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4287": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "63fbc949:7bc71b28",
+          "variantKey": "a9604c76:441d4529",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4288": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "dcd6a88a:8e5ffa29",
+          "variantKey": "172eac63:b2b8b17e",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4289": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "5567717b:b4d348ce",
+          "variantKey": "2dd1d98c:e8fcfdf3",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4290": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "4059ead6:2a8539ad",
+          "variantKey": "c9da504e:775345af",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "7ac6f0f3-4006-b3d0-eb7c-8043a7631f6f",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/7ac6f0f3-4006-b3d0-eb7c-8043a7631f6f.t/zh-CN/1778661343010/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pageSha256": [
+          "4cbfd70b95a934f91235f6e47d694c7155b6ac35109e2db3cbd0828c7bda292e",
+          "338bd246f4185478f85adb25623481043cc8437d4347db67661e10eb4a786a75",
+          "bbab272320591f306c595dc27807d82cb537689deba8bf12a593da0a9ba4b03d",
+          "c1b41b85ba5ae144dea71b1830c8d357485da05c72efbbc82f3d1cb783ce473a",
+          "d561560bfb1907f95bfb893561c3fe08d9113381197b2ad1b7749c168ad072d4",
+          "e9499c4e34f184c14fc45114a5f5ba431dfc995038d8e83ae41a847aeb460010",
+          "7f03d2a0ca0ddc0a80d6242f95ab4802e37c5c3993bcd07337cdd68c674e6cc2"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-16",
+      "order": 16,
+      "title": "连续两问的实际问题",
+      "goals": [
+        {
+          "id": "dependency",
+          "text": "找到第二问需要的中间数量"
+        },
+        {
+          "id": "calculate",
+          "text": "按先后顺序解决连续两问"
+        },
+        {
+          "id": "explain",
+          "text": "解释图示和两个结果的联系"
+        }
+      ],
+      "bounds": {
+        "twoQuestions": true
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4301",
+        "sx-g2-s2-4302",
+        "sx-g2-s2-4303",
+        "sx-g2-s2-4304",
+        "sx-g2-s2-4305",
+        "sx-g2-s2-4306",
+        "sx-g2-s2-4307",
+        "sx-g2-s2-4308",
+        "sx-g2-s2-4309",
+        "sx-g2-s2-4310"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4301": {
+          "main": [
+            "dependency"
+          ],
+          "variant": [
+            "dependency"
+          ],
+          "mainKey": "19c1498f:e3a65c80",
+          "variantKey": "adf43eed:46c553a0",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4302": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "3bffc7ce:3e233711",
+          "variantKey": "af93f73a:416eb571",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4303": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "0fd7d510:4410ec6d",
+          "variantKey": "935fc66a:10a9038d",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4304": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "2979ba55:ff7554a8",
+          "variantKey": "7855e671:1bf1e44c",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4305": {
+          "main": [
+            "dependency"
+          ],
+          "variant": [
+            "dependency"
+          ],
+          "mainKey": "3dcfb3ed:47358350",
+          "variantKey": "f5b43641:64c6fa68",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4306": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "c89580d9:28e93da8",
+          "variantKey": "b45d6819:5ddb7820",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4307": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "a810e17d:c4944c0e",
+          "variantKey": "bb873929:6b971bce",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4308": {
+          "main": [
+            "dependency"
+          ],
+          "variant": [
+            "dependency"
+          ],
+          "mainKey": "df5553ab:19fec2be",
+          "variantKey": "0a005879:b0d19e50",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4309": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "33ead37d:7337020c",
+          "variantKey": "e873d724:33875a85",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4310": {
+          "main": [
+            "dependency"
+          ],
+          "variant": [
+            "dependency"
+          ],
+          "mainKey": "ecb12d7c:f982ba5d",
+          "variantKey": "f8c4a322:f4c4fc1d",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "4ee7c8fe-2709-9ef3-1918-6f2825658c54",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/4ee7c8fe-2709-9ef3-1918-6f2825658c54.t/zh-CN/1778661343052/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "113be88d09ab20b47e6834b29a58ac1e5dbd175e3343f4176291809987b3791f",
+          "e428d8201ddcf542073d2a007eb91467f3f66a9aef58fb4c583fb19e07664b82",
+          "6beb46352715a615543ac8e82e50eecea6efba80e5b3307a08f29e1515d5b2bf",
+          "f9c3aa3a188d9a17cb38d569db069f3283176b710f5ef23d8f6f38fe85c4a90c",
+          "600c8977e9ccb181c6db80d471543962e3b11cbe4dbb358ff35fd1c807295aef"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-17",
+      "order": 17,
+      "title": "提问题、补条件",
+      "goals": [
+        {
+          "id": "question",
+          "text": "根据条件提出可解的问题"
+        },
+        {
+          "id": "condition",
+          "text": "根据问题补充必要条件"
+        },
+        {
+          "id": "check",
+          "text": "辨别信息是否充分和相关"
+        }
+      ],
+      "bounds": {},
+      "activeQuestionIds": [
+        "sx-g2-s2-4321",
+        "sx-g2-s2-4322",
+        "sx-g2-s2-4323",
+        "sx-g2-s2-4324",
+        "sx-g2-s2-4325",
+        "sx-g2-s2-4326",
+        "sx-g2-s2-4327",
+        "sx-g2-s2-4328",
+        "sx-g2-s2-4329",
+        "sx-g2-s2-4330"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4321": {
+          "main": [
+            "question"
+          ],
+          "variant": [
+            "question"
+          ],
+          "mainKey": "c4af3c60:9a524b03",
+          "variantKey": "cf5dfeb6:f3d2f223",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4322": {
+          "main": [
+            "condition"
+          ],
+          "variant": [
+            "condition"
+          ],
+          "mainKey": "289ab105:da53c478",
+          "variantKey": "99ff9e04:e1b8f997",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4323": {
+          "main": [
+            "condition"
+          ],
+          "variant": [
+            "condition"
+          ],
+          "mainKey": "40f66de5:aae8e010",
+          "variantKey": "ff50df26:b24e152f",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4324": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "7d5c9c6c:bf835af9",
+          "variantKey": "c20cbc44:498a2695",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4325": {
+          "main": [
+            "question"
+          ],
+          "variant": [
+            "question"
+          ],
+          "mainKey": "db03bed8:50c75685",
+          "variantKey": "6fdf1342:4cbab5a5",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4326": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "8743fd05:5f718888",
+          "variantKey": "cbc1f1c5:433b7e4a",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4327": {
+          "main": [
+            "condition"
+          ],
+          "variant": [
+            "condition"
+          ],
+          "mainKey": "a38633c8:d4e06c01",
+          "variantKey": "3274d0a9:88c2096a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4328": {
+          "main": [
+            "question"
+          ],
+          "variant": [
+            "question"
+          ],
+          "mainKey": "f801faa1:23343afc",
+          "variantKey": "98077220:b3c014c3",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4329": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "2157c40d:d7be9384",
+          "variantKey": "57a6a573:867ea3fa",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4330": {
+          "main": [
+            "condition"
+          ],
+          "variant": [
+            "condition"
+          ],
+          "mainKey": "c29ec76a:a971eb53",
+          "variantKey": "4fde8085:e691af72",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "7e5202f8-f4ca-1c10-6755-1610a243d4d9",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/7e5202f8-f4ca-1c10-6755-1610a243d4d9.t/zh-CN/1778661343243/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "pageSha256": [
+          "d533457cf51a98800a0a2fd7fe5aca0ec0b64ef0ba8f6bbe4a643ab47ade1643",
+          "0e06928b4fda18177ae969dddf6d68ce91367e1693d9a1d57b981d88a495b82e",
+          "ca809af93b7953c48655df3b383b97b1e244036a46ce78d36b2c81d7b01c671c",
+          "016594f8f66b69424fafe72d63e4596c53c1d7aacd1723a84fd5212fc20b2f6a",
+          "8e9d89e1c049cd84d040d73ab4cbfc582cd1a15d74427556bcb347b7eb1830bb",
+          "6510d2cf34f22f95b0e8bd0c251c5067d916be27eff82042da074a11754f6579",
+          "78aae91792eef4cf76976f767881ab7d2b58855851cf7c207e7555774c026800"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-18",
+      "order": 18,
+      "title": "整理和复习1",
+      "goals": [
+        {
+          "id": "organize",
+          "text": "区分三类倍数关系问题"
+        },
+        {
+          "id": "model",
+          "text": "按所求数量选择乘除法"
+        },
+        {
+          "id": "check",
+          "text": "比较相差关系与倍数关系"
+        }
+      ],
+      "bounds": {
+        "factorMax": 9
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4341",
+        "sx-g2-s2-4342",
+        "sx-g2-s2-4343",
+        "sx-g2-s2-4344",
+        "sx-g2-s2-4345",
+        "sx-g2-s2-4346",
+        "sx-g2-s2-4347",
+        "sx-g2-s2-4348",
+        "sx-g2-s2-4349",
+        "sx-g2-s2-4350"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4341": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "9a6eb1c1:1de92cf2",
+          "variantKey": "0b587563:6acc74fa",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4342": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "6caee3f3:68ebe0a8",
+          "variantKey": "595552a5:140d2b16",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4343": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "b79ab80b:9562cfce",
+          "variantKey": "4f4049c9:b4d05934",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4344": {
+          "main": [
+            "model"
+          ],
+          "variant": [
+            "model"
+          ],
+          "mainKey": "ebd0497f:8240a034",
+          "variantKey": "2457c7c5:f40d1852",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4345": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "10890d12:958e05ef",
+          "variantKey": "1b122a0e:0eec9373",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4346": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "478410d1:81a0ca40",
+          "variantKey": "693ceb39:9ec55dfc",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4347": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "097839f7:cff3fd2c",
+          "variantKey": "e140dbda:e0611bc1",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4348": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "e864f66e:9edebd8b",
+          "variantKey": "f7103e68:7e412e81",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4349": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "4a8df06f:f22f3bd6",
+          "variantKey": "c5e61123:24413c96",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4350": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "07b3fb22:544b9649",
+          "variantKey": "23f14561:42124a22",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "0c0d92eb-673f-da48-c3e7-4533a26ddae0",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/0c0d92eb-673f-da48-c3e7-4533a26ddae0.t/zh-CN/1778661343332/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "d0a67af177311de3cf5f76c8afe73da5962a39b002d6dcd27d886f017bef81c3",
+          "a0972b18d563c7d14b42163618524447b900b3f0d0286ebf439fc6f3ed229d19",
+          "ee6e96fc3384931e210ba3bcc746b0fee6a06f73e52894b0728b63429178c181",
+          "021f9a1be56e8b692549ae5b5acfcf33a5028ecc684e91fb8a6d483679e332ae",
+          "cd44fa8ef99a3c13c191a652fbeedf5d0bd0599df4d1d4454142f4fd7c21cd1f",
+          "81c61b9c94b270192cd7a70def4dcac41f9a80a414390a0dbc1883f793a3616e"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-19",
+      "order": 19,
+      "title": "认识几百几十几的数",
+      "goals": [
+        {
+          "id": "compose",
+          "text": "联系百、十、个理解数的组成"
+        },
+        {
+          "id": "readwrite",
+          "text": "读写千以内的数"
+        },
+        {
+          "id": "count",
+          "text": "按计数单位正确数数"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4361",
+        "sx-g2-s2-4362",
+        "sx-g2-s2-4363",
+        "sx-g2-s2-4364",
+        "sx-g2-s2-4365",
+        "sx-g2-s2-4366",
+        "sx-g2-s2-4367",
+        "sx-g2-s2-4368",
+        "sx-g2-s2-4369",
+        "sx-g2-s2-4370"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4361": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "4ada486b:7a4f98fa",
+          "variantKey": "aa90ebe1:5fc49940",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4362": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "6fdf3b30:33f6fcb9",
+          "variantKey": "28f52eec:7fd52e5d",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4363": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "e876bdc4:3d0b3b47",
+          "variantKey": "7203ac88:322d6e55",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4364": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "5eb2b4f0:a75291cd",
+          "variantKey": "d9b071dd:f2f135aa",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4365": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "200b2151:18ed3984",
+          "variantKey": "e4bf92fb:70c81f0a",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4366": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "502fedda:a2c85b59",
+          "variantKey": "e9922d5d:3aadefbc",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4367": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "8a48e3a3:2e9f902c",
+          "variantKey": "2d37717e:250992cf",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4368": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "3e18f743:ea97b1e4",
+          "variantKey": "c139e751:1109bb66",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4369": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "fc24c30d:5bbcd3f4",
+          "variantKey": "fdb5481d:ef933ff4",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4370": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "02eca125:5936c6c2",
+          "variantKey": "965d59b2:a62d0747",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "429e8dfb-949a-b561-dbbb-eea9ebdcf2f0",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/429e8dfb-949a-b561-dbbb-eea9ebdcf2f0.t/zh-CN/1780884485114/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "cdd5ade1b7ff0aa3d1e42571ef41e0dc2a2759ed03dd1dda8926ecb670f6129d",
+          "811e598c6ca0ead43623d85a30aa46b30fdd409aa0207684e77dc4976bc44af5",
+          "18ff72d9d97c999342adab0e64541bbc1242f6be5748dcfb7245490aeeb0925a",
+          "29164e0387289b6cc4a2b88747f199c8510e4ef6e64fefd34a0816878e0dbd06",
+          "edb97b0df3e7487e75d6f62bf96e8d9599a35052f335783c6aaea775486fbe32",
+          "5d6e70ae3626fe652f18a386b649120c5934b7151f6df24709ea55e3a5b20a82"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-20",
+      "order": 20,
+      "title": "认识1000",
+      "goals": [
+        {
+          "id": "thousand",
+          "text": "理解一千和十个百的联系"
+        },
+        {
+          "id": "count",
+          "text": "经历跨越999的计数"
+        },
+        {
+          "id": "place",
+          "text": "解释1000中的数位意义"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 1000
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4381",
+        "sx-g2-s2-4382",
+        "sx-g2-s2-4383",
+        "sx-g2-s2-4384",
+        "sx-g2-s2-4385",
+        "sx-g2-s2-4386",
+        "sx-g2-s2-4387",
+        "sx-g2-s2-4388",
+        "sx-g2-s2-4389",
+        "sx-g2-s2-4390"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4381": {
+          "main": [
+            "thousand"
+          ],
+          "variant": [
+            "thousand"
+          ],
+          "mainKey": "8df887fa:223b94ef",
+          "variantKey": "6a7dd977:befeef00",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4382": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "91a6d7e9:eecf6598",
+          "variantKey": "f53fb8c3:316d996a",
+          "mainAnswer": "D",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4383": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "7e12aa88:8710a667",
+          "variantKey": "045ce99a:745b84f5",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4384": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "e9d974f6:2118b233",
+          "variantKey": "0c5e2cc0:c9b0246d",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4385": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "22861bb8:9138a3d9",
+          "variantKey": "3756d28a:d1c1b591",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4386": {
+          "main": [
+            "thousand"
+          ],
+          "variant": [
+            "thousand"
+          ],
+          "mainKey": "c04f4d22:8c464153",
+          "variantKey": "22416d9e:d40eb719",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4387": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "f0f7096e:c9da86c7",
+          "variantKey": "232a7bdb:0bca84d8",
+          "mainAnswer": "C",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4388": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "030f0429:67129672",
+          "variantKey": "5f997731:7e012bf0",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4389": {
+          "main": [
+            "thousand"
+          ],
+          "variant": [
+            "thousand"
+          ],
+          "mainKey": "36577b7e:444b878b",
+          "variantKey": "27f0a7a7:95ee4c88",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4390": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "db5f6d7c:4bea4159",
+          "variantKey": "adad4180:270ddb45",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "5cf44001-46f8-2b91-7f6d-0b33fb9e1ef1",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/5cf44001-46f8-2b91-7f6d-0b33fb9e1ef1.t/zh-CN/1780884485270/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "667e3146c8c67ddcb49f913b4fed4f550f28283e81602e346c8c3e3a20e3bb22",
+          "b0d799759a600439144977796d596380494661b9a033721329caa15c7356f339",
+          "173cb556627fb898c2abe408f550c5c1304ed8d593e870c7590d8fe8b0d2b794",
+          "ca5faf54bca7b7c66a75e91073e57e4f463f0bda76f0dc8024663af8ab20d46c",
+          "bc23e9abac16fc837c6a9e05ab0c4080e8f0cf2213767960198129935e211afa"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-21",
+      "order": 21,
+      "title": "认识几千几百几十几的数",
+      "goals": [
+        {
+          "id": "compose",
+          "text": "把四位数对应到千百十个"
+        },
+        {
+          "id": "readwrite",
+          "text": "读写几千几百几十几的数"
+        },
+        {
+          "id": "count",
+          "text": "按计数单位数四位数"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 9999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4401",
+        "sx-g2-s2-4402",
+        "sx-g2-s2-4403",
+        "sx-g2-s2-4404",
+        "sx-g2-s2-4405",
+        "sx-g2-s2-4406",
+        "sx-g2-s2-4407",
+        "sx-g2-s2-4408",
+        "sx-g2-s2-4409",
+        "sx-g2-s2-4410"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4401": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "30187719:16f9be04",
+          "variantKey": "c7a6decd:cd1c6d06",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4402": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "425e16f2:cc52dbb3",
+          "variantKey": "a83206e2:cfb103f5",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4403": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "1247b960:94fcc965",
+          "variantKey": "35e13900:1e889f67",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4404": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "50f64341:7fccd9b8",
+          "variantKey": "288c5ebb:2a2ae802",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4405": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "ac38e164:a8af9a73",
+          "variantKey": "2dd29e2e:529ada13",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4406": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "76bcc3c6:4fa6c03b",
+          "variantKey": "946aca38:f991ffdb",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4407": {
+          "main": [
+            "compose"
+          ],
+          "variant": [
+            "compose"
+          ],
+          "mainKey": "27422137:ffec7772",
+          "variantKey": "0fa4af70:8910ea55",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4408": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "7be9f63d:7cf5cbe2",
+          "variantKey": "6a4c5b29:22caa8e6",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4409": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "4d4b014a:4698127b",
+          "variantKey": "13cbaf59:17054c3c",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4410": {
+          "main": [
+            "count"
+          ],
+          "variant": [
+            "count"
+          ],
+          "mainKey": "7ff69d1f:7e88624a",
+          "variantKey": "a97e3321:a5469eaa",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "5581067c-ecda-2051-ef09-0009b66eb9d7",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/5581067c-ecda-2051-ef09-0009b66eb9d7.t/zh-CN/1780884485420/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "c4480276d5310c7899e15ce7ac4ecd2fd20ac95d02104cbc6af1f14f2c9f9423",
+          "3273606e0b2242c8eee654b2a03dc6e674b7e603c90f0e42bd5400d17ec758e0",
+          "29e9aeaafe95c208c72b9f091b7a9dc25c5b533430a9311670ab31f1b6413020",
+          "c42d0a46a8c146de7726e0cc641e132645353a70f197fef29c9f8995506393d7",
+          "3674628d7860d40eeb7bf7970de17e5a57b57d5e6821f314f0d5a6876a998d88",
+          "ae61aa56342936ce03ca42f0230ab744c6f0de3053350e5a31d670b57f4f123c"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-22",
+      "order": 22,
+      "title": "认识算盘",
+      "goals": [
+        {
+          "id": "structure",
+          "text": "认识算盘的梁、档及数位"
+        },
+        {
+          "id": "bead",
+          "text": "理解上珠当五、下珠当一"
+        },
+        {
+          "id": "place",
+          "text": "联系空档和数位读写数"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 9999,
+        "physicalAbacusNotVerified": true
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4421",
+        "sx-g2-s2-4422",
+        "sx-g2-s2-4423",
+        "sx-g2-s2-4424",
+        "sx-g2-s2-4425",
+        "sx-g2-s2-4426",
+        "sx-g2-s2-4427",
+        "sx-g2-s2-4428",
+        "sx-g2-s2-4429",
+        "sx-g2-s2-4430"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4421": {
+          "main": [
+            "structure"
+          ],
+          "variant": [
+            "structure"
+          ],
+          "mainKey": "f8c0e85d:bd4c479c",
+          "variantKey": "5db6d7a5:a9c0c22a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4422": {
+          "main": [
+            "structure"
+          ],
+          "variant": [
+            "structure"
+          ],
+          "mainKey": "3511b366:13e699f7",
+          "variantKey": "d83d2b92:515f80a1",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4423": {
+          "main": [
+            "bead"
+          ],
+          "variant": [
+            "bead"
+          ],
+          "mainKey": "9879f2f5:79509f9c",
+          "variantKey": "71beb154:34cab0bf",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4424": {
+          "main": [
+            "bead"
+          ],
+          "variant": [
+            "bead"
+          ],
+          "mainKey": "1b2fbc14:ed5b6bb7",
+          "variantKey": "01284414:10712af9",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4425": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "a95cf6cf:bb4e911e",
+          "variantKey": "938c47ad:7879341a",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4426": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "e4d6904e:91072ef5",
+          "variantKey": "e80b9338:9d3fa79b",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4427": {
+          "main": [
+            "structure"
+          ],
+          "variant": [
+            "structure"
+          ],
+          "mainKey": "b24c2251:833d047e",
+          "variantKey": "5b30cdb0:9f9627e5",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4428": {
+          "main": [
+            "bead"
+          ],
+          "variant": [
+            "bead"
+          ],
+          "mainKey": "d6a31deb:0ddb1dc4",
+          "variantKey": "f78281a0:92bf0d03",
+          "mainAnswer": "B",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4429": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "76f2904a:cda8b2db",
+          "variantKey": "0795c840:376b504b",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4430": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "622c77eb:47a20ad2",
+          "variantKey": "86b47e9d:bf50d4ba",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "38dcb7a4-4ed2-8dd1-703e-dc586b757578",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/38dcb7a4-4ed2-8dd1-703e-dc586b757578.t/zh-CN/1780884485567/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pageSha256": [
+          "8f8fe2a4cc43604818f176af41bf9d4889e1ef387ec8f30269cc5482c0588fb2",
+          "b71fe9712a3c2855f7fc9a734f9b73230be8b1677473d9cc5e97ff25e799ceb1",
+          "525b5c7cc36aeb7ab28374201a7f56eb51c0d407cc230c40f13d5c7956ba56cd",
+          "725b2a32f207f4f5b9fd380a3b6407f2ba4bcba219f33f76805a6a22e07bfdbf"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-23",
+      "order": 23,
+      "title": "认识计数单位“万”和数位顺序表",
+      "goals": [
+        {
+          "id": "tenThousand",
+          "text": "理解10个千是一万"
+        },
+        {
+          "id": "sequence",
+          "text": "掌握万以内的数位顺序"
+        },
+        {
+          "id": "place",
+          "text": "联系数位与计数单位解释数"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 10000
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4441",
+        "sx-g2-s2-4442",
+        "sx-g2-s2-4443",
+        "sx-g2-s2-4444",
+        "sx-g2-s2-4445",
+        "sx-g2-s2-4446",
+        "sx-g2-s2-4447",
+        "sx-g2-s2-4448",
+        "sx-g2-s2-4449",
+        "sx-g2-s2-4450"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4441": {
+          "main": [
+            "tenThousand"
+          ],
+          "variant": [
+            "tenThousand"
+          ],
+          "mainKey": "ddb7efa6:705452d7",
+          "variantKey": "38c3ec20:1f9b1afd",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4442": {
+          "main": [
+            "sequence"
+          ],
+          "variant": [
+            "sequence"
+          ],
+          "mainKey": "ff8a12d2:280e4fe5",
+          "variantKey": "0237453a:d59093e1",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4443": {
+          "main": [
+            "tenThousand"
+          ],
+          "variant": [
+            "tenThousand"
+          ],
+          "mainKey": "47725977:b36013a0",
+          "variantKey": "bf6bb623:b411e554",
+          "mainAnswer": "C",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4444": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "30cc5290:fa4cc757",
+          "variantKey": "57e6b8df:62784922",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4445": {
+          "main": [
+            "sequence"
+          ],
+          "variant": [
+            "sequence"
+          ],
+          "mainKey": "0400916b:c9d33a18",
+          "variantKey": "01c15c02:251c2521",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4446": {
+          "main": [
+            "tenThousand"
+          ],
+          "variant": [
+            "tenThousand"
+          ],
+          "mainKey": "45be3250:094e84fb",
+          "variantKey": "c809c3b6:87338297",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4447": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "ecb31e37:43cf8d3a",
+          "variantKey": "743bd7f3:3dad804c",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4448": {
+          "main": [
+            "sequence"
+          ],
+          "variant": [
+            "sequence"
+          ],
+          "mainKey": "f6f6018f:a3c703ec",
+          "variantKey": "1ca74973:3c0a982e",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4449": {
+          "main": [
+            "tenThousand"
+          ],
+          "variant": [
+            "tenThousand"
+          ],
+          "mainKey": "b3b21047:7e52d7ee",
+          "variantKey": "6fbce624:eba6005f",
+          "mainAnswer": "A",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4450": {
+          "main": [
+            "place"
+          ],
+          "variant": [
+            "place"
+          ],
+          "mainKey": "0a452e2a:a3420e7f",
+          "variantKey": "e0e4f7b0:a179e32d",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "4f4413ae-3ced-92f6-9e5f-7d38725584b0",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/4f4413ae-3ced-92f6-9e5f-7d38725584b0.t/zh-CN/1780884485711/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "509062292a4f45c2cdc9158370c87a81f984417afea322db1a816cfbfb085ffd",
+          "17e5f9d39cd88e4f39c0d405e619e52aa43dcdcf37cecdc918ec1540c987aca5",
+          "bbc3cee6fd0f98a01a0e993bfab85a91119ec7cb3b212ad19abb7194e493b55a",
+          "432190ee5338fa6a8f7d067670f699a30b465ff33f438e2555e147317d67b646",
+          "af274b6bf9cd4759272a001528ef052ccd4b91d1234b0466af3393dfad9e6506"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-24",
+      "order": 24,
+      "title": "万以内数的读法",
+      "goals": [
+        {
+          "id": "read",
+          "text": "按数位顺序读万以内的数"
+        },
+        {
+          "id": "zero",
+          "text": "处理数中间与末尾的零"
+        },
+        {
+          "id": "explain",
+          "text": "根据数的组成解释读法"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 9999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4461",
+        "sx-g2-s2-4462",
+        "sx-g2-s2-4463",
+        "sx-g2-s2-4464",
+        "sx-g2-s2-4465",
+        "sx-g2-s2-4466",
+        "sx-g2-s2-4467",
+        "sx-g2-s2-4468",
+        "sx-g2-s2-4469",
+        "sx-g2-s2-4470"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4461": {
+          "main": [
+            "read"
+          ],
+          "variant": [
+            "read"
+          ],
+          "mainKey": "4c0e70fc:7e99867f",
+          "variantKey": "be44f678:3b211941",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4462": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "26d42890:21505c11",
+          "variantKey": "98e5cac2:a863158d",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4463": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "2244edac:7bc93f6d",
+          "variantKey": "f7b37c0e:320aabcd",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4464": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "9485c64c:dfcd886d",
+          "variantKey": "db419d80:474630f1",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4465": {
+          "main": [
+            "read"
+          ],
+          "variant": [
+            "read"
+          ],
+          "mainKey": "7e8c8243:a43dfca2",
+          "variantKey": "c9f1c742:2ac3b741",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4466": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "ee8aeead:c453c2a2",
+          "variantKey": "b7d4ad62:e0aa9861",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4467": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "382d3350:121465bf",
+          "variantKey": "3b01ce3a:9d32e4bb",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4468": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "c3ab61ae:4c0708dd",
+          "variantKey": "7363081a:bdcbda07",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4469": {
+          "main": [
+            "read"
+          ],
+          "variant": [
+            "read"
+          ],
+          "mainKey": "8e837519:b1a295ea",
+          "variantKey": "1388cacb:94d11e8c",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4470": {
+          "main": [
+            "explain"
+          ],
+          "variant": [
+            "explain"
+          ],
+          "mainKey": "6fbce441:6ca67282",
+          "variantKey": "3c8cf936:04b49db5",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 9,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "fdd63d4e-18af-3833-7067-52eb7b9a4402",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/fdd63d4e-18af-3833-7067-52eb7b9a4402.t/zh-CN/1780884485985/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "bf3029cf9c3ce09bdb3908377a9dca7a7f479fd2826292dc37812dfe49bbb9d1",
+          "ee13b3f3dc4a3780483a353f6d53a8afbce15ad25182ba5bff1d40c1f8cc60f3",
+          "a2336db787d56d0c7c874a6ac89338cc509fed7d72ff623286e7a3d1d251ea7d",
+          "54d187989152bfd905ba2c570f585d19a35081f038a2987d746e22f477106217",
+          "6387e7d00f57f0c52128827c1502d5dada0c4e8c58228a3576c3febd11e6bb62"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-25",
+      "order": 25,
+      "title": "万以内数的写法",
+      "goals": [
+        {
+          "id": "write",
+          "text": "按读法写出万以内的数"
+        },
+        {
+          "id": "zero",
+          "text": "用零占住缺少计数单位的数位"
+        },
+        {
+          "id": "check",
+          "text": "用读回和数的组成检查写数"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 9999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4481",
+        "sx-g2-s2-4482",
+        "sx-g2-s2-4483",
+        "sx-g2-s2-4484",
+        "sx-g2-s2-4485",
+        "sx-g2-s2-4486",
+        "sx-g2-s2-4487",
+        "sx-g2-s2-4488",
+        "sx-g2-s2-4489",
+        "sx-g2-s2-4490"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4481": {
+          "main": [
+            "write"
+          ],
+          "variant": [
+            "write"
+          ],
+          "mainKey": "748b1a6e:d80bb723",
+          "variantKey": "4b671934:fecda799",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4482": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "85e19605:ef2623be",
+          "variantKey": "9a579d1d:56df4422",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4483": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "50f8d73e:131d74c1",
+          "variantKey": "b0fb0f7e:8c71e7a7",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4484": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "1f94578d:efe07a6e",
+          "variantKey": "4ffd7f8b:90b14e0a",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4485": {
+          "main": [
+            "write"
+          ],
+          "variant": [
+            "write"
+          ],
+          "mainKey": "f8c67943:6603e8f2",
+          "variantKey": "a0bb7256:f9204895",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4486": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "5c306d1b:fc8ee644",
+          "variantKey": "eecf2653:ceeb3f86",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4487": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "4e5208fe:2652a99d",
+          "variantKey": "edd30eb4:926ce0a1",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4488": {
+          "main": [
+            "write"
+          ],
+          "variant": [
+            "write"
+          ],
+          "mainKey": "759ab85e:42130fa9",
+          "variantKey": "6ab321ae:45fa7fe7",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4489": {
+          "main": [
+            "zero"
+          ],
+          "variant": [
+            "zero"
+          ],
+          "mainKey": "0652b3fa:4262a745",
+          "variantKey": "4177b5d8:97009bbf",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4490": {
+          "main": [
+            "check"
+          ],
+          "variant": [
+            "check"
+          ],
+          "mainKey": "ef30b628:1eeaf985",
+          "variantKey": "1c83e440:caaeb2a9",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "1b64f799-0449-3665-e611-85be20baac6d",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/1b64f799-0449-3665-e611-85be20baac6d.t/zh-CN/1780884486002/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "pageSha256": [
+          "96cca6959dc7e0cc3a64ecf7423a1f5d5b80b592f4a870f645a599efc1e367ce",
+          "9d9117ae1a9a738b56de425e7ec8e2bfe53518e3ecdbc6b1140c27ca5f7d7d01",
+          "53975e3ec86135794e87e7835d85b7bac642ae7a4086af0cd1940c6c3705f529",
+          "d3815fcc10e8c6789165a6bc97e9fd06cc6da83c49be3d1f99a347b78e2b848e",
+          "910d8b33c9efa67485addec08be28457ad893e970a0be48319e34cf45f4abc4a",
+          "c43e8c288ed9ab4c9832e13dc49e0b57138ae93da91687c82f6656052de2f75b"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-26",
+      "order": 26,
+      "title": "万以内数的大小比较",
+      "goals": [
+        {
+          "id": "digits",
+          "text": "先比较两个数的位数"
+        },
+        {
+          "id": "compare",
+          "text": "同位数时从高位依次比较"
+        },
+        {
+          "id": "order",
+          "text": "按要求排序并解释大小"
+        }
+      ],
+      "bounds": {
+        "maxNumber": 9999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4501",
+        "sx-g2-s2-4502",
+        "sx-g2-s2-4503",
+        "sx-g2-s2-4504",
+        "sx-g2-s2-4505",
+        "sx-g2-s2-4506",
+        "sx-g2-s2-4507",
+        "sx-g2-s2-4508",
+        "sx-g2-s2-4509",
+        "sx-g2-s2-4510"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4501": {
+          "main": [
+            "digits"
+          ],
+          "variant": [
+            "digits"
+          ],
+          "mainKey": "6df66049:167f19f4",
+          "variantKey": "48e7ede9:8ae3b1b4",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4502": {
+          "main": [
+            "compare"
+          ],
+          "variant": [
+            "compare"
+          ],
+          "mainKey": "f2548b6e:a7f9f1c7",
+          "variantKey": "82416514:dbbdadc7",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4503": {
+          "main": [
+            "compare"
+          ],
+          "variant": [
+            "compare"
+          ],
+          "mainKey": "ad8804fa:e9d7b3a9",
+          "variantKey": "f70c2eea:670977a9",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4504": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "a9f006ca:a52b0297",
+          "variantKey": "45142ece:9877fa97",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4505": {
+          "main": [
+            "digits"
+          ],
+          "variant": [
+            "digits"
+          ],
+          "mainKey": "de6b1080:27e57293",
+          "variantKey": "55fd6f86:efa54aab",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4506": {
+          "main": [
+            "digits"
+          ],
+          "variant": [
+            "digits"
+          ],
+          "mainKey": "149f101a:5a2957c9",
+          "variantKey": "0ad42d2e:5a358547",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4507": {
+          "main": [
+            "compare"
+          ],
+          "variant": [
+            "compare"
+          ],
+          "mainKey": "b6041be5:ad519918",
+          "variantKey": "91f1b50b:ce7f5d18",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4508": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "d107b76d:536c7fc8",
+          "variantKey": "8254d689:15a8e588",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4509": {
+          "main": [
+            "order"
+          ],
+          "variant": [
+            "order"
+          ],
+          "mainKey": "2c494a9b:9448453a",
+          "variantKey": "c31dab7b:851161fa",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4510": {
+          "main": [
+            "compare"
+          ],
+          "variant": [
+            "compare"
+          ],
+          "mainKey": "23bf759a:da61d92d",
+          "variantKey": "71ff5da3:88699206",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "e8826268-b8a9-1f6c-469b-5176a50782f2",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/e8826268-b8a9-1f6c-469b-5176a50782f2.t/zh-CN/1780884486278/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "8199a70ad4d2e02a57f8fa199105fc8739852d082b78a1e96bbb99710dc712f9",
+          "afcb4822905dac800d94ab9ffd032e2f5cf4d526cc748ba5fa6e6a77a81aad05",
+          "ef2de88c8864acb9fefff94113181c6439d6ca7654d0777388d409ad69421367",
+          "d419701dabc78eb193288be61714faf7e193a72bfbb217504092cc069230a3ae",
+          "f285804e7f2a28558f8cdf1062dd0de07d4883f97333ea2e3cc76c702b51c547"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-27",
+      "order": 27,
+      "title": "万以内的简单加、减法",
+      "goals": [
+        {
+          "id": "calculate",
+          "text": "口算整十、整百、整千的加减法"
+        },
+        {
+          "id": "unit",
+          "text": "用相同计数单位解释口算"
+        },
+        {
+          "id": "apply",
+          "text": "在简单情境中选择运算并检查"
+        }
+      ],
+      "bounds": {
+        "roundTensHundredsOnly": true,
+        "noGeneralColumnAlgorithm": true,
+        "maxNumber": 9999
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4521",
+        "sx-g2-s2-4522",
+        "sx-g2-s2-4523",
+        "sx-g2-s2-4524",
+        "sx-g2-s2-4525",
+        "sx-g2-s2-4526",
+        "sx-g2-s2-4527",
+        "sx-g2-s2-4528",
+        "sx-g2-s2-4529",
+        "sx-g2-s2-4530"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4521": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "cf7c1b3c:20de5773",
+          "variantKey": "1f39907f:0f615df4",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4522": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "5544f176:c32105c5",
+          "variantKey": "878e6f99:eb9b948a",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4523": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "f5ceeb79:7cf46992",
+          "variantKey": "6dd979ea:0f81fbf1",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4524": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "8d735951:557e6f0c",
+          "variantKey": "85969c6d:9a8f9ef4",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4525": {
+          "main": [
+            "calculate"
+          ],
+          "variant": [
+            "calculate"
+          ],
+          "mainKey": "8ba34314:11f25aed",
+          "variantKey": "7b93a416:6f0a5aa7",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4526": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "6c81d16d:e0ba213a",
+          "variantKey": "2cbe3e6d:ccae7996",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4527": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "55c85216:b1737379",
+          "variantKey": "0a765901:f5d6a498",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4528": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "74e46e87:a264ad06",
+          "variantKey": "b565cb55:8f374344",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4529": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "fe5be6ed:fbe2fe20",
+          "variantKey": "24f0402b:b2fb6840",
+          "mainAnswer": "A",
+          "variantAnswer": "D"
+        },
+        "sx-g2-s2-4530": {
+          "main": [
+            "unit"
+          ],
+          "variant": [
+            "unit"
+          ],
+          "mainKey": "2f5c250b:49f95c30",
+          "variantKey": "8f0c0232:9f3206dd",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "4bc95055-23d7-af8c-8bb6-bbd93b747e2a",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r2-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/4bc95055-23d7-af8c-8bb6-bbd93b747e2a.t/zh-CN/1780884486338/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pageSha256": [
+          "9b2aead8cb59c0870541aa6dc5883a1d08da9972990495320571c9f4c6709413",
+          "4be940c430d20c45e47f3fe3357c46cb32429c23124aba8007cb4fdbe1634f2a",
+          "0f67facf85e5ecebe9c1922d16913f286e62f2e185dcc9f4cbe3f11d8710eed3",
+          "61102da883732edcafab3fcc108a9ad77d059143508b675ce431689d4f7de101",
+          "6be1c4664bd2050cfc3eaece7069a857b8e787d9dce369accb9d1b0db2a3a5c0"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    },
+    {
+      "courseId": "math-g2-s2-lesson-28",
+      "order": 28,
+      "title": "整理和复习",
+      "goals": [
+        {
+          "id": "organize",
+          "text": "联系计数单位、数位与数的组成"
+        },
+        {
+          "id": "readwrite",
+          "text": "综合读写含零的万以内数"
+        },
+        {
+          "id": "apply",
+          "text": "在比较、数数和口算中运用数感"
+        }
+      ],
+      "bounds": {
+        "noUnpublishedColumnLessons": true,
+        "maxNumber": 10000
+      },
+      "activeQuestionIds": [
+        "sx-g2-s2-4541",
+        "sx-g2-s2-4542",
+        "sx-g2-s2-4543",
+        "sx-g2-s2-4544",
+        "sx-g2-s2-4545",
+        "sx-g2-s2-4546",
+        "sx-g2-s2-4547",
+        "sx-g2-s2-4548",
+        "sx-g2-s2-4549",
+        "sx-g2-s2-4550"
+      ],
+      "questionCapabilities": {
+        "sx-g2-s2-4541": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "95ade3bc:babf48db",
+          "variantKey": "a779f510:3cb1faef",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4542": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "26d42890:21505c11",
+          "variantKey": "98e5cac2:a863158d",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4543": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "f8c67943:6603e8f2",
+          "variantKey": "a0bb7256:f9204895",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4544": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "d107b76d:536c7fc8",
+          "variantKey": "8254d689:15a8e588",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4545": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "7f48df72:59159c53",
+          "variantKey": "626dbf2b:257ca77a",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4546": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "8d735951:557e6f0c",
+          "variantKey": "85969c6d:9a8f9ef4",
+          "mainAnswer": "D",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4547": {
+          "main": [
+            "apply"
+          ],
+          "variant": [
+            "apply"
+          ],
+          "mainKey": "5d0b9325:e90282ce",
+          "variantKey": "bb8ef7bd:c9f1f7e6",
+          "mainAnswer": "C",
+          "variantAnswer": "C"
+        },
+        "sx-g2-s2-4548": {
+          "main": [
+            "readwrite"
+          ],
+          "variant": [
+            "readwrite"
+          ],
+          "mainKey": "0652b3fa:4262a745",
+          "variantKey": "6029a186:324d6a7d",
+          "mainAnswer": "C",
+          "variantAnswer": "B"
+        },
+        "sx-g2-s2-4549": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "ccacb6a6:fedd985d",
+          "variantKey": "88e64d41:bb88d318",
+          "mainAnswer": "B",
+          "variantAnswer": "A"
+        },
+        "sx-g2-s2-4550": {
+          "main": [
+            "organize"
+          ],
+          "variant": [
+            "organize"
+          ],
+          "mainKey": "b6ec813d:8d7a580a",
+          "variantKey": "2795a8ad:0d3cf03c",
+          "mainAnswer": "A",
+          "variantAnswer": "C"
+        }
+      },
+      "templateFamilies": 10,
+      "source": {
+        "type": "official-teaching-plan",
+        "resourceId": "8ebc9732-979f-f3ef-a448-3c914890d0ec",
+        "metadataUrl": "https://bdcs-file-2.ykt.cbern.com.cn/zxx_secondary/ndrs/national_lesson/teachingmaterials/397e9ca4-1930-4f30-8698-8244f870d9eb/resources/parts.json",
+        "previewUrl": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/8ebc9732-979f-f3ef-a448-3c914890d0ec.t/zh-CN/1780884486564/transcode/image/1.jpg",
+        "reviewedPages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pageSha256": [
+          "9344294efe77321a26382f19145f07e5c4117fe0ee6f6d15e386a374f03c9abe",
+          "46194e89cceec1e44f2eea433d4c7924e9b552065c168af022ee7a9384652e6b",
+          "a689ca32d2676cc092476ca510df9d8c9414685e43eeaadfb85286af7abc6eeb",
+          "ee22516d493f887911cec236452dbbed1f0e2f0fa51e8adf833a1c04d1e3aeb7",
+          "8bef066448d6403d04c70007c254d13350ca86a9b2192880b4b86761f7c0e7bb",
+          "54083cceb716c1bb0dc38bd51578189ee94f2c9debf1d7f537f4fdc3010c159d"
+        ]
+      },
+      "review": {
+        "level": "teaching-plan-reviewed",
+        "teacherCertification": false,
+        "videoSegmentReview": false,
+        "practicalAbilitiesVerified": false
+      }
+    }
+  ]
+}

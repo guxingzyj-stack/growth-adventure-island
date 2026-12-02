@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  这个项目的 lint 设置。
+
+  只压一条，而且是有理由的：
+  ButtonStyle —— lint 看到「一行里有两个 Button」就以为是 Android 的 button bar，
+  建议改用 buttonBarButtonStyle（无边框）。
+  但电视上不行：我们的按钮要自己带圆角底色和**聚焦态描边**
+  （遥控器走过去时必须一眼看出选中的是哪个），换成系统按钮样式底色就没了。
+  所以这一条是误报，直接关掉。
+-->
+<lint>
+    <issue id="ButtonStyle" severity="ignore" />
+    <!--
+      ApplySharedPref：崩溃处理器里必须用 commit()（同步写盘）。
+      进程马上就要死了，apply() 的异步写盘很可能来不及落盘，
+      那样就正好丢掉我们最需要的那份证据。
+    -->
+    <issue id="ApplySharedPref" severity="ignore" />
+    <!--
+      BatteryLife：REQUEST_IGNORE_BATTERY_OPTIMIZATIONS 这条权限
+      lint 会提醒「违反 Play 商店关于用途的政策」。
+      我们**不上架**（这是家长自己侧载到自己电视上的调试包），
+      而且我们就是那个需要「不受限制后台运行」的场景：
+        闸门服务必须常驻计时，到点才能弹题；
+        不放行的话，国产 ROM 会把应用 force-stop 掉，
+        连看门狗的闹钟都一起取消，闸门就此无声无息地停摆。
+      这正是系统允许申请这条权限的正当用途之一。
+    -->
+    <issue id="BatteryLife" severity="ignore" />
+    <!--
+      QueryPermissionsNeeded：Android 11 起 getInstalledPackages 不再返回全部应用，
+      只会返回我们声明过 <queries> 的那些。
+      这个接口是用来确认「这台电视到底有没有电视卫士这类系统内置的家长控制功能」——
+      它是**排查工具**，只在 Android 9/10（API 28/29，包括我们这台创维 A4101）上用，
+      那两个版本不受包可见性限制，返回的是完整列表。
+      新设备上就算列表被系统过滤，这个接口也只是少几个包，不影响主流程。
+      要在 Android 11+ 上拿全量列表需要 QUERY_ALL_PACKAGES，
+      那是被商店严格限制的敏感权限——我们不上架，也不为了排查功能去要它。
+    -->
+    <issue id="QueryPermissionsNeeded" severity="ignore" />
+</lint>

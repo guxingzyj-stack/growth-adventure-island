@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.kids.quizgate.policybridge'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.kids.quizgate.policybridge'
+        minSdk 21
+        // Android 9 SettingsProvider 只允许旧兼容客户端修改厂商自定义 System 键。
+        // 主应用继续 target 34；这个无网络、无界面的签名组件只维护两个固定键。
+        targetSdk 22
+        versionCode 5
+        versionName '1.4'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // 仅为 Android 9 创维盒子本地部署的旧设置协议适配，不发布 Google Play。
+    lint { disable 'ExpiredTargetSdkVersion' }
+}

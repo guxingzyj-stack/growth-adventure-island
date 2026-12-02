@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学知识题库 · 巩固练习</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">题</span>
+    <div>
+      <h1>小学知识题库 <small class="ver" id="kbVersion"></small></h1>
+      <p class="sub" id="bankStatus">正在加载题库…</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="practice">练习</button>
+    <button class="tab" data-view="wrong">错题本 <span class="badge" id="wrongBadge">0</span></button>
+    <button class="tab" data-view="feedback">待处理 <span class="badge warn" id="fbBadge">0</span></button>
+    <button class="tab" data-view="stats">学习统计</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 题库更新提示 -->
+  <div class="banner version" id="versionBanner" style="display:none">
+    <div class="banner-body">
+      <b id="versionTitle">题库已更新</b>
+      <ul id="versionList"></ul>
+      <button class="mini" id="btnVersionOk">知道了</button>
+    </div>
+  </div>
+
+  <!-- ============ 练习设置 ============ -->
+  <section class="view active" id="view-practice">
+    <div class="panel">
+      <h2>选择练习范围</h2>
+      <div class="grid-4">
+        <label class="field"><span>学科</span>
+          <select id="selSubject"></select>
+        </label>
+        <label class="field"><span>年级</span>
+          <select id="selGrade"></select>
+        </label>
+        <label class="field"><span>学期</span>
+          <select id="selSemester"></select>
+        </label>
+        <label class="field"><span>题型</span>
+          <select id="selType">
+            <option value="all">全部题型</option>
+            <option value="choice">单选题</option>
+            <option value="multi">多选题</option>
+            <option value="fill">填空题</option>
+            <option value="short">简答题</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-4">
+        <label class="field"><span>难度</span>
+          <select id="selDifficulty">
+            <option value="all">全部难度</option>
+            <option value="1">★ 基础</option>
+            <option value="2">★★ 容易</option>
+            <option value="3">★★★ 中等</option>
+            <option value="4">★★★★ 较难</option>
+            <option value="5">★★★★★ 挑战</option>
+          </select>
+        </label>
+        <label class="field"><span>题量</span>
+          <select id="selCount">
+            <option value="10">10 题</option>
+            <option value="20" selected>20 题</option>
+            <option value="30">30 题</option>
+            <option value="50">50 题</option>
+            <option value="100">100 题</option>
+          </select>
+        </label>
+        <label class="field"><span>出题方式</span>
+          <select id="selOrder">
+            <option value="random">随机抽题</option>
+            <option value="seq">按顺序练习</option>
+          </select>
+        </label>
+        <label class="field"><span>范围</span>
+          <select id="selScope">
+            <option value="unit">所选单元</option>
+            <option value="grade">本年级全部</option>
+            <option value="subject">本学科全部</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field block">
+        <div class="label-row">
+          <span>单元</span>
+          <div class="unit-tools">
+            <button type="button" class="mini" id="unitAll">全选</button>
+            <button type="button" class="mini" id="unitNone">清空</button>
+          </div>
+        </div>
+        <div class="units" id="unitList"></div>
+      </div>
+
+      <div class="field block">
+        <div class="label-row">
+          <span>知识点（不选则不限）</span>
+          <div class="unit-tools">
+            <button type="button" class="mini" id="kpNone">清空</button>
+          </div>
+        </div>
+        <div class="kps" id="kpList"></div>
+      </div>
+
+      <div class="field block">
+        <label class="check"><input type="checkbox" id="chkFeedback"> 答题后立即显示对错与解析</label>
+        <label class="check"><input type="checkbox" id="chkOnlyWrong"> 只抽我曾经做错的题</label>
+        <label class="check"><input type="checkbox" id="chkOnlyUndone"> 只抽我还没做过的题</label>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnStart">开始练习</button>
+        <button class="ghost" id="btnResume" style="display:none">继续上次练习</button>
+        <span class="hint" id="setupHint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 答题页 ============ -->
+  <section class="view" id="view-quiz">
+    <div class="quizbar">
+      <div class="qmeta">
+        <span id="quizTitle">练习</span>
+        <span class="dot">·</span>
+        <span id="quizProgress">0 / 0</span>
+      </div>
+      <div class="progress"><div class="bar" id="quizBar"></div></div>
+      <div class="qright">
+        <span class="timer" id="quizTimer">00:00</span>
+        <button class="mini" id="btnExit">退出</button>
+      </div>
+    </div>
+
+    <div class="panel quizpanel">
+      <div class="qhead">
+        <span class="tag" id="qType">单选题</span>
+        <span class="tag ghost" id="qDiff">★★★</span>
+        <span class="tag ghost" id="qKp"></span>
+        <span class="tag ghost" id="qUnit"></span>
+        <span class="tag flagged" id="qFlagged" style="display:none">已反馈</span>
+      </div>
+      <div class="stem" id="qStem"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="qFeedback"></div>
+
+      <!-- 题目反馈面板 -->
+      <div class="fbpanel" id="fbPanel" style="display:none">
+        <div class="fbpanel-head">这题有什么问题？（可多选）</div>
+        <div class="fbtypes" id="fbTypes"></div>
+        <textarea id="fbNote" rows="2" placeholder="补充说明（可选），比如：选项B和D意思一样 / 这题孩子没学过"></textarea>
+        <div class="fbpanel-actions">
+          <button class="primary" id="btnFbSave">保存</button>
+          <button class="ghost" id="btnFbCancel">取消</button>
+        </div>
+      </div>
+
+      <div class="qnav">
+        <button class="ghost" id="btnPrev">上一题</button>
+        <button class="ghost" id="btnFav">☆ 收藏</button>
+        <button class="ghost" id="btnSkip">跳过</button>
+        <button class="ghost warnbtn" id="btnReport">⚠ 这题有问题</button>
+        <button class="primary" id="btnNext">下一题</button>
+        <button class="primary" id="btnSubmit">交卷</button>
+      </div>
+    </div>
+
+    <div class="panel qnavmap">
+      <div class="label-row"><span>题号</span></div>
+      <div class="nums" id="numMap"></div>
+    </div>
+  </section>
+
+  <!-- ============ 成绩页 ============ -->
+  <section class="view" id="view-result">
+    <div class="panel">
+      <h2>练习结果</h2>
+      <div class="scorebox" id="scoreBox"></div>
+      <div id="resultList"></div>
+      <div class="actions">
+        <button class="primary" id="btnRetryWrong">重练本次错题</button>
+        <button class="ghost" id="btnBackSetup">返回设置</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 错题本 ============ -->
+  <section class="view" id="view-wrong">
+    <div class="panel">
+      <h2>错题本 <span class="hint" id="wrongCount"></span></h2>
+
+      <div class="banner tidy" id="tidyBanner" style="display:none">
+        <div class="banner-body">
+          <b>🔔 该整理了</b>
+          <p id="tidyText"></p>
+          <div class="actions">
+            <button class="mini" id="btnTidyGo">去处理</button>
+            <button class="mini" id="btnTidyLater">晚点再说</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <label class="field"><span>学科</span><select id="wSubject"></select></label>
+        <label class="field"><span>年级</span><select id="wGrade"></select></label>
+        <label class="field"><span>知识点</span><select id="wKp"></select></label>
+        <label class="field"><span>状态</span>
+          <select id="wStatus">
+            <option value="all">全部</option>
+            <option value="active">待巩固</option>
+            <option value="mastered">已掌握</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="primary" id="btnWrongPractice">练习这些题</button>
+        <button class="ghost" id="btnExport">导出错题表</button>
+        <button class="ghost" id="btnClearMastered">清除已掌握</button>
+      </div>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 待处理问题 ============ -->
+  <section class="view" id="view-feedback">
+    <div class="panel">
+      <h2>待处理问题 <span class="hint" id="fbCount"></span></h2>
+      <p class="hint">这里是你和孩子标记过的题目问题。攒够一批，就导出清单交给大人统一修改。题目只改内容、不改编号，所以你的错题本和记录一直都在。</p>
+
+      <div class="grid-4">
+        <label class="field"><span>学科</span><select id="fSubject"></select></label>
+        <label class="field"><span>问题</span><select id="fType"></select></label>
+        <label class="field"><span>状态</span>
+          <select id="fStatus">
+            <option value="all">全部</option>
+            <option value="pending">待处理</option>
+            <option value="done">已处理</option>
+          </select>
+        </label>
+        <label class="field"><span>&nbsp;</span><span class="hint" id="fSummary"></span></label>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnFbLand">一键存到题库文件夹</button>
+        <button class="ghost" id="btnFbExportMd">导出问题清单</button>
+        <button class="ghost" id="btnFbExportCsv">导出问题表格</button>
+        <button class="ghost" id="btnFbCopyMd">复制清单文字</button>
+        <button class="ghost" id="btnFbClearDone">清掉已处理的</button>
+      </div>
+      <p class="hint" id="fbLandHint">正在看看能不能一键存下……</p>
+      <p class="hint" id="fbExportHint">导出后，把文件交给大人，他们会把有问题的题改好。</p>
+      <details class="guide">
+        <summary>大人看：导出后怎么用？</summary>
+        <p>最省事的做法：在题库目录里运行 <code>node tools/serve.mjs</code>（或双击 <code>启动题库.cmd</code>），然后用服务给出的地址打开本页。页面上的「一键存到题库文件夹」会把反馈直接写进 <code>inbox/</code>，不用再手动搬文件。</p>
+        <p>如果没起服务，点「一键存到题库文件夹」会让你选一个文件夹（选到题库根目录最合适，它会自动写进 <code>inbox/</code>）。</p>
+        <p>若浏览器连直接写文件也拦住了（用 <code>file://</code> 直接打开时常见），点「复制清单文字」全选粘贴到记事本，存成 <code>反馈清单.md</code> 放进 <code>inbox/</code> 即可。文件放好后，运行 <code>node tools/feedback.mjs</code> 汇总成修订清单。</p>
+      </details>
+      <textarea id="fbCopyBox" class="fbcopy" rows="8" readonly hidden></textarea>
+      <div id="fbList"></div>
+    </div>
+  </section>
+
+  <!-- ============ 统计页 ============ -->
+  <section class="view" id="view-stats">
+    <div class="panel">
+      <h2>学习统计</h2>
+      <div class="grid-4">
+        <label class="field"><span>学科</span><select id="sSubject"></select></label>
+        <label class="field"><span>年级</span><select id="sGrade"></select></label>
+      </div>
+      <div class="actions" style="margin-bottom:14px">
+        <button class="ghost" id="btnExportRecord">导出学习记录</button>
+        <span class="hint">导出后交给大人，可以根据你的实际情况补充新题。</span>
+      </div>
+      <details class="guide">
+        <summary>大人看：学习记录怎么用？</summary>
+        <p>把导出的文件放进题库目录下的 <code>inbox/</code> 文件夹，运行 <code>node tools/suggest.mjs</code>，可按实际错题情况生成补题建议。</p>
+      </details>
+      <div id="statsOverview"></div>
+      <div id="statsKp"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <p id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="ghost" id="modalCancel">取消</button>
+      <button class="primary" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>window.KB_DATA = [];</script>
+<script src="data/catalog.js"></script>
+<script src="data/kb-version.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

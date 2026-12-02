@@ -1,0 +1,407 @@
+/* 家长端：配置先读后改、显式保存和回读；远程记录只保存在页面内存。 */
+(function () {
+  'use strict';
+  var C = window.KBTVCore, D = window.KBParentDomain, Auth = window.KBParentAuth, Family = window.KBFamily;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var params = new URLSearchParams(location.search), demo = params.get('demo') === '1';
+  var base = '', token = '', ready = false, busy = false, polling = false, dirty = false;
+  var revision = '', saved = null, state = C.defaults(), draft = D.editable(state);
+  var records = { daily: {}, progress: {}, gateState: {}, app: {} };
+  var bank = { QUESTIONS: [], BY_ID: {} }, bankRevision = -1;
+  var epoch = 0, reloadRequested = false, saveFeedback = '', busyText = '正在读取电视数据…', recordsLoaded = false;
+  var courses = [], officialBooks = [], connectionError = false;
+  function learningSettings(){if(!draft.gate.learning)draft.gate.learning=D.clone(C.defaults().gate.learning);return draft.gate.learning;}
+  function renderLearningCourses(){var l=learningSettings(),p=draft.profile,available=courses.filter(function(c){return c.grade===p.grade&&(!p.semester||!c.semester||c.semester===p.semester)&&p.subjects.indexOf(c.subject)>=0&&(!p.unitIds.length||c.unitIds.some(function(id){return p.unitIds.indexOf(id)>=0;}));});
+    var poolIds={};C.buildPool(currentState(),bank).forEach(function(q){poolIds[q.id]=true;});
+    var launch=$('#learningLaunchCourse'),selected=launch.value;launch.innerHTML=available.filter(function(c){return l.courseIds.indexOf(c.id)>=0;}).map(function(c){return '<option value="'+C.esc(c.id)+'">'+C.esc(c.title)+'</option>';}).join('');if([].some.call(launch.options,function(o){return o.value===selected;}))launch.value=selected;
+    $('#cfgLearningCourses').innerHTML=available.map(function(c){var n=c.questionIds.filter(function(id){return poolIds[id];}).length;return '<button type="button" class="pchip '+(l.courseIds.indexOf(c.id)>=0?'on':'')+'" data-learning-course="'+C.esc(c.id)+'" aria-pressed="'+(l.courseIds.indexOf(c.id)>=0)+'">'+C.esc(c.title)+' · 配套'+n+'题</button>';}).join('')||'<p class="pnote">当前范围尚未选择可自动学练的教材。请到课程页核对实际版本，准备并开启按课学练。</p>';
+    var bookIds=l.bookIds||[];if(bookIds.length){$('#cfgLearningCourses').insertAdjacentHTML('beforeend','<h3>已开放教材</h3><p class="pnote">教材内课时由孩子选择，范围独立于常规练习科目与单元。更改年级或册次前请移除不匹配的教材。</p>'+bookIds.map(function(id){var book=officialBooks.find(function(b){return b.id===id;});return '<button type="button" class="pchip on" data-learning-book="'+C.esc(id)+'">移除 · '+C.esc(book?book.title:id)+'</button>';}).join(''));$('#cfgLearningCourses').querySelectorAll('[data-learning-book]').forEach(function(b){b.onclick=function(){if(!ready||busy)return;l.bookIds=bookIds.filter(function(id){return id!==b.dataset.learningBook;});markDirty();renderLearningCourses();};});}
+    $('#cfgLearningCourses').insertAdjacentHTML('beforeend','<p><a class="pbtn" href="courses.html">选择全科教材、配题和查看课程记录</a></p>');
+    $$('#cfgLearningCourses [data-learning-course]').forEach(function(b){b.onclick=function(){if(!ready||busy)return;var ids=l.courseIds,i=ids.indexOf(b.dataset.learningCourse);if(i<0)ids.push(b.dataset.learningCourse);else ids.splice(i,1);markDirty();};});
+  }
+  function message(text, error) {
+    connectionError = false;
+    var el = $('#pMsg'); el.hidden = !text; el.textContent = text || '';
+    el.classList.toggle('error', !!error);
+    saveFeedback = text || ''; var local = $('#saveStatus'); if (local) local.textContent = saveFeedback;
+  }
+  function errorText(error) { return Auth && Auth.errorText ? Auth.errorText(error) : error.message; }
+  function renderTaskMode() {
+    var l = learningSettings();
+    $('#cfgTaskKind').value = l.enabled ? 'learning' : 'practice';
+    $('#practiceQuantity').hidden = l.enabled;
+    $('#learningQuantity').hidden = !l.enabled;
+    $('#courseQuantity').hidden = !l.enabled;
+    $('#learningRules').hidden = !l.enabled;
+    if(l.enabled&&(!l.confirmed||!(l.courseIds.length||(l.bookIds||[]).length)))$('#learningRules .task-options').open=true;
+    $$('[data-study-parent="setup"]').forEach(function(el){el.hidden=!l.enabled;});
+    $('#taskModeHint').textContent = l.enabled ? '选 30 是每课最多 30 道。可用题不足时会少出。修改从下一轮生效。' : '只控制常规练习一轮的题数。修改从下一轮生效。';
+    $('#learningLaunchCourse').closest('.pfield').hidden = l.automatic === true;
+    $('#btnLearningLaunch').textContent = l.automatic ? '开始系统推荐任务' : '发起本次任务';
+  }
+  function request(path, body) {
+    if (Family && Family.id() && ['/api/settings','/api/learning','/api/force','/api/reset','/api/tasks'].indexOf(path)>=0) path+='?child='+encodeURIComponent(Family.id());
+    var headers = Object.assign({ 'X-KB-Token': token }, Auth ? Auth.headers(base) : {});
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeout;
+    var operation = fetch(base + path, { method: body === undefined ? 'GET' : 'POST', headers: headers,
+      body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) {
+          var e = new Error(r.status === 403 ? '登录凭据无效，请重新使用家长管理密码登录。' :
+            r.status === 404 ? '盒子版本不支持此管理功能，请更新程序。' : data.error || ('请求失败 HTTP ' + r.status));
+          e.status = r.status; if (r.status === 401 && Auth) Auth.expire(); throw e;
+        }
+        return data;
+      });
+    });
+    var limit = new Promise(function (_, reject) { timeout = setTimeout(function () {
+      if (ctrl) ctrl.abort(); reject(new Error('连接超时，请检查盒子和手机的网络。'));
+    }, 10000); });
+    return Promise.race([operation, limit]).then(function (x) { clearTimeout(timeout); return x; },
+      function (e) { clearTimeout(timeout); throw new Error(errorText(e)); });
+  }
+  function currentState() {
+    var s = D.clone(state); s.profile = D.clone(draft.profile); s.gate = D.clone(draft.gate);
+    Object.keys(draft.adaptive).forEach(function (k) { s.adaptive[k] = draft.adaptive[k]; });
+    s.daily = records.daily || {}; s.progress = records.progress || {}; s.gateState = records.gateState || {};
+    return s;
+  }
+  function updateControls() {
+    document.body.dataset.ready = ready ? 'true' : 'false';document.body.dataset.dirty=dirty?'true':'false';
+    var archived=Family&&Family.selected()&&Family.selected().archived;
+    var readOnly=Auth&&Auth.actor()&&Auth.actor().role==='viewer';
+    $('#settingsForm').disabled = !ready || busy || archived || readOnly;
+    $('#btnSave').disabled = !ready || busy || !dirty || archived || readOnly;
+    $('#btnForce').disabled = !ready || busy || archived || readOnly;
+    $('#btnReset').disabled = !ready || busy || archived;
+    $('#btnReset').hidden = !!(Family&&Family.actor()&&Family.actor().role!=='owner');
+    $('#btnConnect').disabled = busy;
+    $('#btnGuardStart').disabled = !ready || busy || readOnly;
+    $('#saveStatus').textContent = busy ? busyText : !ready ? '读取电视配置后可编辑。' :
+      saveFeedback || (dirty ? '有未保存修改，电视仍使用上次保存的设置。' : demo ? '本机演示设置已保存。' : '已读取电视当前配置。');
+    if(readOnly&&ready)$('#saveStatus').textContent='当前家长账号仅可查看，管理权限由主管理员设置。';
+    if(Family&&Family.selected()&&Family.selected().enabled===false)$('#btnForce').disabled=true;
+  }
+  function markDirty() { dirty = true; saveFeedback = ''; persistDraft(); updateControls(); renderPool(); }
+  function persistDraft() {
+    if (demo || !base) return;
+    try { var key=draftKey(),all=JSON.parse(sessionStorage.getItem('kb_parent_drafts')||'{}');if(dirty)all[key]={base:base,revision:revision,draft:draft};else delete all[key];sessionStorage.setItem('kb_parent_drafts',JSON.stringify(all)); } catch (_) {}
+  }
+  var draftOwner='';
+  function draftKey(){return base+'|'+draftOwner+'|'+(Family&&Family.id()||'child-1');}
+  function renderFields() {
+    var p = draft.profile, g = draft.gate, a = draft.adaptive;
+    $('#cfgGrade').value = p.grade; $('#cfgSem').value = p.semester;
+    $$('#cfgSubjects .pchip').forEach(function (el) { var on = p.subjects.indexOf(el.dataset.sub) >= 0; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); });
+    $$('#cfgTypes .pchip').forEach(function (el) { var on = p.types.indexOf(el.dataset.type) >= 0; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); });
+    var prior=(saved||draft).gate;
+    function select(id,key,value,old){var el=$(id);el.innerHTML=D.ruleChoiceOptions(key,value,old);}
+    select('#cfgInterval','interval',g.intervalMinutes,prior.intervalMinutes);
+    select('#cfgBatch','questions',g.batchQuestions,prior.batchQuestions);
+    select('#cfgDaily','daily',g.dailyMinutes,prior.dailyMinutes);$('#cfgFrom').value = g.activeFrom; $('#cfgTo').value = g.activeTo;
+    $('#cfgRequireCorrect').checked = g.requireCorrect; $('#cfgAdaptiveOn').checked = a.enabled;
+    $('#bootQuizField').hidden = typeof g.bootQuiz !== 'boolean'; $('#cfgBootQuiz').checked = g.bootQuiz !== false;
+    $('#cfgTutorEnabled').checked = g.tutorEnabled !== false;
+    $('#cfgTutorVoiceEnabled').checked = g.tutorVoiceEnabled === true;
+    $('#cfgTarget').value = Math.round(a.targetAccuracy * 100); $('#cfgStartDiff').value = a.startDifficulty;
+    var l=learningSettings(),old=prior.learning||{};$('#cfgLearningOn').checked=l.enabled;$('#cfgLearningAutomatic').checked=l.automatic===true;
+    select('#cfgLearningMinutes','study',l.minutes,old.minutes);select('#cfgLearningQuestions','questions',l.questions,old.questions);
+    $('#cfgLearningDefault').value=l.defaultMode;$('#cfgLearningConfirmed').checked=l.confirmed;
+    $('#learningLaunchCourse').closest('.pfield').hidden=l.automatic===true;$('#btnLearningLaunch').textContent=l.automatic?'开始系统推荐任务':'发起本次任务';
+    $$('#cfgLearningModes [data-mode]').forEach(function(b){var on=l.modes.indexOf(b.dataset.mode)>=0;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+    renderTaskMode(); renderUnits(); renderPool(); renderRuntime(); updateControls();
+  }
+  function renderRuntime() {
+    $('#curDiff').textContent = '盒子当前难度：' + Number(state.adaptive.currentDifficulty || 3).toFixed(1) + ' 星。起始难度用于后续调节。';
+  }
+  function renderUnits() {
+    var opts = C.unitOptions(currentState(), bank), selected = draft.profile.unitIds;
+    $('#cfgUnits').innerHTML = opts.length ? opts.map(function (u) {
+      return '<button type="button" class="pchip' + (selected.indexOf(u.unitId) >= 0 ? ' on' : '') +
+        '" data-unit="' + C.esc(u.unitId) + '" aria-pressed="' + (selected.indexOf(u.unitId) >= 0) + '">' +
+        C.esc(u.name) + '（' + u.count + '）</button>';
+    }).join('') : '<span class="pnote">题库尚未加载，其他设置仍可编辑。</span>';
+    $('#unitsHint').textContent = selected.length ? '已选 ' + selected.length + ' 个单元' : '不选 = 当前范围全部单元';
+    $$('#cfgUnits [data-unit]').forEach(function (el) { el.addEventListener('click', function () {
+      if (!ready || busy) return;
+      var i = draft.profile.unitIds.indexOf(el.dataset.unit);
+      if (i >= 0) draft.profile.unitIds.splice(i, 1); else draft.profile.unitIds.push(el.dataset.unit);
+      markDirty(); renderUnits();
+    }); });
+  }
+  function renderPool() {
+    renderLearningCourses();
+    var p = draft.profile;
+    $('#poolInfo').textContent = (demo ? '本机演示：' : dirty ? '待保存的出题范围：' : ready ? '盒子当前出题范围：' : '尚未连接：') +
+      p.grade + '年级 · ' + p.subjects.join('/') + ' · ' +
+      (bank.QUESTIONS.length ? '候选 ' + C.buildPool(currentState(), bank).length + ' 题' : '题库待加载');
+  }
+  function renderBoard() {
+    var flow=records.gateState&&records.gateState.pending&&records.gateState.pending.flow;
+    var pending=records.gateState&&records.gateState.pending,round=$('#ruleRoundNote'),count=pending&&pending.questionIds&&pending.questionIds.length;
+    round.hidden=!count;round.textContent=count?'电视本轮已有 '+count+' 道题；保存后只影响新一轮。':'';
+    $('#learningCurrentTask').textContent=flow ? '当前任务：'+(flow.course?flow.course.title:'尚未选课')+' · '+({studyIntro:'待做起点测试',studyPlan:'查看自动计划',studyQuiz:'针对性练习',choose:'待选择',learning:'学习中',selecting:'正在选题',practice:'练习中',error:'需要处理'}[flow.stage]||flow.stage) : '当前没有正在进行的学习任务。';
+    $('#btnLearningCancel').hidden=!flow;
+    if (!recordsLoaded) {
+      ['#todayQs','#todayMin','#todayPct','#todayAccuracy'].forEach(function (id) { $(id).textContent = '—'; });
+      $('#recordSource').textContent = '尚未读取电视学习记录，请检查连接后重试。';
+      $('#todayState').textContent = ''; $('#trend').innerHTML = ''; $('#kpTable').innerHTML = ''; $('#wrongTable').innerHTML = ''; return;
+    }
+    var s = currentState(), rec = C.dailyRec(s), budget = s.gate.dailyMinutes * 60;
+    var pct = Math.min(100, Math.round((rec.seconds || 0) / budget * 100));
+    $('#todayQs').textContent = (rec.questions || 0) + ' 题';
+    $('#todayLearnMin').textContent=C.fmtDuration(rec.learningSeconds||0);$('#todayLessons').textContent=(rec.lessons||0)+' 次';
+    $('#todayAccuracy').textContent = rec.questions ? Math.round((rec.right || 0) / rec.questions * 100) + '%' : '—';
+    $('#todayMin').textContent = C.fmtDuration(rec.seconds || 0); $('#todayPct').textContent = pct + '%';
+    $('#todayBar').style.width = pct + '%';
+    $('#todayState').textContent = pct >= 100 ? '今日练习目标已完成，守护仍按娱乐间隔运行。' :
+      '练习目标 ' + s.gate.dailyMinutes + ' 分钟，还差 ' + C.fmtDuration(Math.max(0, budget - (rec.seconds || 0))) + '。';
+    var series = C.dailySeries(s, 7), max = Math.max.apply(null, [1].concat(series.map(function (x) { return x.questions; })));
+    $('#trend').innerHTML = series.map(function (x) {
+      return '<div class="pb"><i style="height:' + Math.max(2, Math.round(x.questions / max * 88)) +
+        'px"></i><em>' + C.esc(x.label) + '</em><em>' + x.questions + '题</em></div>';
+    }).join('');
+    var stats = D.learning(records, bank.QUESTIONS);
+    $('#kpTable').innerHTML = stats.kps.slice(0, 12).map(function (k) {
+      return '<article class="learning-card"><b>' + C.esc(k.kp) + '</b><p>' + k.seen + ' 次练习 · 正确率 ' + Math.round(k.mastery * 100) +
+        '%</p><div class="pbar"><i style="width:' + Math.round(k.mastery * 100) + '%"></i></div></article>';
+    }).join('') || '<p class="pnote">暂无知识点记录，孩子练习后会显示在这里。</p>';
+    $('#wrongTable').innerHTML = stats.wrong.slice(0, 20).map(function (x) {
+      return '<article class="learning-card"><small>' + C.esc(x.q.subject) + ' ' + x.q.grade + ' 年级 · ' + C.esc(x.q.unitName) + '</small><p>' + C.esc(x.q.stem) +
+        '</p><p>答错 ' + x.rec.wrong + ' 次</p><details><summary>答案与解析</summary><p>' + C.esc(Array.isArray(x.q.answer) ? x.q.answer.join('、') : x.q.answer) +
+        '</p><p>' + C.esc(x.q.analysis) + '</p></details><small>' + C.esc(x.q.id) + '</small></article>';
+    }).join('') || '<p class="pnote">' + (ready ? '电视没有待巩固的错题' : '连接后读取电视错题') + '</p>';
+    $('#recordSource').textContent = demo ? '数据来源：本机演示记录。' : ready ?
+      '来自电视的学习记录 · ' + new Date().toLocaleTimeString() + ' 更新。' : '尚未读取电视记录。';
+  }
+  function showStatus(s) {
+    var names = { counting: '正在计时', answering: '正在答题', learning:'学习任务中', stopped: '闸门未运行', standby: '屏幕待机', paused: '计时暂停' };
+    $('#gatePhase').textContent = demo ? '本机演示' : (names[s.phase] || '状态未知')+(s.childName?' · '+s.childName:'');
+    var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前学习任务':s.phase==='answering'?'当前练习进度':'下次任务倒计时';
+    $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选择本次任务') : s.phase === 'answering' ? '第 ' + ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + ' 题' :
+      s.phase === 'counting' ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
+    $('#verInfo').textContent = '盒子程序 ' + (s.version || '—') + ' · 核心 ' + C.CORE_VER;
+    $('#btnGuardStart').hidden = s.phase !== 'stopped' || demo;
+  }
+  function adopt(snapshot) {
+    if (!snapshot || !snapshot.config || !snapshot.revision) throw new Error('盒子返回的设置不完整。');
+    state = D.clone(snapshot.config); saved = D.editable(snapshot.config); draft = D.clone(saved);
+    revision = snapshot.revision; dirty = false; ready = true; renderFields();
+  }
+  function refreshBank() {
+    if (demo) return new Promise(function (resolve) { C.loadBank(function (b) {
+      bank = b; renderUnits(); renderPool(); renderBoard(); resolve();
+    }, { all: true }); });
+    return request('/api/bank').then(function (b) {
+      bank = { QUESTIONS: [], BY_ID: {} };
+      var disabled = b.disabled || [];
+      (b.questions || []).forEach(function (q) { bank.BY_ID[q.id] = q; if (disabled.indexOf(q.id) < 0) bank.QUESTIONS.push(q); });
+      bankRevision = b.revision; $('#bankVersion').textContent = b.baseVersion + ' / r' + b.revision;
+      renderUnits(); renderPool(); renderBoard();
+    });
+  }
+  function readAll(discard) {
+    if (!ready || busy) return Promise.resolve();
+    if (polling) { if (discard) reloadRequested = true; return Promise.resolve(); }
+    polling = true;
+    var requestEpoch = epoch;
+    return Promise.all([request('/api/settings'), request('/api/learning'), request('/api/status')]).then(function (all) {
+      if (requestEpoch !== epoch || busy) return;
+      var focused = document.activeElement;
+      var editing = focused && $('#settingsForm').contains(focused) && /^(INPUT|SELECT)$/.test(focused.tagName);
+      if (discard || (!dirty && !editing)) {
+        adopt(all[0]); if (discard) message('已重新读取盒子最新配置。');
+      }
+      else if (all[0].revision !== revision) {
+        $('#saveStatus').textContent = '其他设备已修改配置；当前草稿保留，请重新读取后核对。';
+      }
+      records = all[1]; recordsLoaded = true; state.adaptive.currentDifficulty = all[0].config.adaptive.currentDifficulty;
+      showStatus(all[2]); renderRuntime(); renderBoard();
+      $('#connectionStatus').textContent = '已连接电视 · 状态已同步';
+      if (connectionError) { message(''); updateControls(); }
+      if (typeof all[2].bankRevision === 'number' && all[2].bankRevision !== bankRevision) refreshBank().catch(function () {});
+    }).catch(function (e) {
+      if (requestEpoch !== epoch) return;
+      $('#connectionStatus').textContent = '连接中断：' + e.message;
+      $('#gatePhase').textContent = '离线 · 上次数据'; $('#nextGate').textContent = '—';
+      message('暂未读到电视数据，已保留上次数据和未保存修改。' + errorText(e), true);
+      connectionError = true;
+    }).then(function () { polling = false; if (reloadRequested) { reloadRequested = false; return readAll(true); } });
+  }
+  function connect(event) {
+    if (event) event.preventDefault();
+    if (busy || dirty) { message('请先保存或重新读取，避免丢失未保存修改。', true); return; }
+    var value = $('#boxAddress').value.trim();
+    try {
+      var u = new URL(/^https?:\/\//i.test(value) ? value : 'http://' + value);
+      if (!/^https?:$/.test(u.protocol) || u.username || u.password) throw new Error();
+      base = u.origin; token = $('#boxToken').value.trim() || u.searchParams.get('t') || new URLSearchParams(u.hash.slice(1)).get('pair') || '';
+    } catch (_) { message('请填写盒子首页显示的 HTTP 地址。', true); return; }
+    var mine = ++epoch; ready = false; recordsLoaded = false; busyText = '正在读取电视数据…'; busy = true; updateControls();
+    $('#connectionStatus').textContent = '请使用家长管理密码登录'; message('');
+    $('#connectionPanel').open = false;
+    (Auth ? Auth.ensure({base:base,token:token}) : Promise.reject(new Error('家长登录组件未加载，请刷新页面。'))).then(function () {
+      if (mine !== epoch) return;
+      return Family ? Family.load({base:base,token:''}) : null;
+    }).then(function(){
+      if(mine!==epoch)return;return request('/api/settings');
+    }).then(function (s) {
+      if (mine !== epoch) return;
+      draftOwner=Auth&&Auth.actor()?Auth.actor().id:''; adopt(s); token = ''; $('#boxToken').value = '';
+      var rememberedDraft;
+      try { rememberedDraft = JSON.parse(sessionStorage.getItem('kb_parent_drafts') || '{}')[draftKey()]; } catch (_) {}
+      if (rememberedDraft && rememberedDraft.base === base) {
+        draft = rememberedDraft.draft; revision = rememberedDraft.revision; dirty = true; renderFields();
+        message('已恢复未保存的修改，请核对后保存。');
+      }
+      $('#boxAddress').value = base; $('#boxToken').value = token;
+      $('#deviceInfo').textContent = base; $('#connectionStatus').textContent = '已连接电视 · 状态已同步';
+      $('#connectionPanel').open = false;
+      return Promise.all([request('/api/learning').then(function (r) { records = r; recordsLoaded = true; renderBoard(); }),
+        request('/api/status').then(showStatus), refreshBank()]);
+    }).catch(function (e) {
+      if (mine !== epoch) return;
+      message(e.message, true); $('#connectionStatus').textContent = ready ? '设置已读取，部分数据暂时不可用' : '尚未连接';
+      $('#connectionPanel').open = !ready;
+    }).then(function () { busy = false; updateControls(); });
+  }
+  function save() {
+    if (!ready || busy || !dirty) return;
+    var g=draft.gate,prior=(saved||draft).gate,l=g.learning,previous=prior.learning||{};
+    if(!D.validRuleChoice('interval',g.intervalMinutes,prior.intervalMinutes)||!D.validRuleChoice('daily',g.dailyMinutes,prior.dailyMinutes)||
+       !D.validRuleChoice('questions',g.batchQuestions,prior.batchQuestions)||!D.validRuleChoice('study',l.minutes,previous.minutes)||
+       !D.validRuleChoice('questions',l.questions,previous.questions)){
+      message('请从列表选择时间和题数，再保存。',true);return;
+    }
+    var errors = D.validate(draft);
+    if (errors.length) { message(errors.join('\n'), true); return; }
+    if (bank.QUESTIONS.length && !C.buildPool(currentState(), bank).length) {
+      message('当前出题范围没有可用题目，请调整科目、单元或题型。', true); return;
+    }
+    if (demo) { state = D.mergeConfig(C.load(), draft); C.saveConfig(state); saved = D.clone(draft);
+      dirty = false; renderFields(); message('仅保存到本机演示。'); return; }
+    busyText = '正在保存并核对…'; busy = true; ++epoch; updateControls(); message('');
+    var saveEpoch = epoch;
+    var expected = D.clone(draft);
+    request('/api/settings', { expectedRevision: revision, config: expected }).then(function () {
+      return request('/api/settings');
+    }).then(function (echo) {
+      if (JSON.stringify(D.editable(echo.config)) !== JSON.stringify(expected))
+        throw new Error('盒子配置在保存后发生变化，请重新读取核对；当前草稿已保留。');
+      adopt(echo); persistDraft(); message('已保存到电视。'+D.ruleSummary(echo.config.gate)+' 本轮已出的题保持原样。');
+    }).catch(function (e) {
+      if (saveEpoch !== epoch) return;
+      message(e.message, true); $('#saveStatus').textContent = '保存未确认，草稿保留。';
+    }).then(function () { busy = false; updateControls(); });
+  }
+  function action(path, label, body) {
+    if (!ready || busy) return;
+    if (demo) { message('本机演示不执行盒子维护操作。', true); return; }
+    busyText = '正在处理操作…'; busy = true; updateControls(); message('');
+    request(path, body || {}).then(function () { message(label); }).catch(function (e) { message('操作失败：' + e.message, true); })
+      .then(function () { busy = false; updateControls(); return readAll(false); });
+  }
+  function bind() {
+    window.addEventListener('kb-study-changed',function(){if(!dirty&&!busy)$('#btnReload').click();});
+    $('#connectionForm').addEventListener('submit', connect); $('#btnSave').addEventListener('click', save);
+    $('#btnLearningLaunch').onclick=function(){if(dirty){message('请先保存规则，再发起任务。',true);return;}var l=learningSettings();if(!l.enabled||(!l.automatic&&!$('#learningLaunchCourse').value)){message('请先开启任务模式并选择课程。',true);return;}action('/api/tasks','已安排任务，请在电视继续。',l.automatic?{action:'prepare'}:{action:'prepare',mode:l.defaultMode,courseId:$('#learningLaunchCourse').value});};
+    $('#btnReload').addEventListener('click', function () { if (!busy && ready) {
+      if (dirty && !window.confirm('重新读取会放弃未保存的修改，继续吗？')) return;
+      dirty = false; persistDraft(); readAll(true);
+    } });
+    $('#btnLearningCancel').onclick=function(){var flow=records.gateState&&records.gateState.pending&&records.gateState.pending.flow;if(!flow)return;if(window.confirm('取消这次任务？已获得的阶段积分保留，取消不会补发积分。'))action('/api/tasks','已取消本次任务，已有记录保留。',{action:'cancel',taskId:flow.id});};
+    $$('#pTabs button[data-page]').forEach(function (tab) { tab.addEventListener('click', function () {
+      $$('#pTabs button').forEach(function (x) { x.classList.toggle('on', x === tab); });
+      var positions = JSON.parse(sessionStorage.getItem('kb_parent_scroll') || '{}'); positions[document.body.dataset.page] = window.scrollY;
+      sessionStorage.setItem('kb_parent_scroll', JSON.stringify(positions));
+      document.body.dataset.page = tab.dataset.page; sessionStorage.setItem('kb_parent_page', tab.dataset.page);
+      window.scrollTo(0, positions[tab.dataset.page] || 0);
+    }); });
+    $('#bankLink').addEventListener('click', function (e) {
+      if (demo) { e.preventDefault(); message('题库发布需要连接真实盒子。', true); }
+      else if (!ready) { e.preventDefault(); message('请先连接盒子。', true); }
+    });
+    function change(id, setter) { $(id).addEventListener($(id).tagName === 'INPUT' && $(id).type !== 'checkbox' ? 'input' : 'change', function () {
+      if (!ready || busy) return; setter(this); markDirty();
+    }); }
+    change('#cfgGrade', function (el) { draft.profile.grade = +el.value; draft.profile.unitIds = []; renderUnits(); });
+    change('#cfgSem', function (el) { draft.profile.semester = +el.value; draft.profile.unitIds = []; renderUnits(); });
+    [['#cfgSubjects', 'subjects', 'sub'], ['#cfgTypes', 'types', 'type']].forEach(function (group) {
+      $$(group[0] + ' .pchip').forEach(function (el) { el.addEventListener('click', function () {
+        if (!ready || busy) return; var list = draft.profile[group[1]], value = el.dataset[group[2]], i = list.indexOf(value);
+        if (i >= 0) { if (list.length === 1) { message('至少保留一个科目和一种题型。', true); return; } list.splice(i, 1); }
+        else list.push(value);
+        if (group[1] === 'subjects') draft.profile.unitIds = [];
+        markDirty(); renderFields();
+      }); });
+    });
+    [['#cfgInterval','intervalMinutes'],['#cfgBatch','batchQuestions'],['#cfgDaily','dailyMinutes']].forEach(function (x) {
+      change(x[0], function (el) { draft.gate[x[1]] = Number(el.value); });
+    });
+    change('#cfgFrom', function (el) { draft.gate.activeFrom = el.value; });
+    change('#cfgTo', function (el) { draft.gate.activeTo = el.value; });
+    change('#cfgRequireCorrect', function (el) { draft.gate.requireCorrect = el.checked; });
+    change('#cfgBootQuiz', function (el) { draft.gate.bootQuiz = el.checked; });
+    change('#cfgTutorEnabled', function (el) { draft.gate.tutorEnabled = el.checked; });
+    change('#cfgTutorVoiceEnabled', function (el) { draft.gate.tutorVoiceEnabled = el.checked; });
+    change('#cfgAdaptiveOn', function (el) { draft.adaptive.enabled = el.checked; });
+    change('#cfgTarget', function (el) { draft.adaptive.targetAccuracy = Number(el.value) / 100; });
+    change('#cfgStartDiff', function (el) { draft.adaptive.startDifficulty = Number(el.value); });
+    change('#cfgLearningAutomatic',function(el){learningSettings().automatic=el.checked;renderTaskMode();});
+    change('#cfgLearningOn',function(el){learningSettings().enabled=el.checked;renderTaskMode();});
+    change('#cfgTaskKind',function(el){learningSettings().enabled=el.value==='learning';$('#cfgLearningOn').checked=learningSettings().enabled;renderTaskMode();});
+    change('#cfgLearningMinutes',function(el){learningSettings().minutes=+el.value;});
+    change('#cfgLearningQuestions',function(el){learningSettings().questions=+el.value;});
+    change('#cfgLearningDefault',function(el){learningSettings().defaultMode=el.value;});
+    change('#cfgLearningConfirmed',function(el){learningSettings().confirmed=el.checked;});
+    $$('#cfgLearningModes [data-mode]').forEach(function(b){b.onclick=function(){if(!ready||busy)return;var l=learningSettings(),i=l.modes.indexOf(b.dataset.mode);if(i<0)l.modes.push(b.dataset.mode);else if(l.modes.length>1)l.modes.splice(i,1);else return;if(l.modes.indexOf(l.defaultMode)<0)l.defaultMode=l.modes[0];markDirty();renderFields();};});
+    $('#parentLock').onclick = function () { if (Auth && ready && (!dirty || window.confirm('未保存的修改会保留，下次验证后可继续。结束管理吗？'))) Auth.lock({base:base,token:token}).catch(function (e) { message(e.message,true); }); };
+    window.addEventListener('kb-parent-expired', function () {
+      if (!base || !Auth) return; persistDraft(); ready = false; ++epoch; updateControls();
+      Auth.ensure({base:base,token:token}).then(function () {
+        var actor=Auth.actor();if((actor?actor.id:'')!==draftOwner){dirty=false;connect();return;}
+        return (Family?Family.load({base:base,token:''}):Promise.resolve()).then(function(){message('');ready=true;updateControls();return readAll(false);});
+      }, function (e) { message(e.message,true); });
+    });
+    if(Family)Family.beforeChange(function(){if(busy)return false;persistDraft();dirty=false;saveFeedback='';++epoch;return true;});
+    window.addEventListener('kb-child-change',function(){ready=false;recordsLoaded=false;connect();});
+    window.addEventListener('kb-family-updated',updateControls);
+    $('#btnForce').addEventListener('click', function () { action('/api/force', '盒子已接受弹题请求；待其显示题页。'); });
+    $('#btnGuardStart').addEventListener('click', function () { action('/api/service','已请求开启守护，正在读取电视状态。',{action:'start'}); });
+    var armed = false;
+    $('#btnReset').addEventListener('click', function () {
+      if (!ready || busy) return;
+      if (!armed) { armed = true; this.textContent = '再次点击：重置电视计时与统计';
+        setTimeout(function () { armed = false; $('#btnReset').textContent = '重置电视计时与统计'; }, 4000); return; }
+      armed = false; action('/api/reset', '盒子已重置电视计时与统计，孩子档案和共享错题记录保留。');
+    });
+    window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  }
+  function boot() {
+    bind(); renderFields(); renderBoard(); updateControls();
+    fetch('data/official-catalog.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){officialBooks=d.books||[];renderLearningCourses();}).catch(function(){});
+    fetch('data/courses.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(d){courses=d.courses||[];renderLearningCourses();}).catch(function(){ $('#cfgLearningCourses').innerHTML='<p class="pnote">课程清单暂未加载，请刷新页面；原练习规则仍可使用。</p>'; });
+    if (demo) {
+      state = C.load(); records = { daily: state.daily, progress: state.progress, gateState: state.gateState, app: C.appState() }; recordsLoaded = true;
+      saved = D.editable(state); draft = D.clone(saved); ready = true;
+      $('#demoNotice').hidden = false; $('#connectionStatus').textContent = '本机演示，未连接盒子';
+      $('#connectionForm').hidden = true; renderFields(); refreshBank(); return;
+    }
+    var remembered;
+    remembered = Auth && Auth.connection();
+    var view = params.get('view') || sessionStorage.getItem('kb_parent_page') || 'board';
+    if (view === 'setup' || view === 'board') { document.body.dataset.page = view; $$('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.page === view); }); }
+    var api = params.get('api'), supplied = params.get('t') || new URLSearchParams(location.hash.slice(1)).get('pair');
+    $('#boxAddress').value = api || (supplied || params.get('remote') === '1' ? location.origin :
+      remembered && remembered.base || (/^https?:$/.test(location.protocol) ? location.origin : ''));
+    $('#boxToken').value = supplied || (remembered && remembered.base === $('#boxAddress').value ? remembered.token : '') || '';
+    if (supplied) { params.delete('t'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params.toString() : '')); }
+    if ($('#boxAddress').value) connect();
+    setInterval(function () { if (!document.hidden) readAll(false); }, 5000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

@@ -1,0 +1,6981 @@
+[
+  {
+    "id": "sx-g2-s1-3001",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-given",
+    "courseOrder": 1,
+    "cap": "record",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 3
+    },
+    "expected": "5",
+    "stem": "按颜色整理卡片，记录为红色2张、蓝色3张。两类一共几张？"
+  },
+  {
+    "id": "sx-g2-s1-3001",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-given",
+    "courseOrder": 1,
+    "cap": "record",
+    "proof": {
+      "op": "+",
+      "a": 3,
+      "b": 4
+    },
+    "expected": "7",
+    "stem": "按颜色整理卡片，记录为红色3张、蓝色4张。两类一共几张？"
+  },
+  {
+    "id": "sx-g2-s1-3002",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-given",
+    "courseOrder": 1,
+    "cap": "record",
+    "proof": null,
+    "expected": "每种颜色对应记录一个数量",
+    "stem": "把红色2张、蓝色3张记录下来，哪种做法方便看出每类数量？"
+  },
+  {
+    "id": "sx-g2-s1-3002",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-given",
+    "courseOrder": 1,
+    "cap": "record",
+    "proof": null,
+    "expected": "每种颜色对应记录一个数量",
+    "stem": "把红色3张、蓝色4张记录下来，哪种做法方便看出每类数量？"
+  },
+  {
+    "id": "sx-g2-s1-3021",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-choose",
+    "courseOrder": 2,
+    "cap": "record",
+    "proof": null,
+    "expected": "圆片、方片",
+    "stem": "同一批卡片，想比较圆片和方片的数量，统计表应使用哪组类别？"
+  },
+  {
+    "id": "sx-g2-s1-3021",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-choose",
+    "courseOrder": 2,
+    "cap": "record",
+    "proof": {
+      "op": "claim",
+      "claim": "圆片、方片",
+      "correctClaim": "圆片、方片",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "同一批卡片，想比较圆片和方片的数量，统计表应使用哪组类别？小宁回答“圆片、方片”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3022",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-choose",
+    "courseOrder": 2,
+    "cap": "record",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3",
+    "stem": "自选按颜色整理，红色2张、蓝色3张。统计表中蓝色一类应记几张？"
+  },
+  {
+    "id": "sx-g2-s1-3022",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-choose",
+    "courseOrder": 2,
+    "cap": "record",
+    "proof": {
+      "op": "constant",
+      "value": 4
+    },
+    "expected": "4",
+    "stem": "自选按颜色整理，红色3张、蓝色4张。统计表中蓝色一类应记几张？"
+  },
+  {
+    "id": "sx-g2-s1-3041",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-steps",
+    "courseOrder": 3,
+    "cap": "record",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 1
+    },
+    "expected": "3",
+    "stem": "先按颜色，再按形状整理：红圆片2张、红方片1张、蓝圆片3张。红色大类一共有几张？"
+  },
+  {
+    "id": "sx-g2-s1-3041",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-steps",
+    "courseOrder": 3,
+    "cap": "record",
+    "proof": {
+      "op": "+",
+      "a": 3,
+      "b": 1
+    },
+    "expected": "4",
+    "stem": "先按颜色，再按形状整理：红圆片3张、红方片1张、蓝圆片4张。红色大类一共有几张？"
+  },
+  {
+    "id": "sx-g2-s1-3042",
+    "part": "main",
+    "courseId": "math-g2-s1-classify-steps",
+    "courseOrder": 3,
+    "cap": "criteria",
+    "proof": null,
+    "expected": "最终各颜色与形状组合的数量不变",
+    "stem": "整理同一批卡片，都使用颜色和形状两个标准。交换分类的先后顺序，会怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3042",
+    "part": "variant",
+    "courseId": "math-g2-s1-classify-steps",
+    "courseOrder": 3,
+    "cap": "criteria",
+    "proof": {
+      "op": "claim",
+      "claim": "卡片总数一定增加",
+      "correctClaim": "最终各颜色与形状组合的数量不变",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "整理同一批卡片，都使用颜色和形状两个标准。交换分类的先后顺序，会怎样？小宁回答“卡片总数一定增加”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3062",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3",
+    "stem": "把3+3+3改写成乘法，按“相同加数×个数”应选哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3062",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": null,
+    "expected": "4×2",
+    "stem": "把4+4改写成乘法，按“相同加数×个数”应选哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3063",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "notation",
+    "proof": null,
+    "expected": "4乘4",
+    "stem": "算式4×4应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3063",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "notation",
+    "proof": null,
+    "expected": "5乘3",
+    "stem": "算式5×3应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3061",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "2个2相加",
+    "stem": "每篮有2个球，2篮同样多，求总数就是求什么？"
+  },
+  {
+    "id": "sx-g2-s1-3061",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4个3相加",
+    "stem": "每篮有3个球，4篮同样多，求总数就是求什么？"
+  },
+  {
+    "id": "sx-g2-s1-3064",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "notation",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 2
+    },
+    "expected": "10",
+    "stem": "在5×2=10中，积是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3064",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "notation",
+    "proof": {
+      "op": "×",
+      "a": 2,
+      "b": 4
+    },
+    "expected": "8",
+    "stem": "在2×4=8中，积是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3066",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": null,
+    "expected": "4袋里每袋都是3颗",
+    "stem": "下面哪种情况可以直接用乘法表示同数连加？"
+  },
+  {
+    "id": "sx-g2-s1-3066",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": null,
+    "expected": "3袋里每袋都是4颗",
+    "stem": "下面哪种情况可以直接用乘法表示同数连加？"
+  },
+  {
+    "id": "sx-g2-s1-3065",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "相同加数的个数",
+    "stem": "每组有2枚棋子，共3组。按“每组数×组数”写乘法，第二个乘数表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3065",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "相同加数的个数",
+    "stem": "每组有3枚棋子，共2组。按“每组数×组数”写乘法，第二个乘数表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3067",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "每行4个圆点，共2行。通过相加数一数，总共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3067",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "model",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 4
+    },
+    "expected": "20",
+    "stem": "每行5个圆点，共4行。通过相加数一数，总共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3068",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "应把3个5相加",
+    "stem": "小宁说“5×3就是5+3”。下面哪个理由能说明这句话不对？"
+  },
+  {
+    "id": "sx-g2-s1-3068",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-04",
+    "courseOrder": 4,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "应把2个2相加",
+    "stem": "小宁说“2×2就是2+2”。下面哪个理由能说明这句话不对？"
+  },
+  {
+    "id": "sx-g2-s1-3081",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": {
+      "op": "constant",
+      "value": 2
+    },
+    "expected": "2",
+    "stem": "圆点排成2行，每行3个。按横行看，一共有几个相同的加数？"
+  },
+  {
+    "id": "sx-g2-s1-3081",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3",
+    "stem": "圆点排成3行，每行5个。按横行看，一共有几个相同的加数？"
+  },
+  {
+    "id": "sx-g2-s1-3083",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "5×4",
+    "stem": "按“每行个数×行数”写算式。4行、每行5个，应写哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3083",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "4×2",
+    "stem": "按“每行个数×行数”写算式。2行、每行4个，应写哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3085",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": null,
+    "expected": "总数相同，分组方式不同",
+    "stem": "同一批圆点，横着看写4×3，竖着看写3×4。总数怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3085",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": null,
+    "expected": "总数相同，分组方式不同",
+    "stem": "同一批圆点，横着看写3×4，竖着看写4×3。总数怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3082",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3",
+    "stem": "同一方阵有3行、4列。按竖列看，每列有几个圆点？"
+  },
+  {
+    "id": "sx-g2-s1-3082",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": {
+      "op": "constant",
+      "value": 4
+    },
+    "expected": "4",
+    "stem": "同一方阵有4行、3列。按竖列看，每列有几个圆点？"
+  },
+  {
+    "id": "sx-g2-s1-3084",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "第一个乘数是2，第二个是3",
+    "stem": "按“每列个数×列数”观察2行、3列的圆点，哪句说明正确？"
+  },
+  {
+    "id": "sx-g2-s1-3084",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "第一个乘数是3，第二个是5",
+    "stem": "按“每列个数×列数”观察3行、5列的圆点，哪句说明正确？"
+  },
+  {
+    "id": "sx-g2-s1-3088",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 4
+    },
+    "expected": "12",
+    "stem": "把3行、每行4个圆点改成竖着数，总数仍是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3088",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 3
+    },
+    "expected": "12",
+    "stem": "把4行、每行3个圆点改成竖着数，总数仍是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3086",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": null,
+    "expected": "5+5+5+5",
+    "stem": "按横行数4行、每行5个圆点，哪道加法对应这种数法？"
+  },
+  {
+    "id": "sx-g2-s1-3086",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": null,
+    "expected": "4+4",
+    "stem": "按横行数2行、每行4个圆点，哪道加法对应这种数法？"
+  },
+  {
+    "id": "sx-g2-s1-3087",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "有几列",
+    "stem": "按竖列数，每列2个、共3列。算式2×3中的3表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3087",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "factors",
+    "proof": null,
+    "expected": "有几列",
+    "stem": "按竖列数，每列3个、共5列。算式3×5中的5表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3089",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": null,
+    "expected": "4+4+4+4+4",
+    "stem": "小岚按列数圆点。每列4个，共5列，下面哪一种记录符合她的数法？"
+  },
+  {
+    "id": "sx-g2-s1-3089",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "array",
+    "proof": null,
+    "expected": "2+2+2+2",
+    "stem": "小岚按列数圆点。每列2个，共4列，下面哪一种记录符合她的数法？"
+  },
+  {
+    "id": "sx-g2-s1-3090",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": null,
+    "expected": "检查有没有漏数、重数或读错行列",
+    "stem": "两名同学分别按行和按列数同一个方阵，算出的总数不同。先怎样检查？"
+  },
+  {
+    "id": "sx-g2-s1-3090",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-05",
+    "courseOrder": 5,
+    "cap": "invariant",
+    "proof": {
+      "op": "claim",
+      "claim": "认为数法不同，总数就一定不同",
+      "correctClaim": "检查有没有漏数、重数或读错行列",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "两名同学分别按行和按列数同一个方阵，算出的总数不同。先怎样检查？小宁回答“认为数法不同，总数就一定不同”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3102",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二五十",
+    "stem": "要计算2×5，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3102",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "四五二十",
+    "stem": "要计算4×5，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3104",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 20,
+      "b": 15
+    },
+    "expected": "5",
+    "stem": "从3份增加到4份，每份都是5个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3104",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 10,
+      "b": 5
+    },
+    "expected": "5",
+    "stem": "从1份增加到2份，每份都是5个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3103",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5×3",
+    "stem": "有3袋珠子，每袋5颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3103",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5×5",
+    "stem": "有5盒彩笔，每盒5支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3108",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 20,
+      "b": 5
+    },
+    "expected": "15",
+    "stem": "已经数出4份共20个。拿走一份5个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3108",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 25,
+      "b": 5
+    },
+    "expected": "20",
+    "stem": "已经数出5份共25个。拿走一份5个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3105",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 5
+    },
+    "expected": "25",
+    "stem": "每张桌子有5个座位，5张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3105",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 2
+    },
+    "expected": "10",
+    "stem": "每辆小车有5个车轮，2辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3106",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把5×1写成5+1。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3106",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-06",
+    "courseOrder": 6,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把5×3写成5+3。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3122",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二三得六",
+    "stem": "要计算2×3，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3122",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "一三得三",
+    "stem": "要计算1×3，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3124",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 2
+    },
+    "expected": "2",
+    "stem": "从1份增加到2份，每份都是2个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3124",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "pattern",
+    "proof": {
+      "op": "claim",
+      "claim": "3",
+      "correctClaim": "2",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "从1份增加到2份，每份都是2个。总数增加几个？小宁回答“3”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3123",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4×3",
+    "stem": "有3袋珠子，每袋4颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3123",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4×1",
+    "stem": "有1盒彩笔，每盒4支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3128",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "6",
+    "stem": "已经数出3份共9个。拿走一份3个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3128",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 6,
+      "b": 3
+    },
+    "expected": "3",
+    "stem": "已经数出2份共6个。拿走一份3个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3125",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "每张桌子有3个座位，2张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3125",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 1
+    },
+    "expected": "3",
+    "stem": "每辆小车有3个车轮，1辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3126",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把4×2写成4+2。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3126",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-07",
+    "courseOrder": 7,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把4×4写成4+4。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3141",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": null,
+    "expected": "2×2+1",
+    "stem": "有2整盒，每盒2个，另外散放1个。求总数应选哪种列式？"
+  },
+  {
+    "id": "sx-g2-s1-3141",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3+2",
+    "stem": "有3整盒，每盒3个，另外散放2个。求总数应选哪种列式？"
+  },
+  {
+    "id": "sx-g2-s1-3145",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "methods",
+    "proof": null,
+    "expected": "没有先求相同各组的总数",
+    "stem": "有3组每组2枚，另有1枚。小宁直接算(2+3)+1，问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3145",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "methods",
+    "proof": null,
+    "expected": "没有先求相同各组的总数",
+    "stem": "有4组每组3枚，另有2枚。小宁直接算(3+4)+2，问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3142",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3-2",
+    "stem": "原计划摆3排、每排3个，现在有一排少2个。求实际总数，应选哪种列式？"
+  },
+  {
+    "id": "sx-g2-s1-3142",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": null,
+    "expected": "4×4-1",
+    "stem": "原计划摆4排、每排4个，现在有一排少1个。求实际总数，应选哪种列式？"
+  },
+  {
+    "id": "sx-g2-s1-3143",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "4×4",
+    "stem": "计算4×4+1时，应该先算哪一步？"
+  },
+  {
+    "id": "sx-g2-s1-3143",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "5×2",
+    "stem": "计算5×2+2时，应该先算哪一步？"
+  },
+  {
+    "id": "sx-g2-s1-3146",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "methods",
+    "proof": null,
+    "expected": "先按完整方阵求总数，再减1",
+    "stem": "摆成4排、每排3个，但最后一排少1个。哪种思路可以求总数？"
+  },
+  {
+    "id": "sx-g2-s1-3146",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "methods",
+    "proof": null,
+    "expected": "先按完整方阵求总数，再减1",
+    "stem": "摆成2排、每排4个，但最后一排少1个。哪种思路可以求总数？"
+  },
+  {
+    "id": "sx-g2-s1-3144",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": {
+      "op": "-",
+      "a": {
+        "op": "×",
+        "a": 5,
+        "b": 2
+      },
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "5×2－2=（ ）。"
+  },
+  {
+    "id": "sx-g2-s1-3144",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": {
+      "op": "-",
+      "a": {
+        "op": "×",
+        "a": 2,
+        "b": 3
+      },
+      "b": 1
+    },
+    "expected": "5",
+    "stem": "2×3－1=（ ）。"
+  },
+  {
+    "id": "sx-g2-s1-3147",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 4,
+        "b": 2
+      },
+      "b": 1
+    },
+    "expected": "9",
+    "stem": "同样多的2堆，每堆4枚，又添了1枚。合计多少枚？"
+  },
+  {
+    "id": "sx-g2-s1-3147",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "model",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 5,
+        "b": 3
+      },
+      "b": 2
+    },
+    "expected": "17",
+    "stem": "同样多的3堆，每堆5枚，又添了2枚。合计多少枚？"
+  },
+  {
+    "id": "sx-g2-s1-3148",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "前者少1个，后者少了一整份",
+    "stem": "有人把5×3－1先算成5×(3－1)。这两种记录所表示的意思怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3148",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-08",
+    "courseOrder": 8,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "前者少1个，后者少了一整份",
+    "stem": "有人把2×4－1先算成2×(4－1)。这两种记录所表示的意思怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3162",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二六十二",
+    "stem": "要计算2×6，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3162",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "四六二十四",
+    "stem": "要计算4×6，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3164",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 24,
+      "b": 18
+    },
+    "expected": "6",
+    "stem": "从3份增加到4份，每份都是6个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3164",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 36,
+      "b": 30
+    },
+    "expected": "6",
+    "stem": "从5份增加到6份，每份都是6个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3163",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "6×3",
+    "stem": "有3袋珠子，每袋6颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3163",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "6×5",
+    "stem": "有5盒彩笔，每盒6支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3168",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 18,
+      "b": 6
+    },
+    "expected": "12",
+    "stem": "已经数出3份共18个。拿走一份6个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3168",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 30,
+      "b": 6
+    },
+    "expected": "24",
+    "stem": "已经数出5份共30个。拿走一份6个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3165",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 6,
+      "b": 5
+    },
+    "expected": "30",
+    "stem": "每张桌子有6个座位，5张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3165",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 6,
+      "b": 1
+    },
+    "expected": "6",
+    "stem": "每辆小车有6个车轮，1辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3166",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把6×6写成6+6。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3166",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-09",
+    "courseOrder": 9,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把6×2写成6+2。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3181",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "3×2",
+    "stem": "每排3把椅子，有2排，求一共有多少把，选哪个算式？"
+  },
+  {
+    "id": "sx-g2-s1-3181",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "4×3",
+    "stem": "每排4把椅子，有3排，求一共有多少把，选哪个算式？"
+  },
+  {
+    "id": "sx-g2-s1-3184",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "3支和2盒",
+    "stem": "每盒彩笔3支，买了2盒，另外有4张彩纸。只求买了多少支彩笔，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3184",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "4支和3盒",
+    "stem": "每盒彩笔4支，买了3盒，另外有5张彩纸。只求买了多少支彩笔，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3185",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": null,
+    "expected": "每盘同样多，要求几份合起来的总数",
+    "stem": "有3盘饼干，每盘4块。选择乘法解决总数问题的原因是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3185",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": null,
+    "expected": "每盘同样多，要求几份合起来的总数",
+    "stem": "有4盘饼干，每盘5块。选择乘法解决总数问题的原因是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3182",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "4+3",
+    "stem": "书架上有4本故事书和3本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3182",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "5+4",
+    "stem": "书架上有5本故事书和4本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3186",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": null,
+    "expected": "用加法把两组数量合起来",
+    "stem": "两组物品的数量分别是5和4，并没有说两组一样多。求合起来的数量，最直接的方法是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3186",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": null,
+    "expected": "用加法把两组数量合起来",
+    "stem": "两组物品的数量分别是3和2，并没有说两组一样多。求合起来的数量，最直接的方法是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3189",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "每排5个，共4排",
+    "stem": "想求4排、每排5个的总数，下面哪句话有用？"
+  },
+  {
+    "id": "sx-g2-s1-3189",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "每排3个，共2排",
+    "stem": "想求2排、每排3个的总数，下面哪句话有用？"
+  },
+  {
+    "id": "sx-g2-s1-3183",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "9-4",
+    "stem": "原有9盒彩泥，用掉4盒，求还剩多少盒，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3183",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": null,
+    "expected": "5-2",
+    "stem": "原有5盒彩泥，用掉2盒，求还剩多少盒，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3187",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "每只盘子装3个，共2个这样的盘子。总数是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3187",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "operation",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 3
+    },
+    "expected": "12",
+    "stem": "每个盒子装4个，共3个这样的盒子。总数是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3188",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": null,
+    "expected": "从原有数量中去掉拿走的部分",
+    "stem": "“还剩多少”这类问题，已知原有数量和拿走数量，通常先考虑哪种关系？"
+  },
+  {
+    "id": "sx-g2-s1-3188",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "把两种数量都重复几遍",
+      "correctClaim": "从原有数量中去掉拿走的部分",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "“还剩多少”这类问题，已知原有数量和拿走数量，通常先考虑哪种关系？小宁回答“把两种数量都重复几遍”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3190",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "2袋里每袋3枚，共多少枚",
+    "stem": "小宁画了2个圈，每圈写3。这个记录最适合表示哪个问题？"
+  },
+  {
+    "id": "sx-g2-s1-3190",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-10",
+    "courseOrder": 10,
+    "cap": "information",
+    "proof": null,
+    "expected": "3袋里每袋4枚，共多少枚",
+    "stem": "小宁画了3个圈，每圈写4。这个记录最适合表示哪个问题？"
+  },
+  {
+    "id": "sx-g2-s1-3201",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 2,
+      "b": 2
+    },
+    "expected": "4",
+    "stem": "每块彩泥2元，买2块一共多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3201",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 4
+    },
+    "expected": "12",
+    "stem": "每块橡皮3元，买4块一共多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3202",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3",
+    "stem": "每本练习本3元，买3本。按“每本价钱×本数”列式应选哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3202",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "4×5",
+    "stem": "每本练习本4元，买5本。按“每本价钱×本数”列式应选哪一个？"
+  },
+  {
+    "id": "sx-g2-s1-3203",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "橡皮4元和4块",
+    "stem": "一块橡皮4元，一盒彩笔6元。买4块橡皮，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3203",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "橡皮5元和6块",
+    "stem": "一块橡皮5元，一盒彩笔7元。买6块橡皮，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3204",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "应把相同的每件价钱重复相加",
+    "stem": "小岚用5+5计算5件、每件5元的总价。哪句解释合适？"
+  },
+  {
+    "id": "sx-g2-s1-3204",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "应把相同的每件价钱重复相加",
+    "stem": "小岚用6+2计算2件、每件6元的总价。哪句解释合适？"
+  },
+  {
+    "id": "sx-g2-s1-3205",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 6,
+      "b": 6
+    },
+    "expected": "36",
+    "stem": "价目记录写着：每盒彩泥6元。买6盒的总价是多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3205",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 2,
+      "b": 3
+    },
+    "expected": "6",
+    "stem": "价目记录写着：每盒彩泥2元。买3盒的总价是多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3206",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "每支笔的价钱",
+    "stem": "要计算买2支同样的笔共要多少钱，还需要知道什么？"
+  },
+  {
+    "id": "sx-g2-s1-3206",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "每支笔的价钱",
+    "stem": "要计算买4支同样的笔共要多少钱，还需要知道什么？"
+  },
+  {
+    "id": "sx-g2-s1-3207",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "3+3+3",
+    "stem": "把买3件、每件3元的总价用加法记录，哪一种正确？"
+  },
+  {
+    "id": "sx-g2-s1-3207",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "4+4+4+4+4",
+    "stem": "把买5件、每件4元的总价用加法记录，哪一种正确？"
+  },
+  {
+    "id": "sx-g2-s1-3208",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 4
+    },
+    "expected": "16",
+    "stem": "4个同款小本子，每个4元。店员收款16元是否对应正确？应付金额是多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3208",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "price",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 6
+    },
+    "expected": "30",
+    "stem": "6个同款小本子，每个5元。店员收款30元是否对应正确？应付金额是多少元？"
+  },
+  {
+    "id": "sx-g2-s1-3209",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "买一件要付的价钱",
+    "stem": "购物记录中“每件5元”表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3209",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "information",
+    "proof": null,
+    "expected": "买一件要付的价钱",
+    "stem": "购物记录中“每件6元”表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3210",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "每件都是相同价钱",
+    "stem": "同样的商品买了6件。哪种情况能直接用同一个价钱乘件数求总价？"
+  },
+  {
+    "id": "sx-g2-s1-3210",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-11",
+    "courseOrder": 11,
+    "cap": "model",
+    "proof": null,
+    "expected": "每件都是相同价钱",
+    "stem": "同样的商品买了3件。哪种情况能直接用同一个价钱乘件数求总价？"
+  },
+  {
+    "id": "sx-g2-s1-3221",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": null,
+    "expected": "把一个乘数相同的算式排在一起",
+    "stem": "整理算式时，哪种办法便于看出相同乘数对应的变化？"
+  },
+  {
+    "id": "sx-g2-s1-3221",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "把一个乘数相同的算式排在一起",
+      "correctClaim": "把一个乘数相同的算式排在一起",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "整理算式时，哪种办法便于看出相同乘数对应的变化？小宁回答“把一个乘数相同的算式排在一起”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3222",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 12,
+      "b": 9
+    },
+    "expected": "3",
+    "stem": "一个乘数都是3，另一个从3增加到4，积增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3222",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 24,
+      "b": 20
+    },
+    "expected": "4",
+    "stem": "一个乘数都是4，另一个从5增加到6，积增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3223",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4+4+4+4",
+    "stem": "乘法4×4按“相同加数×个数”表示，哪种加法与它对应？"
+  },
+  {
+    "id": "sx-g2-s1-3223",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5+5",
+    "stem": "乘法5×2按“相同加数×个数”表示，哪种加法与它对应？"
+  },
+  {
+    "id": "sx-g2-s1-3224",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": null,
+    "expected": "先弄清每列数量的含义",
+    "stem": "读表时，为什么先看表头“每份数、份数”？"
+  },
+  {
+    "id": "sx-g2-s1-3224",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只看哪一格颜色最深",
+      "correctClaim": "先弄清每列数量的含义",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "读表时，为什么先看表头“每份数、份数”？小宁回答“只看哪一格颜色最深”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3225",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "一个乘数不变，另一个逐次增加1",
+    "stem": "把2×1、2×2、2×3排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3225",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "一个乘数不变，另一个逐次增加1",
+    "stem": "把3×1、3×2、3×3排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3226",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "把3个3相加",
+    "stem": "检查3×3的结果，哪种办法合理？"
+  },
+  {
+    "id": "sx-g2-s1-3226",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "把5个4相加",
+    "stem": "检查4×5的结果，哪种办法合理？"
+  },
+  {
+    "id": "sx-g2-s1-3227",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 4
+    },
+    "expected": "16",
+    "stem": "表中每份4个，份数为4，总数这一格应填几？"
+  },
+  {
+    "id": "sx-g2-s1-3227",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 2
+    },
+    "expected": "10",
+    "stem": "表中每份5个，份数为2，总数这一格应填几？"
+  },
+  {
+    "id": "sx-g2-s1-3228",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": null,
+    "expected": "没有按相关数量建立对应关系",
+    "stem": "只按算式长短排列，却想解释数量变化，为什么还不够？"
+  },
+  {
+    "id": "sx-g2-s1-3228",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "算式都必须长得一样",
+      "correctClaim": "没有按相关数量建立对应关系",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "只按算式长短排列，却想解释数量变化，为什么还不够？小宁回答“算式都必须长得一样”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3229",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "每份同样多，求几份的总数",
+    "stem": "每组2个，共2组。整理这类问题时，应抓住什么共同特点？"
+  },
+  {
+    "id": "sx-g2-s1-3229",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "每份同样多，求几份的总数",
+    "stem": "每组3个，共4组。整理这类问题时，应抓住什么共同特点？"
+  },
+  {
+    "id": "sx-g2-s1-3230",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 4
+    },
+    "expected": "12",
+    "stem": "积依次是3、6、9，每次多3，下一项是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3230",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-12",
+    "courseOrder": 12,
+    "cap": "pattern",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 4
+    },
+    "expected": "16",
+    "stem": "积依次是4、8、12，每次多4，下一项是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3241",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "equal",
+    "proof": null,
+    "expected": "每份都是2枚",
+    "stem": "把4枚棋子分成2份，下面哪种结果是平均分？"
+  },
+  {
+    "id": "sx-g2-s1-3241",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "equal",
+    "proof": null,
+    "expected": "每份都是3枚",
+    "stem": "把12枚棋子分成4份，下面哪种结果是平均分？"
+  },
+  {
+    "id": "sx-g2-s1-3242",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3",
+    "stem": "9枚棋子，每3枚分一组，可以分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3242",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 8,
+      "b": 4
+    },
+    "expected": "2",
+    "stem": "8枚棋子，每4枚分一组，可以分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3245",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "每份是否同样多，是否全部分完",
+    "stem": "检查6枚棋子的分法时，应同时看哪两件事？"
+  },
+  {
+    "id": "sx-g2-s1-3245",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "每份是否同样多，是否全部分完",
+      "correctClaim": "每份是否同样多，是否全部分完",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "检查6枚棋子的分法时，应同时看哪两件事？小宁回答“每份是否同样多，是否全部分完”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3243",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每次都取4枚成一组",
+    "stem": "按每组4枚分棋子时，哪种做法符合要求？"
+  },
+  {
+    "id": "sx-g2-s1-3243",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每次都取5枚成一组",
+    "stem": "按每组5枚分棋子时，哪种做法符合要求？"
+  },
+  {
+    "id": "sx-g2-s1-3246",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "equal",
+    "proof": null,
+    "expected": "不是，因为每份数量不相同",
+    "stem": "两份各有3枚，另一份有5枚。这三份是平均分吗？"
+  },
+  {
+    "id": "sx-g2-s1-3246",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "equal",
+    "proof": null,
+    "expected": "不是，因为每份数量不相同",
+    "stem": "两份各有4枚，另一份有6枚。这三份是平均分吗？"
+  },
+  {
+    "id": "sx-g2-s1-3247",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "每4枚一组，分成2组。检查总数时要合计几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3247",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 4
+    },
+    "expected": "20",
+    "stem": "每5枚一组，分成4组。检查总数时要合计几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3244",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 1
+    },
+    "expected": "3",
+    "stem": "已经分好2组，每组5枚。再分相同的1组后，共有几组？"
+  },
+  {
+    "id": "sx-g2-s1-3244",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 1
+    },
+    "expected": "3",
+    "stem": "已经分好2组，每组2枚。再分相同的1组后，共有几组？"
+  },
+  {
+    "id": "sx-g2-s1-3248",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每一份的数量",
+    "stem": "题目要求“每5枚一组”。分的时候，哪个数量已经确定？"
+  },
+  {
+    "id": "sx-g2-s1-3248",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每一份的数量",
+    "stem": "题目要求“每2枚一组”。分的时候，哪个数量已经确定？"
+  },
+  {
+    "id": "sx-g2-s1-3249",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "检查是否漏分或多分，重新使各份同样多",
+    "stem": "分完后发现一份比其他份多2枚，应该怎样检查？"
+  },
+  {
+    "id": "sx-g2-s1-3249",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "检查是否漏分或多分，重新使各份同样多",
+      "correctClaim": "检查是否漏分或多分，重新使各份同样多",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "分完后发现一份比其他份多2枚，应该怎样检查？小宁回答“检查是否漏分或多分，重新使各份同样多”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3250",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "检查是否每组3枚并且全部分完",
+    "stem": "有人每次分出3枚，有人先数出两组再摆开。怎样判断结果是否符合要求？"
+  },
+  {
+    "id": "sx-g2-s1-3250",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-13",
+    "courseOrder": 13,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "检查是否每组4枚并且全部分完",
+    "stem": "有人每次分出4枚，有人先数出两组再摆开。怎样判断结果是否符合要求？"
+  },
+  {
+    "id": "sx-g2-s1-3261",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "equal",
+    "proof": null,
+    "expected": "每份都是2枚",
+    "stem": "把4枚棋子分成2份，下面哪种结果是平均分？"
+  },
+  {
+    "id": "sx-g2-s1-3261",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "equal",
+    "proof": null,
+    "expected": "每份都是3枚",
+    "stem": "把12枚棋子分成4份，下面哪种结果是平均分？"
+  },
+  {
+    "id": "sx-g2-s1-3262",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3",
+    "stem": "9枚棋子平均分给3人，每人分几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3262",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": {
+      "op": "÷",
+      "a": 8,
+      "b": 2
+    },
+    "expected": "4",
+    "stem": "8枚棋子平均分给2人，每人分几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3265",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "每份是否同样多，是否全部分完",
+    "stem": "检查6枚棋子的分法时，应同时看哪两件事？"
+  },
+  {
+    "id": "sx-g2-s1-3265",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "每份是否同样多，是否全部分完",
+      "correctClaim": "每份是否同样多，是否全部分完",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "检查6枚棋子的分法时，应同时看哪两件事？小宁回答“每份是否同样多，是否全部分完”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3263",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "每轮给每人一样多，分到全部分完",
+    "stem": "把16个果子平均分给4人，哪种分法能保证每人同样多？"
+  },
+  {
+    "id": "sx-g2-s1-3263",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "每轮给每人一样多，分到全部分完",
+    "stem": "把15个果子平均分给3人，哪种分法能保证每人同样多？"
+  },
+  {
+    "id": "sx-g2-s1-3266",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "equal",
+    "proof": null,
+    "expected": "不是，因为每份数量不相同",
+    "stem": "两份各有3枚，另一份有5枚。这三份是平均分吗？"
+  },
+  {
+    "id": "sx-g2-s1-3266",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "equal",
+    "proof": null,
+    "expected": "不是，因为每份数量不相同",
+    "stem": "两份各有4枚，另一份有6枚。这三份是平均分吗？"
+  },
+  {
+    "id": "sx-g2-s1-3267",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "把8枚平均分成2份。每份4枚，合起来应有几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3267",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 4
+    },
+    "expected": "20",
+    "stem": "把20枚平均分成4份。每份5枚，合起来应有几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3264",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": {
+      "op": "+",
+      "a": 1,
+      "b": 1
+    },
+    "expected": "2",
+    "stem": "已经给2人每人分了1枚，还要再分一轮，每人再给1枚。两轮后每人有几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3264",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": {
+      "op": "+",
+      "a": 1,
+      "b": 1
+    },
+    "expected": "2",
+    "stem": "已经给4人每人分了1枚，还要再分一轮，每人再给1枚。两轮后每人有几枚？"
+  },
+  {
+    "id": "sx-g2-s1-3268",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "要分成的份数",
+    "stem": "题目要求“平均分成3份”。分的时候，哪个数量已经确定？"
+  },
+  {
+    "id": "sx-g2-s1-3268",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "要分成的份数",
+    "stem": "题目要求“平均分成2份”。分的时候，哪个数量已经确定？"
+  },
+  {
+    "id": "sx-g2-s1-3269",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "检查是否漏分或多分，重新使各份同样多",
+    "stem": "分完后发现一份比其他份多2枚，应该怎样检查？"
+  },
+  {
+    "id": "sx-g2-s1-3269",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "检查是否漏分或多分，重新使各份同样多",
+      "correctClaim": "检查是否漏分或多分，重新使各份同样多",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "分完后发现一份比其他份多2枚，应该怎样检查？小宁回答“检查是否漏分或多分，重新使各份同样多”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3270",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "方法可以不同，最终要每人一样多且全部分完",
+    "stem": "为了把6枚平均分给2人，小宁逐人每次给1枚，小岚每人先给2枚再继续分。哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3270",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-14",
+    "courseOrder": 14,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "方法可以不同，最终要每人一样多且全部分完",
+    "stem": "为了把16枚平均分给4人，小宁逐人每次给1枚，小岚每人先给2枚再继续分。哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3281",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "4÷2",
+    "stem": "4枚棋子，每2枚装一袋，求袋数，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3281",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "12÷3",
+    "stem": "12枚棋子，每3枚装一袋，求袋数，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3283",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "每份的数量",
+    "stem": "每袋放4枚，16÷4中的4表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3283",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "每份的数量",
+    "stem": "每袋放5枚，15÷5中的5表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3282",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": null,
+    "expected": "9除以3",
+    "stem": "算式9÷3应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3282",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": null,
+    "expected": "8除以4",
+    "stem": "算式8÷4应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3285",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每袋都是2枚",
+    "stem": "把6枚按每袋2枚装袋，下面哪句话符合？"
+  },
+  {
+    "id": "sx-g2-s1-3285",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "每袋都是3枚",
+    "stem": "把6枚按每袋3枚装袋，下面哪句话符合？"
+  },
+  {
+    "id": "sx-g2-s1-3288",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "一共分成几份",
+    "stem": "每份数已经固定，已经知道总数，最后要找什么？"
+  },
+  {
+    "id": "sx-g2-s1-3288",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "meaning",
+    "proof": {
+      "op": "claim",
+      "claim": "每个袋子的颜色",
+      "correctClaim": "一共分成几份",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "每份数已经固定，已经知道总数，最后要找什么？小宁回答“每个袋子的颜色”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3284",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": {
+      "op": "÷",
+      "a": 10,
+      "b": 5
+    },
+    "expected": "2",
+    "stem": "10÷5=2，计算结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3284",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": {
+      "op": "÷",
+      "a": 8,
+      "b": 2
+    },
+    "expected": "4",
+    "stem": "8÷2=4，计算结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3286",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": null,
+    "expected": "÷",
+    "stem": "下面哪个符号表示除法？"
+  },
+  {
+    "id": "sx-g2-s1-3286",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "notation",
+    "proof": {
+      "op": "claim",
+      "claim": "×",
+      "correctClaim": "÷",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "下面哪个符号表示除法？小宁回答“×”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3287",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 8,
+      "b": 4
+    },
+    "expected": "2",
+    "stem": "8张卡片，每4张一组，借助分物可以分几组？"
+  },
+  {
+    "id": "sx-g2-s1-3287",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-15",
+    "courseOrder": 15,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 5
+    },
+    "expected": "4",
+    "stem": "20张卡片，每5张一组，借助分物可以分几组？"
+  },
+  {
+    "id": "sx-g2-s1-3301",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "4÷2",
+    "stem": "把4枚棋子平均分给2人，求每人多少枚，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3301",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "12÷4",
+    "stem": "把12枚棋子平均分给4人，求每人多少枚，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3303",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "平均分成的份数",
+    "stem": "平均分成4份，16÷4中的4表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3303",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "平均分成的份数",
+    "stem": "平均分成3份，15÷3中的3表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3305",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "每个人分到的数量同样多",
+    "stem": "平均分给3人，下面哪句话体现平均分的要求？"
+  },
+  {
+    "id": "sx-g2-s1-3305",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "每个人分到的数量同样多",
+    "stem": "平均分给2人，下面哪句话体现平均分的要求？"
+  },
+  {
+    "id": "sx-g2-s1-3308",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "每份有多少",
+    "stem": "每份数未知，已经知道总数和平均分成的份数，最后要找什么？"
+  },
+  {
+    "id": "sx-g2-s1-3308",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "meaning",
+    "proof": {
+      "op": "claim",
+      "claim": "物品的颜色",
+      "correctClaim": "每份有多少",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "每份数未知，已经知道总数和平均分成的份数，最后要找什么？小宁回答“物品的颜色”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3302",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": null,
+    "expected": "9除以3",
+    "stem": "算式9÷3应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3302",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": null,
+    "expected": "8除以4",
+    "stem": "算式8÷4应怎样读？"
+  },
+  {
+    "id": "sx-g2-s1-3304",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": {
+      "op": "÷",
+      "a": 10,
+      "b": 5
+    },
+    "expected": "2",
+    "stem": "10÷5=2，商是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3304",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": {
+      "op": "÷",
+      "a": 8,
+      "b": 2
+    },
+    "expected": "4",
+    "stem": "8÷2=4，商是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3306",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": null,
+    "expected": "÷",
+    "stem": "下面哪个符号表示除法？"
+  },
+  {
+    "id": "sx-g2-s1-3306",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-16",
+    "courseOrder": 16,
+    "cap": "notation",
+    "proof": {
+      "op": "claim",
+      "claim": "×",
+      "correctClaim": "÷",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "下面哪个符号表示除法？小宁回答“×”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3325",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "5×6=30",
+    "stem": "把30÷6算得5，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3325",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "1×2=2",
+    "stem": "把2÷2算得1，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3322",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "fact",
+    "proof": null,
+    "expected": "3×几=6",
+    "stem": "计算6÷3时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3322",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "fact",
+    "proof": null,
+    "expected": "4×几=16",
+    "stem": "计算16÷4时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3323",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "calculate",
+    "proof": {
+      "op": "÷",
+      "a": 12,
+      "b": 4
+    },
+    "expected": "3",
+    "stem": "12枚棋子，每组4枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3323",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "calculate",
+    "proof": {
+      "op": "÷",
+      "a": 25,
+      "b": 5
+    },
+    "expected": "5",
+    "stem": "25枚棋子，每组5枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3329",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "算5×4，看是否等于15",
+    "stem": "每袋5枚，3袋共15枚。有人算出可以装4袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3329",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "算6×6，看是否等于30",
+    "stem": "每袋6枚，5袋共30枚。有人算出可以装6袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3324",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "calculate",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 5
+    },
+    "expected": "4",
+    "stem": "20张卡片平均放进5个袋子，每袋多少张？"
+  },
+  {
+    "id": "sx-g2-s1-3324",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "calculate",
+    "proof": {
+      "op": "÷",
+      "a": 36,
+      "b": 6
+    },
+    "expected": "6",
+    "stem": "36张卡片平均放进6个袋子，每袋多少张？"
+  },
+  {
+    "id": "sx-g2-s1-3326",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "fact",
+    "proof": null,
+    "expected": "12÷2",
+    "stem": "点阵有2行，每行6个。已知总数12，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3326",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-17",
+    "courseOrder": 17,
+    "cap": "fact",
+    "proof": null,
+    "expected": "6÷3",
+    "stem": "点阵有3行，每行2个。已知总数6，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3341",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 2,
+      "b": 2
+    },
+    "expected": "1",
+    "stem": "2÷2=（ ）。"
+  },
+  {
+    "id": "sx-g2-s1-3341",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3",
+    "stem": "9÷3=（ ）。"
+  },
+  {
+    "id": "sx-g2-s1-3345",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "5×6=30",
+    "stem": "把30÷6算得5，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3345",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "1×2=2",
+    "stem": "把2÷2算得1，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3346",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "array",
+    "proof": null,
+    "expected": "12÷2",
+    "stem": "点阵有2行，每行6个。已知总数12，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3346",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "array",
+    "proof": null,
+    "expected": "6÷3",
+    "stem": "点阵有3行，每行2个。已知总数6，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3342",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": null,
+    "expected": "3×几=6",
+    "stem": "计算6÷3时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3342",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": null,
+    "expected": "4×几=16",
+    "stem": "计算16÷4时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3347",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "3÷1=3",
+    "stem": "根据3×1=3，哪道除法算式与它对应？"
+  },
+  {
+    "id": "sx-g2-s1-3347",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "12÷3=4",
+    "stem": "根据4×3=12，哪道除法算式与它对应？"
+  },
+  {
+    "id": "sx-g2-s1-3350",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 24,
+      "b": 6
+    },
+    "expected": "4",
+    "stem": "同样多的物品平均分，24÷6的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3350",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 12,
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "同样多的物品平均分，12÷2的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3343",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 12,
+      "b": 4
+    },
+    "expected": "3",
+    "stem": "12枚棋子，每组4枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3343",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 25,
+      "b": 5
+    },
+    "expected": "5",
+    "stem": "25枚棋子，每组5枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3344",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 5
+    },
+    "expected": "4",
+    "stem": "20张卡片平均放进5个袋子，每袋多少张？"
+  },
+  {
+    "id": "sx-g2-s1-3344",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-18",
+    "courseOrder": 18,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 36,
+      "b": 6
+    },
+    "expected": "6",
+    "stem": "36张卡片平均放进6个袋子，每袋多少张？"
+  },
+  {
+    "id": "sx-g2-s1-3362",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "sharing",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3",
+    "stem": "3个相同的小本子共9元，每个多少钱？"
+  },
+  {
+    "id": "sx-g2-s1-3362",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "sharing",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 5
+    },
+    "expected": "4",
+    "stem": "5个相同的小本子共20元，每个多少钱？"
+  },
+  {
+    "id": "sx-g2-s1-3363",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "可以买的个数",
+    "stem": "同样是16÷4，在“每个4元，共16元”的题目中，结果表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3363",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "可以买的个数",
+    "stem": "同样是10÷5，在“每个5元，共10元”的题目中，结果表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3364",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "5件",
+    "stem": "5件同样的物品共25元，求每件价钱，已知的份数是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3364",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "3件",
+    "stem": "3件同样的物品共18元，求每件价钱，已知的份数是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3366",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "6÷3",
+    "stem": "3盒相同彩泥共6元，求每盒多少元，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3366",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "sharing",
+    "proof": null,
+    "expected": "15÷5",
+    "stem": "5盒相同彩泥共15元，求每盒多少元，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3361",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 4,
+      "b": 2
+    },
+    "expected": "2",
+    "stem": "4元可以买每个2元的小本子几个？"
+  },
+  {
+    "id": "sx-g2-s1-3361",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": {
+      "op": "÷",
+      "a": 12,
+      "b": 3
+    },
+    "expected": "4",
+    "stem": "12元可以买每个3元的小本子几个？"
+  },
+  {
+    "id": "sx-g2-s1-3365",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "12÷6",
+    "stem": "一支笔6元，共花12元，求买了几支，应该列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3365",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "8÷2",
+    "stem": "一支笔2元，共花8元，求买了几支，应该列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3367",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "3元和12元",
+    "stem": "笔每支3元，本子每本4元。共花12元买笔，只求笔的支数，应使用哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3367",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "price",
+    "proof": null,
+    "expected": "4元和8元",
+    "stem": "笔每支4元，本子每本5元。共花8元买笔，只求笔的支数，应使用哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3368",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "4×5应等于20",
+    "stem": "用20÷4求出可以买5件后，怎样检查？"
+  },
+  {
+    "id": "sx-g2-s1-3368",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-19",
+    "courseOrder": 19,
+    "cap": "grouping",
+    "proof": null,
+    "expected": "5×3应等于15",
+    "stem": "用15÷5求出可以买3件后，怎样检查？"
+  },
+  {
+    "id": "sx-g2-s1-3381",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": null,
+    "expected": "把除数相同的算式按被除数顺序排在一起",
+    "stem": "整理除法算式时，哪种办法便于看出数量规律？"
+  },
+  {
+    "id": "sx-g2-s1-3381",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "把除数相同的算式按被除数顺序排在一起",
+      "correctClaim": "把除数相同的算式按被除数顺序排在一起",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "整理除法算式时，哪种办法便于看出数量规律？小宁回答“把除数相同的算式按被除数顺序排在一起”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3382",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "4+3",
+    "stem": "书架上有4本故事书和3本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3382",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "5+4",
+    "stem": "书架上有5本故事书和4本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3383",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "16÷4=4",
+    "stem": "根据4×4=16，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3383",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "10÷5=2",
+    "stem": "根据5×2=10，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3384",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": null,
+    "expected": "先弄清每列数量的含义",
+    "stem": "读表时，为什么先看表头“总数、每份数”？"
+  },
+  {
+    "id": "sx-g2-s1-3384",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只看哪一格颜色最深",
+      "correctClaim": "先弄清每列数量的含义",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "读表时，为什么先看表头“总数、每份数”？小宁回答“只看哪一格颜色最深”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3385",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "12÷6",
+    "stem": "一支笔6元，共花12元，求买了几支，应该列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3385",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "8÷2",
+    "stem": "一支笔2元，共花8元，求买了几支，应该列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3386",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "3×几=9",
+    "stem": "检查9÷3的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3386",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5×几=20",
+    "stem": "检查20÷5的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3387",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": {
+      "op": "÷",
+      "a": 16,
+      "b": 4
+    },
+    "expected": "4",
+    "stem": "表中总数16，每份4，份数这一格应填几？"
+  },
+  {
+    "id": "sx-g2-s1-3387",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": {
+      "op": "÷",
+      "a": 10,
+      "b": 5
+    },
+    "expected": "2",
+    "stem": "表中总数10，每份5，份数这一格应填几？"
+  },
+  {
+    "id": "sx-g2-s1-3388",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": null,
+    "expected": "没有按相关数量建立对应关系",
+    "stem": "只按算式长短排列，却想解释数量变化，为什么还不够？"
+  },
+  {
+    "id": "sx-g2-s1-3388",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "算式都必须长得一样",
+      "correctClaim": "没有按相关数量建立对应关系",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "只按算式长短排列，却想解释数量变化，为什么还不够？小宁回答“算式都必须长得一样”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3389",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "2",
+    "stem": "已知2×2=4，写成4÷2时，所求的是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3389",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "3",
+    "stem": "已知3×4=12，写成12÷4时，所求的是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3390",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "6÷3",
+    "stem": "3盒相同彩泥共6元，求每盒多少元，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3390",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-20",
+    "courseOrder": 20,
+    "cap": "model",
+    "proof": null,
+    "expected": "15÷5",
+    "stem": "5盒相同彩泥共15元，求每盒多少元，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3403",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "北",
+    "stem": "平面图约定上北下南。花园上方的阅览室在花园哪个方向？"
+  },
+  {
+    "id": "sx-g2-s1-3403",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "orientation",
+    "proof": {
+      "op": "claim",
+      "claim": "北",
+      "correctClaim": "北",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "平面图约定上北下南。花园上方的阅览室在花园哪个方向？小宁回答“北”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3404",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "reference",
+    "proof": null,
+    "expected": "西",
+    "stem": "图上礼堂在花园东边。反过来看，花园在礼堂哪边？"
+  },
+  {
+    "id": "sx-g2-s1-3404",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "reference",
+    "proof": {
+      "op": "claim",
+      "claim": "东",
+      "correctClaim": "西",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "图上礼堂在花园东边。反过来看，花园在礼堂哪边？小宁回答“东”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3406",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "reference",
+    "proof": null,
+    "expected": "花园",
+    "stem": "图上校门在花园南边。这里说校门的方向，是以哪里为参照？"
+  },
+  {
+    "id": "sx-g2-s1-3406",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "reference",
+    "proof": {
+      "op": "claim",
+      "claim": "校门自己",
+      "correctClaim": "花园",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "图上校门在花园南边。这里说校门的方向，是以哪里为参照？小宁回答“校门自己”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3407",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "北",
+    "stem": "先面向南，转身面向相反方向，现在面向哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3407",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "东",
+    "stem": "先面向西，转身面向相反方向，现在面向哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3401",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "opposites",
+    "proof": null,
+    "expected": "东",
+    "stem": "小宁面向北，右边是什么方向？"
+  },
+  {
+    "id": "sx-g2-s1-3401",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "opposites",
+    "proof": null,
+    "expected": "南",
+    "stem": "小宁面向东，右边是什么方向？"
+  },
+  {
+    "id": "sx-g2-s1-3402",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "opposites",
+    "proof": null,
+    "expected": "西",
+    "stem": "已经知道一边是东，与这一边相对的方向是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3402",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-21",
+    "courseOrder": 21,
+    "cap": "opposites",
+    "proof": null,
+    "expected": "北",
+    "stem": "已经知道一边是南，与这一边相对的方向是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3421",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "北",
+    "stem": "平面图规定上方是北。花园到北边的阅览室，第一段朝哪个方向？"
+  },
+  {
+    "id": "sx-g2-s1-3421",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "orientation",
+    "proof": {
+      "op": "claim",
+      "claim": "北",
+      "correctClaim": "北",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "平面图规定上方是北。花园到北边的阅览室，第一段朝哪个方向？小宁回答“北”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3423",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "check",
+    "proof": null,
+    "expected": "西",
+    "stem": "画室在阅览室东边。从画室回阅览室，应朝哪个方向？"
+  },
+  {
+    "id": "sx-g2-s1-3423",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "西",
+      "correctClaim": "西",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "画室在阅览室东边。从画室回阅览室，应朝哪个方向？小宁回答“西”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3424",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "向北",
+    "stem": "图上校门在花园南边。由校门到花园，应怎样走？"
+  },
+  {
+    "id": "sx-g2-s1-3424",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "orientation",
+    "proof": {
+      "op": "claim",
+      "claim": "向南",
+      "correctClaim": "向北",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "图上校门在花园南边。由校门到花园，应怎样走？小宁回答“向南”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3426",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "check",
+    "proof": null,
+    "expected": "把向东改成向西",
+    "stem": "有人说“从礼堂向东到花园”。图上花园在礼堂西边，应怎样修改？"
+  },
+  {
+    "id": "sx-g2-s1-3426",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "把花园改成北边",
+      "correctClaim": "把向东改成向西",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "有人说“从礼堂向东到花园”。图上花园在礼堂西边，应怎样修改？小宁回答“把花园改成北边”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3422",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "route",
+    "proof": null,
+    "expected": "先向北，再向东",
+    "stem": "从花园先到北边的阅览室，再到阅览室东边的画室，路线怎样描述？"
+  },
+  {
+    "id": "sx-g2-s1-3422",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "route",
+    "proof": {
+      "op": "claim",
+      "claim": "先向东，再向北",
+      "correctClaim": "先向北，再向东",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "从花园先到北边的阅览室，再到阅览室东边的画室，路线怎样描述？小宁回答“先向东，再向北”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3425",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "route",
+    "proof": null,
+    "expected": "先向东，再向东",
+    "stem": "从运动场经过花园到礼堂，已知花园在运动场东边，礼堂在花园东边。应怎样走？"
+  },
+  {
+    "id": "sx-g2-s1-3425",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-22",
+    "courseOrder": 22,
+    "cap": "route",
+    "proof": {
+      "op": "claim",
+      "claim": "先向东，再向东",
+      "correctClaim": "先向东，再向东",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "从运动场经过花园到礼堂，已知花园在运动场东边，礼堂在花园东边。应怎样走？小宁回答“先向东，再向东”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3441",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": null,
+    "expected": "改用同样长的长度单位",
+    "stem": "两人用长短不同的小纸条量同一张卡，得到的格数不同。怎样比较更公平？"
+  },
+  {
+    "id": "sx-g2-s1-3441",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "改用同样长的长度单位",
+      "correctClaim": "改用同样长的长度单位",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "两人用长短不同的小纸条量同一张卡，得到的格数不同。怎样比较更公平？小宁回答“改用同样长的长度单位”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3444",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": null,
+    "expected": "0刻度线",
+    "stem": "用直尺量长度时，物体左端通常应对齐哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3444",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "直尺的塑料边缘，不看刻度",
+      "correctClaim": "0刻度线",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "用直尺量长度时，物体左端通常应对齐哪里？小宁回答“直尺的塑料边缘，不看刻度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3442",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": null,
+    "expected": "1厘米",
+    "stem": "直尺相邻两个整厘米刻度之间的长度表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3442",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "1米",
+      "correctClaim": "1厘米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "直尺相邻两个整厘米刻度之间的长度表示什么？小宁回答“1米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3443",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 6,
+      "b": 1
+    },
+    "expected": "5",
+    "stem": "纸条一端对着1厘米刻度，另一端对着6厘米刻度，长几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3443",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 8,
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "纸条一端对着2厘米刻度，另一端对着8厘米刻度，长几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3446",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": null,
+    "expected": "首尾接齐，不重叠，也不留空隙",
+    "stem": "用1厘米长的小纸条接着量，怎样摆放才正确？"
+  },
+  {
+    "id": "sx-g2-s1-3446",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "每两张之间都留空隙",
+      "correctClaim": "首尾接齐，不重叠，也不留空隙",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "用1厘米长的小纸条接着量，怎样摆放才正确？小宁回答“每两张之间都留空隙”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3445",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 3,
+      "b": 0
+    },
+    "expected": "3",
+    "stem": "每小格代表1厘米，线段从0到3，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3445",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 0
+    },
+    "expected": "4",
+    "stem": "每小格代表1厘米，线段从0到4，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3447",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": null,
+    "expected": "起点不是0刻度",
+    "stem": "一端在1厘米、另一端在6厘米。有人说长6厘米，少注意了什么？"
+  },
+  {
+    "id": "sx-g2-s1-3447",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "method",
+    "proof": null,
+    "expected": "起点不是0刻度",
+    "stem": "一端在2厘米、另一端在8厘米。有人说长8厘米，少注意了什么？"
+  },
+  {
+    "id": "sx-g2-s1-3448",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": null,
+    "expected": "厘米",
+    "stem": "想知道一枚小橡皮的长度，用哪个单位记录更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3448",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-23",
+    "courseOrder": 23,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "米",
+      "correctClaim": "厘米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想知道一枚小橡皮的长度，用哪个单位记录更方便？小宁回答“米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3462",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "约2米",
+    "stem": "估计普通教室门的高度，哪个结果更合理？"
+  },
+  {
+    "id": "sx-g2-s1-3462",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "estimate",
+    "proof": {
+      "op": "claim",
+      "claim": "约2厘米",
+      "correctClaim": "约2米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "估计普通教室门的高度，哪个结果更合理？小宁回答“约2厘米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3463",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "meter",
+    "proof": null,
+    "expected": "米",
+    "stem": "要量教室里较长的一段距离，用哪个长度单位记录更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3463",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "meter",
+    "proof": {
+      "op": "claim",
+      "claim": "米",
+      "correctClaim": "米",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "要量教室里较长的一段距离，用哪个长度单位记录更方便？小宁回答“米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3466",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "meter",
+    "proof": null,
+    "expected": "先用米尺实际测量，再作参照",
+    "stem": "找生活中约1米长的参照物时，哪种做法可靠？"
+  },
+  {
+    "id": "sx-g2-s1-3466",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "meter",
+    "proof": {
+      "op": "claim",
+      "claim": "只看物品颜色就决定",
+      "correctClaim": "先用米尺实际测量，再作参照",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "找生活中约1米长的参照物时，哪种做法可靠？小宁回答“只看物品颜色就决定”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3467",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "70厘米",
+    "stem": "记录课桌高度，下面哪个数量比较合理？"
+  },
+  {
+    "id": "sx-g2-s1-3467",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "71厘米",
+    "stem": "记录课桌高度，下面哪个数量比较合理？"
+  },
+  {
+    "id": "sx-g2-s1-3461",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": {
+      "op": "constant",
+      "value": 100
+    },
+    "expected": "100",
+    "stem": "1米等于多少厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3461",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": {
+      "op": "claim",
+      "claim": "100",
+      "correctClaim": "100",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "1米等于多少厘米？小宁回答“100”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3464",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": null,
+    "expected": "1米",
+    "stem": "1米和80厘米相比，哪个更长？"
+  },
+  {
+    "id": "sx-g2-s1-3464",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": null,
+    "expected": "1米",
+    "stem": "1米和81厘米相比，哪个更长？"
+  },
+  {
+    "id": "sx-g2-s1-3465",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": null,
+    "expected": "100厘米和1米表示同样长",
+    "stem": "把一条100厘米的纸带叫作“1米尺”，理由是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3465",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": {
+      "op": "claim",
+      "claim": "100厘米和1米表示同样长",
+      "correctClaim": "100厘米和1米表示同样长",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "把一条100厘米的纸带叫作“1米尺”，理由是什么？小宁回答“100厘米和1米表示同样长”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3468",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": {
+      "op": "constant",
+      "value": 100
+    },
+    "expected": "100",
+    "stem": "一条绳子与1米尺一样长，用厘米记录应是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3468",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-24",
+    "courseOrder": 24,
+    "cap": "relation",
+    "proof": {
+      "op": "claim",
+      "claim": "101",
+      "correctClaim": "100",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "一条绳子与1米尺一样长，用厘米记录应是多少？小宁回答“101”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3481",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": null,
+    "expected": "直的，并且可以测量长度",
+    "stem": "下面哪种描述符合线段？"
+  },
+  {
+    "id": "sx-g2-s1-3481",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": {
+      "op": "claim",
+      "claim": "直的，并且可以测量长度",
+      "correctClaim": "直的，并且可以测量长度",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "下面哪种描述符合线段？小宁回答“直的，并且可以测量长度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3484",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": null,
+    "expected": "标出0和6厘米两点，再用尺连直",
+    "stem": "画6厘米长的线段，哪种步骤正确？"
+  },
+  {
+    "id": "sx-g2-s1-3484",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": null,
+    "expected": "标出0和3厘米两点，再用尺连直",
+    "stem": "画3厘米长的线段，哪种步骤正确？"
+  },
+  {
+    "id": "sx-g2-s1-3482",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": null,
+    "expected": "线段",
+    "stem": "把弯曲的细绳拉直，两端之间的一段可以用什么来表示？"
+  },
+  {
+    "id": "sx-g2-s1-3482",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": {
+      "op": "claim",
+      "claim": "一个圆点",
+      "correctClaim": "线段",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "把弯曲的细绳拉直，两端之间的一段可以用什么来表示？小宁回答“一个圆点”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3486",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": null,
+    "expected": "检查是否画直以及两端间的长度是否符合要求",
+    "stem": "用刻度尺画线段时，为什么画完要检查两个端点？"
+  },
+  {
+    "id": "sx-g2-s1-3486",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": {
+      "op": "claim",
+      "claim": "只检查颜色是否漂亮",
+      "correctClaim": "检查是否画直以及两端间的长度是否符合要求",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "用刻度尺画线段时，为什么画完要检查两个端点？小宁回答“只检查颜色是否漂亮”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3483",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 6,
+      "b": 1
+    },
+    "expected": "5",
+    "stem": "线段两端对着1厘米和6厘米刻度，长几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3483",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 8,
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "线段两端对着2厘米和8厘米刻度，长几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3485",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "ruler",
+    "proof": null,
+    "expected": "一样长",
+    "stem": "从1厘米刻度画到4厘米刻度，与从0画到3厘米相比，长度怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3485",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "ruler",
+    "proof": null,
+    "expected": "一样长",
+    "stem": "从2厘米刻度画到6厘米刻度，与从0画到4厘米相比，长度怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3487",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": null,
+    "expected": "长度不因摆放方向改变",
+    "stem": "同一条线段换个方向摆放，长度会怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3487",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "segment",
+    "proof": {
+      "op": "claim",
+      "claim": "长度不因摆放方向改变",
+      "correctClaim": "长度不因摆放方向改变",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "同一条线段换个方向摆放，长度会怎样？小宁回答“长度不因摆放方向改变”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3488",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": {
+      "op": "constant",
+      "value": 6
+    },
+    "expected": "6",
+    "stem": "要画6厘米长的线段，从0厘米刻度开始，另一端应在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3488",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-25",
+    "courseOrder": 25,
+    "cap": "construction",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3",
+    "stem": "要画3厘米长的线段，从0厘米刻度开始，另一端应在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3501",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "reference",
+    "proof": null,
+    "expected": "小橡皮的长度",
+    "stem": "用1厘米作参照来估计哪种长度更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3501",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "reference",
+    "proof": {
+      "op": "claim",
+      "claim": "小橡皮的长度",
+      "correctClaim": "小橡皮的长度",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "用1厘米作参照来估计哪种长度更方便？小宁回答“小橡皮的长度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3504",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "check",
+    "proof": null,
+    "expected": "检查参照和单位，再测量核对",
+    "stem": "估计与实际测量相差较大时，怎样处理？"
+  },
+  {
+    "id": "sx-g2-s1-3504",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "把测量结果随意改成估计值",
+      "correctClaim": "检查参照和单位，再测量核对",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "估计与实际测量相差较大时，怎样处理？小宁回答“把测量结果随意改成估计值”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3502",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "reference",
+    "proof": null,
+    "expected": "1米尺的长度",
+    "stem": "想估计教室门高，选择哪种参照更合适？"
+  },
+  {
+    "id": "sx-g2-s1-3502",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "reference",
+    "proof": {
+      "op": "claim",
+      "claim": "针尖的大小",
+      "correctClaim": "1米尺的长度",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想估计教室门高，选择哪种参照更合适？小宁回答“针尖的大小”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3506",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "check",
+    "proof": null,
+    "expected": "用同一种长度单位实际测量",
+    "stem": "两个人对同一根绳子的估计不同，哪种检查办法合适？"
+  },
+  {
+    "id": "sx-g2-s1-3506",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "选声音较大的人说的数",
+      "correctClaim": "用同一种长度单位实际测量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "两个人对同一根绳子的估计不同，哪种检查办法合适？小宁回答“选声音较大的人说的数”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3503",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "约17厘米",
+    "stem": "普通铅笔的长度，哪个估计更合理？"
+  },
+  {
+    "id": "sx-g2-s1-3503",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "约18厘米",
+    "stem": "普通铅笔的长度，哪个估计更合理？"
+  },
+  {
+    "id": "sx-g2-s1-3505",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "11厘米",
+    "stem": "一支笔只比10厘米的纸条长一点，哪个估计最合理？"
+  },
+  {
+    "id": "sx-g2-s1-3505",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-26",
+    "courseOrder": 26,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "12厘米",
+    "stem": "一支笔只比10厘米的纸条长一点，哪个估计最合理？"
+  },
+  {
+    "id": "sx-g2-s1-3521",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "unit",
+    "proof": {
+      "op": "constant",
+      "value": 100
+    },
+    "expected": "100",
+    "stem": "1米等于多少厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3521",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "100",
+      "correctClaim": "100",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "1米等于多少厘米？小宁回答“100”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3522",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": null,
+    "expected": "标出0和6厘米两点，再用尺连直",
+    "stem": "画6厘米长的线段，哪种步骤正确？"
+  },
+  {
+    "id": "sx-g2-s1-3522",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": null,
+    "expected": "标出0和3厘米两点，再用尺连直",
+    "stem": "画3厘米长的线段，哪种步骤正确？"
+  },
+  {
+    "id": "sx-g2-s1-3523",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "约17厘米",
+    "stem": "普通铅笔的长度，哪个估计更合理？"
+  },
+  {
+    "id": "sx-g2-s1-3523",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "约18厘米",
+    "stem": "普通铅笔的长度，哪个估计更合理？"
+  },
+  {
+    "id": "sx-g2-s1-3524",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "1米",
+    "stem": "1米和80厘米相比，哪个更长？"
+  },
+  {
+    "id": "sx-g2-s1-3524",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "1米",
+    "stem": "1米和81厘米相比，哪个更长？"
+  },
+  {
+    "id": "sx-g2-s1-3525",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 3,
+      "b": 0
+    },
+    "expected": "3",
+    "stem": "每小格代表1厘米，线段从0到3，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3525",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 0
+    },
+    "expected": "4",
+    "stem": "每小格代表1厘米，线段从0到4，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3526",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "用同一种长度单位实际测量",
+    "stem": "两个人对同一根绳子的估计不同，哪种检查办法合适？"
+  },
+  {
+    "id": "sx-g2-s1-3526",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": {
+      "op": "claim",
+      "claim": "选声音较大的人说的数",
+      "correctClaim": "用同一种长度单位实际测量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "两个人对同一根绳子的估计不同，哪种检查办法合适？小宁回答“选声音较大的人说的数”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3527",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "70厘米",
+    "stem": "记录课桌高度，下面哪个数量比较合理？"
+  },
+  {
+    "id": "sx-g2-s1-3527",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "71厘米",
+    "stem": "记录课桌高度，下面哪个数量比较合理？"
+  },
+  {
+    "id": "sx-g2-s1-3528",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": null,
+    "expected": "检查是否画直以及两端间的长度是否符合要求",
+    "stem": "用刻度尺画线段时，为什么画完要检查两个端点？"
+  },
+  {
+    "id": "sx-g2-s1-3528",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "ruler",
+    "proof": {
+      "op": "claim",
+      "claim": "只检查颜色是否漂亮",
+      "correctClaim": "检查是否画直以及两端间的长度是否符合要求",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "用刻度尺画线段时，为什么画完要检查两个端点？小宁回答“只检查颜色是否漂亮”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3529",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "可以比较估计与实测，改进长度判断",
+    "stem": "先估计再测量，有什么用？"
+  },
+  {
+    "id": "sx-g2-s1-3529",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": {
+      "op": "claim",
+      "claim": "可以比较估计与实测，改进长度判断",
+      "correctClaim": "可以比较估计与实测，改进长度判断",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "先估计再测量，有什么用？小宁回答“可以比较估计与实测，改进长度判断”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3530",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "铅笔用厘米，走廊用米",
+    "stem": "比较一支铅笔和走廊的长度，怎样选单位更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3530",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-27",
+    "courseOrder": 27,
+    "cap": "estimate",
+    "proof": {
+      "op": "claim",
+      "claim": "都只写数字，不写单位",
+      "correctClaim": "铅笔用厘米，走廊用米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "比较一支铅笔和走廊的长度，怎样选单位更方便？小宁回答“都只写数字，不写单位”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3541",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": null,
+    "expected": "能绕一圈的软尺",
+    "stem": "测量腰围，选哪种工具更合适？"
+  },
+  {
+    "id": "sx-g2-s1-3541",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": {
+      "op": "claim",
+      "claim": "能绕一圈的软尺",
+      "correctClaim": "能绕一圈的软尺",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "测量腰围，选哪种工具更合适？小宁回答“能绕一圈的软尺”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3543",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": null,
+    "expected": "对齐被测长度的起点并看清刻度",
+    "stem": "用直尺测量前臂长度，起点应怎样放？"
+  },
+  {
+    "id": "sx-g2-s1-3543",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "对齐被测长度的起点并看清刻度",
+      "correctClaim": "对齐被测长度的起点并看清刻度",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "用直尺测量前臂长度，起点应怎样放？小宁回答“对齐被测长度的起点并看清刻度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3545",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": {
+      "op": "constant",
+      "value": 20
+    },
+    "expected": "20",
+    "stem": "记录中一段身体长度12厘米，另一段20厘米，较长的一段是多少厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3545",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": {
+      "op": "constant",
+      "value": 21
+    },
+    "expected": "21",
+    "stem": "记录中一段身体长度13厘米，另一段21厘米，较长的一段是多少厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3542",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": null,
+    "expected": "站直后用适合长度的尺测量",
+    "stem": "想测量身高，哪种做法合理？"
+  },
+  {
+    "id": "sx-g2-s1-3542",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": {
+      "op": "claim",
+      "claim": "弯着腰，随便放一下短尺",
+      "correctClaim": "站直后用适合长度的尺测量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想测量身高，哪种做法合理？小宁回答“弯着腰，随便放一下短尺”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3544",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": null,
+    "expected": "长度单位，例如厘米",
+    "stem": "测量后写“前臂长20”，记录还应补什么？"
+  },
+  {
+    "id": "sx-g2-s1-3544",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": null,
+    "expected": "长度单位，例如厘米",
+    "stem": "测量后写“前臂长21”，记录还应补什么？"
+  },
+  {
+    "id": "sx-g2-s1-3549",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": null,
+    "expected": "单位是否相同、所测部位是否相同",
+    "stem": "比较两条实测身体长度记录，应先注意什么？"
+  },
+  {
+    "id": "sx-g2-s1-3549",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": {
+      "op": "claim",
+      "claim": "单位是否相同、所测部位是否相同",
+      "correctClaim": "单位是否相同、所测部位是否相同",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "比较两条实测身体长度记录，应先注意什么？小宁回答“单位是否相同、所测部位是否相同”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3546",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": null,
+    "expected": "确定脚跟到脚尖的位置，再用尺读出长度",
+    "stem": "想测量一只脚的长度，哪种步骤合理？"
+  },
+  {
+    "id": "sx-g2-s1-3546",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "只量鞋带有多长",
+      "correctClaim": "确定脚跟到脚尖的位置，再用尺读出长度",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想测量一只脚的长度，哪种步骤合理？小宁回答“只量鞋带有多长”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3547",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": null,
+    "expected": "选择适合较长长度的尺",
+    "stem": "量比较长的身高，工具太短且多次挪动不便，怎样改进？"
+  },
+  {
+    "id": "sx-g2-s1-3547",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "tool",
+    "proof": {
+      "op": "claim",
+      "claim": "选择适合较长长度的尺",
+      "correctClaim": "选择适合较长长度的尺",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "量比较长的身高，工具太短且多次挪动不便，怎样改进？小宁回答“选择适合较长长度的尺”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3548",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": null,
+    "expected": "检查姿态、起止位置和读数后再量",
+    "stem": "同一个人重复测量得到的记录略有不同，先怎样做？"
+  },
+  {
+    "id": "sx-g2-s1-3548",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "直接认为测量不需要工具",
+      "correctClaim": "检查姿态、起止位置和读数后再量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "同一个人重复测量得到的记录略有不同，先怎样做？小宁回答“直接认为测量不需要工具”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3550",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": null,
+    "expected": "分别测量、记录，再比较数据",
+    "stem": "想了解身体上不同长度之间的联系，应怎样做？"
+  },
+  {
+    "id": "sx-g2-s1-3550",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-28",
+    "courseOrder": 28,
+    "cap": "compare",
+    "proof": {
+      "op": "claim",
+      "claim": "只凭记忆认为各处都一样长",
+      "correctClaim": "分别测量、记录，再比较数据",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想了解身体上不同长度之间的联系，应怎样做？小宁回答“只凭记忆认为各处都一样长”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3561",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": null,
+    "expected": "先测出自己所用身体尺的长度",
+    "stem": "用身体尺估量课桌前，先做什么？"
+  },
+  {
+    "id": "sx-g2-s1-3561",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": {
+      "op": "claim",
+      "claim": "先测出自己所用身体尺的长度",
+      "correctClaim": "先测出自己所用身体尺的长度",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "用身体尺估量课桌前，先做什么？小宁回答“先测出自己所用身体尺的长度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3562",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "choose",
+    "proof": null,
+    "expected": "用自己正常步长作参照",
+    "stem": "想粗略估量较长的一段人行道，用哪种身体尺更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3562",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "choose",
+    "proof": {
+      "op": "claim",
+      "claim": "每次只用指尖的一点点距离",
+      "correctClaim": "用自己正常步长作参照",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想粗略估量较长的一段人行道，用哪种身体尺更方便？小宁回答“每次只用指尖的一点点距离”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3563",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": null,
+    "expected": "各拃首尾衔接，不留空隙",
+    "stem": "用一拃接着估量桌边，怎样放才合适？"
+  },
+  {
+    "id": "sx-g2-s1-3563",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "各拃首尾衔接，不留空隙",
+      "correctClaim": "各拃首尾衔接，不留空隙",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "用一拃接着估量桌边，怎样放才合适？小宁回答“各拃首尾衔接，不留空隙”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3564",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": null,
+    "expected": "不能，两人的身体尺长度不同",
+    "stem": "小宁一拃12厘米，小岚一拃14厘米。能把两人的拃数直接当成相同长度比较吗？"
+  },
+  {
+    "id": "sx-g2-s1-3564",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": null,
+    "expected": "不能，两人的身体尺长度不同",
+    "stem": "小宁一拃13厘米，小岚一拃15厘米。能把两人的拃数直接当成相同长度比较吗？"
+  },
+  {
+    "id": "sx-g2-s1-3565",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": {
+      "op": "+",
+      "a": 40,
+      "b": 40
+    },
+    "expected": "80",
+    "stem": "已测得正常一步约40厘米，按相同步长走2步，大约多少厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3565",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "80",
+      "correctClaim": "80",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "已测得正常一步约40厘米，按相同步长走2步，大约多少厘米？小宁回答“80”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3567",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "choose",
+    "proof": null,
+    "expected": "自己测过的一拃或手指宽度",
+    "stem": "估量一支短铅笔，哪个身体尺参照通常更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3567",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "choose",
+    "proof": {
+      "op": "claim",
+      "claim": "自己测过的一拃或手指宽度",
+      "correctClaim": "自己测过的一拃或手指宽度",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "估量一支短铅笔，哪个身体尺参照通常更方便？小宁回答“自己测过的一拃或手指宽度”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3566",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": null,
+    "expected": "先知道自己一脚长，再首尾衔接估量",
+    "stem": "用“一脚长”估量一条较短纸带，哪句话合适？"
+  },
+  {
+    "id": "sx-g2-s1-3566",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": {
+      "op": "claim",
+      "claim": "每个人一脚长都固定为相同厘米数",
+      "correctClaim": "先知道自己一脚长，再首尾衔接估量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "用“一脚长”估量一条较短纸带，哪句话合适？小宁回答“每个人一脚长都固定为相同厘米数”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3568",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": null,
+    "expected": "不一定，可能两人的步长不同",
+    "stem": "两人用自己的步长估量同一路段，步数不同，一定是路段长度变了吗？"
+  },
+  {
+    "id": "sx-g2-s1-3568",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "一定，步数不同就说明道路变长",
+      "correctClaim": "不一定，可能两人的步长不同",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "两人用自己的步长估量同一路段，步数不同，一定是路段长度变了吗？小宁回答“一定，步数不同就说明道路变长”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3569",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": null,
+    "expected": "尽量保持步长接近，并说明是估计",
+    "stem": "估量走廊长时，用身体尺应注意什么？"
+  },
+  {
+    "id": "sx-g2-s1-3569",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "method",
+    "proof": {
+      "op": "claim",
+      "claim": "尽量保持步长接近，并说明是估计",
+      "correctClaim": "尽量保持步长接近，并说明是估计",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "估量走廊长时，用身体尺应注意什么？小宁回答“尽量保持步长接近，并说明是估计”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3570",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": null,
+    "expected": "写清身体尺名称和实测长度、单位",
+    "stem": "测得自己的身体尺后，怎样记录便于以后使用？"
+  },
+  {
+    "id": "sx-g2-s1-3570",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-29",
+    "courseOrder": 29,
+    "cap": "calibrate",
+    "proof": {
+      "op": "claim",
+      "claim": "只写一个数字，不记含义",
+      "correctClaim": "写清身体尺名称和实测长度、单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "测得自己的身体尺后，怎样记录便于以后使用？小宁回答“只写一个数字，不记含义”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3582",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二七十四",
+    "stem": "要计算2×7，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3582",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "四七二十八",
+    "stem": "要计算4×7，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3584",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 28,
+      "b": 21
+    },
+    "expected": "7",
+    "stem": "从3份增加到4份，每份都是7个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3584",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 42,
+      "b": 35
+    },
+    "expected": "7",
+    "stem": "从5份增加到6份，每份都是7个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3583",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "7×3",
+    "stem": "有3袋珠子，每袋7颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3583",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "7×5",
+    "stem": "有5盒彩笔，每盒7支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3588",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 14,
+      "b": 7
+    },
+    "expected": "7",
+    "stem": "已经数出2份共14个。拿走一份7个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3588",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 28,
+      "b": 7
+    },
+    "expected": "21",
+    "stem": "已经数出4份共28个。拿走一份7个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3585",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 7,
+      "b": 5
+    },
+    "expected": "35",
+    "stem": "每张桌子有7个座位，5张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3585",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 7,
+      "b": 7
+    },
+    "expected": "49",
+    "stem": "每辆小车有7个车轮，7辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3586",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把7×6写成7+6。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3586",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-30",
+    "courseOrder": 30,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把7×1写成7+1。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3602",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二八十六",
+    "stem": "要计算2×8，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3602",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "四八三十二",
+    "stem": "要计算4×8，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3604",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 32,
+      "b": 24
+    },
+    "expected": "8",
+    "stem": "从3份增加到4份，每份都是8个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3604",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 48,
+      "b": 40
+    },
+    "expected": "8",
+    "stem": "从5份增加到6份，每份都是8个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3603",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "8×3",
+    "stem": "有3袋珠子，每袋8颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3603",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "8×5",
+    "stem": "有5盒彩笔，每盒8支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3608",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 64,
+      "b": 8
+    },
+    "expected": "56",
+    "stem": "已经数出8份共64个。拿走一份8个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3608",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 24,
+      "b": 8
+    },
+    "expected": "16",
+    "stem": "已经数出3份共24个。拿走一份8个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3605",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 8,
+      "b": 5
+    },
+    "expected": "40",
+    "stem": "每张桌子有8个座位，5张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3605",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 8,
+      "b": 7
+    },
+    "expected": "56",
+    "stem": "每辆小车有8个车轮，7辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3606",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把8×6写成8+6。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3606",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-31",
+    "courseOrder": 31,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把8×8写成8+8。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3622",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "二九十八",
+    "stem": "要计算2×9，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3622",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "四九三十六",
+    "stem": "要计算4×9，选用哪句口诀？"
+  },
+  {
+    "id": "sx-g2-s1-3624",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 36,
+      "b": 27
+    },
+    "expected": "9",
+    "stem": "从3份增加到4份，每份都是9个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3624",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 54,
+      "b": 45
+    },
+    "expected": "9",
+    "stem": "从5份增加到6份，每份都是9个。总数增加几个？"
+  },
+  {
+    "id": "sx-g2-s1-3623",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "9×3",
+    "stem": "有3袋珠子，每袋9颗。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3623",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "9×5",
+    "stem": "有5盒彩笔，每盒9支。按“每份数×份数”列式，哪一个符合？"
+  },
+  {
+    "id": "sx-g2-s1-3628",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 81,
+      "b": 9
+    },
+    "expected": "72",
+    "stem": "已经数出9份共81个。拿走一份9个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3628",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 18,
+      "b": 9
+    },
+    "expected": "9",
+    "stem": "已经数出2份共18个。拿走一份9个后，还剩几个？"
+  },
+  {
+    "id": "sx-g2-s1-3625",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 9,
+      "b": 5
+    },
+    "expected": "45",
+    "stem": "每张桌子有9个座位，5张桌子共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3625",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 9,
+      "b": 7
+    },
+    "expected": "63",
+    "stem": "每辆小车有9个车轮，7辆车共有几个？"
+  },
+  {
+    "id": "sx-g2-s1-3626",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小岚把9×6写成9+6。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3626",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-32",
+    "courseOrder": 32,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "乘法要计算相同加数的和",
+    "stem": "小宁把9×8写成9+8。检查时应怎样解释？"
+  },
+  {
+    "id": "sx-g2-s1-3642",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "fact",
+    "proof": null,
+    "expected": "7×几=14",
+    "stem": "计算14÷7时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3642",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "fact",
+    "proof": null,
+    "expected": "8×几=32",
+    "stem": "计算32÷8时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3645",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "check",
+    "proof": null,
+    "expected": "5×7=35",
+    "stem": "把35÷7算得5，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3645",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "check",
+    "proof": null,
+    "expected": "7×8=56",
+    "stem": "把56÷8算得7，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3646",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "array",
+    "proof": null,
+    "expected": "42÷7",
+    "stem": "点阵有7行，每行6个。已知总数42，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3646",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "array",
+    "proof": null,
+    "expected": "64÷8",
+    "stem": "点阵有8行，每行8个。已知总数64，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3643",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 21,
+      "b": 7
+    },
+    "expected": "3",
+    "stem": "21枚棋子，每组7枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3643",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 40,
+      "b": 8
+    },
+    "expected": "5",
+    "stem": "40枚棋子，每组8枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3649",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "check",
+    "proof": null,
+    "expected": "算7×2，看是否等于7",
+    "stem": "每袋7枚，1袋共7枚。有人算出可以装2袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3649",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "check",
+    "proof": null,
+    "expected": "算8×4，看是否等于24",
+    "stem": "每袋8枚，3袋共24枚。有人算出可以装4袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3650",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 14,
+      "b": 7
+    },
+    "expected": "2",
+    "stem": "同样多的物品平均分，14÷7的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3650",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-33",
+    "courseOrder": 33,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 32,
+      "b": 8
+    },
+    "expected": "4",
+    "stem": "同样多的物品平均分，32÷8的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3662",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "fact",
+    "proof": null,
+    "expected": "9×几=18",
+    "stem": "计算18÷9时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3662",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "fact",
+    "proof": null,
+    "expected": "9×几=36",
+    "stem": "计算36÷9时，先想哪个乘法问题？"
+  },
+  {
+    "id": "sx-g2-s1-3665",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "check",
+    "proof": null,
+    "expected": "5×9=45",
+    "stem": "把45÷9算得5，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3665",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "check",
+    "proof": null,
+    "expected": "7×9=63",
+    "stem": "把63÷9算得7，怎样检查结果？"
+  },
+  {
+    "id": "sx-g2-s1-3666",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "array",
+    "proof": null,
+    "expected": "54÷9",
+    "stem": "点阵有9行，每行6个。已知总数54，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3666",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "array",
+    "proof": null,
+    "expected": "72÷9",
+    "stem": "点阵有9行，每行8个。已知总数72，求每行个数应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3663",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 27,
+      "b": 9
+    },
+    "expected": "3",
+    "stem": "27枚棋子，每组9枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3663",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "fact",
+    "proof": {
+      "op": "÷",
+      "a": 45,
+      "b": 9
+    },
+    "expected": "5",
+    "stem": "45枚棋子，每组9枚，能分成几组？"
+  },
+  {
+    "id": "sx-g2-s1-3669",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "check",
+    "proof": null,
+    "expected": "算9×10，看是否等于81",
+    "stem": "每袋9枚，9袋共81枚。有人算出可以装10袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3669",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "check",
+    "proof": null,
+    "expected": "算9×3，看是否等于18",
+    "stem": "每袋9枚，2袋共18枚。有人算出可以装3袋，怎样检验最直接？"
+  },
+  {
+    "id": "sx-g2-s1-3670",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 9
+    },
+    "expected": "1",
+    "stem": "同样多的物品平均分，9÷9的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3670",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-34",
+    "courseOrder": 34,
+    "cap": "array",
+    "proof": {
+      "op": "÷",
+      "a": 27,
+      "b": 9
+    },
+    "expected": "3",
+    "stem": "同样多的物品平均分，27÷9的结果是多少？"
+  },
+  {
+    "id": "sx-g2-s1-3681",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "÷",
+      "a": {
+        "op": "×",
+        "a": 3,
+        "b": 4
+      },
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "有4盒彩笔，每盒3支。先求一共有多少支，再按每袋2支装袋，能装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3681",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "÷",
+      "a": {
+        "op": "×",
+        "a": 6,
+        "b": 8
+      },
+      "b": 8
+    },
+    "expected": "6",
+    "stem": "有8盒彩笔，每盒6支。先求一共有多少支，再按每袋8支装袋，能装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3682",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "彩笔的总支数",
+    "stem": "每盒4支，共6盒。接着要算按每袋3支能装几袋，第一问的哪个结果会用到？"
+  },
+  {
+    "id": "sx-g2-s1-3682",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "彩笔的总支数",
+    "stem": "每盒4支，共9盒。接着要算按每袋6支能装几袋，第一问的哪个结果会用到？"
+  },
+  {
+    "id": "sx-g2-s1-3685",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": null,
+    "expected": "6×6应等于36",
+    "stem": "算出36枚每6枚可装6袋后，怎样检查第二问？"
+  },
+  {
+    "id": "sx-g2-s1-3685",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": null,
+    "expected": "8×5应等于40",
+    "stem": "算出40枚每8枚可装5袋后，怎样检查第二问？"
+  },
+  {
+    "id": "sx-g2-s1-3683",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "先求总数，再根据总数求袋数",
+    "stem": "题目先问6盒每盒5支共多少支，再问每袋6支装几袋。解题顺序怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3683",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "先求总数，再根据总数求袋数",
+    "stem": "题目先问8盒每盒3支共多少支，再问每袋4支装几袋。解题顺序怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3684",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "÷",
+      "a": 48,
+      "b": 8
+    },
+    "expected": "6",
+    "stem": "已经求出总数48枚，现在每8枚放一袋，第二问可以装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3684",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "÷",
+      "a": 36,
+      "b": 4
+    },
+    "expected": "9",
+    "stem": "已经求出总数36枚，现在每4枚放一袋，第二问可以装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3688",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": null,
+    "expected": "分别说清每一步求什么，并核对单位",
+    "stem": "算完连续两问，怎样检查结果的意思？"
+  },
+  {
+    "id": "sx-g2-s1-3688",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "只检查最后一个数字是否最大",
+      "correctClaim": "分别说清每一步求什么，并核对单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "算完连续两问，怎样检查结果的意思？小宁回答“只检查最后一个数字是否最大”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3686",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "没有先求出彩笔的总支数",
+    "stem": "有人把“8盒、每盒3支”中的盒数8直接当成彩笔总数，再分袋。问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3686",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "没有先求出彩笔的总支数",
+    "stem": "有人把“9盒、每盒6支”中的盒数9直接当成彩笔总数，再分袋。问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3687",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "÷",
+        "a": 36,
+        "b": 4
+      },
+      "b": 2
+    },
+    "expected": "18",
+    "stem": "把36张卡平均分给4个小组，每组分得多少张？再求其中2组共有多少张。"
+  },
+  {
+    "id": "sx-g2-s1-3687",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "÷",
+        "a": 32,
+        "b": 8
+      },
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "把32张卡平均分给8个小组，每组分得多少张？再求其中2组共有多少张。"
+  },
+  {
+    "id": "sx-g2-s1-3689",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": null,
+    "expected": "知道总数后，要按给定份数求每份数",
+    "stem": "已知每份6个、9份。先求总数，再平均分成9份，第二步为什么要用除法？"
+  },
+  {
+    "id": "sx-g2-s1-3689",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "steps",
+    "proof": null,
+    "expected": "知道总数后，要按给定份数求每份数",
+    "stem": "已知每份4个、6份。先求总数，再平均分成3份，第二步为什么要用除法？"
+  },
+  {
+    "id": "sx-g2-s1-3690",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": null,
+    "expected": "每袋数量乘袋数是否等于总数",
+    "stem": "已知总数32、每袋8。要判断袋数是否正确，需要核对哪种关系？"
+  },
+  {
+    "id": "sx-g2-s1-3690",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-35",
+    "courseOrder": 35,
+    "cap": "check",
+    "proof": null,
+    "expected": "每袋数量乘袋数是否等于总数",
+    "stem": "已知总数30、每袋6。要判断袋数是否正确，需要核对哪种关系？"
+  },
+  {
+    "id": "sx-g2-s1-3701",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "organize",
+    "proof": null,
+    "expected": "把一个乘数相同的算式排在一起",
+    "stem": "整理算式时，哪种办法便于看出相同乘数对应的变化？"
+  },
+  {
+    "id": "sx-g2-s1-3701",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "把一个乘数相同的算式排在一起",
+      "correctClaim": "把一个乘数相同的算式排在一起",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "整理算式时，哪种办法便于看出相同乘数对应的变化？小宁回答“把一个乘数相同的算式排在一起”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3702",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 12,
+      "b": 9
+    },
+    "expected": "3",
+    "stem": "一个乘数都是3，另一个从3增加到4，积增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3702",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 24,
+      "b": 20
+    },
+    "expected": "4",
+    "stem": "一个乘数都是4，另一个从5增加到6，积增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3703",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "16÷4=4",
+    "stem": "根据4×4=16，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3703",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "10÷5=2",
+    "stem": "根据5×2=10，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3704",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "organize",
+    "proof": null,
+    "expected": "先弄清每列数量的含义",
+    "stem": "读表时，为什么先看表头“每份数、份数”？"
+  },
+  {
+    "id": "sx-g2-s1-3704",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只看哪一格颜色最深",
+      "correctClaim": "先弄清每列数量的含义",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "读表时，为什么先看表头“每份数、份数”？小宁回答“只看哪一格颜色最深”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3705",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "一个乘数不变，另一个逐次增加1",
+    "stem": "把2×1、2×2、2×3排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3705",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "一个乘数不变，另一个逐次增加1",
+    "stem": "把3×1、3×2、3×3排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3706",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "3×几=9",
+    "stem": "检查9÷3的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3706",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-36",
+    "courseOrder": 36,
+    "cap": "inverse",
+    "proof": null,
+    "expected": "5×几=20",
+    "stem": "检查20÷5的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3721",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "organize",
+    "proof": null,
+    "expected": "把除数相同的算式按被除数顺序排在一起",
+    "stem": "整理除法算式时，哪种办法便于看出数量规律？"
+  },
+  {
+    "id": "sx-g2-s1-3721",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "把除数相同的算式按被除数顺序排在一起",
+      "correctClaim": "把除数相同的算式按被除数顺序排在一起",
+      "isCorrect": true
+    },
+    "expected": "符合题意",
+    "stem": "整理除法算式时，哪种办法便于看出数量规律？小宁回答“把除数相同的算式按被除数顺序排在一起”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3722",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 3
+    },
+    "expected": "1",
+    "stem": "被除数从9增加到12，除数都是3，商增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3722",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "pattern",
+    "proof": {
+      "op": "-",
+      "a": 6,
+      "b": 5
+    },
+    "expected": "1",
+    "stem": "被除数从20增加到24，除数都是4，商增加多少？"
+  },
+  {
+    "id": "sx-g2-s1-3723",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "check",
+    "proof": null,
+    "expected": "16÷4=4",
+    "stem": "根据4×4=16，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3723",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "check",
+    "proof": null,
+    "expected": "10÷5=2",
+    "stem": "根据5×2=10，哪道除法算式成立？"
+  },
+  {
+    "id": "sx-g2-s1-3724",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "organize",
+    "proof": null,
+    "expected": "先弄清每列数量的含义",
+    "stem": "读表时，为什么先看表头“总数、每份数”？"
+  },
+  {
+    "id": "sx-g2-s1-3724",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只看哪一格颜色最深",
+      "correctClaim": "先弄清每列数量的含义",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "读表时，为什么先看表头“总数、每份数”？小宁回答“只看哪一格颜色最深”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3725",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "除数不变，被除数每次增加2",
+    "stem": "把2÷2、4÷2、6÷2排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3725",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "pattern",
+    "proof": null,
+    "expected": "除数不变，被除数每次增加3",
+    "stem": "把3÷3、6÷3、9÷3排在一起，哪句话正确？"
+  },
+  {
+    "id": "sx-g2-s1-3726",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "check",
+    "proof": null,
+    "expected": "3×几=9",
+    "stem": "检查9÷3的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3726",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-37",
+    "courseOrder": 37,
+    "cap": "check",
+    "proof": null,
+    "expected": "5×几=20",
+    "stem": "检查20÷5的结果时，最直接用哪个关系？"
+  },
+  {
+    "id": "sx-g2-s1-3741",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "3×2",
+    "stem": "每排3把椅子，有2排，求一共有多少把，选哪个算式？"
+  },
+  {
+    "id": "sx-g2-s1-3741",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4×3",
+    "stem": "每排4把椅子，有3排，求一共有多少把，选哪个算式？"
+  },
+  {
+    "id": "sx-g2-s1-3744",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "3支和2盒",
+    "stem": "每盒彩笔3支，买了2盒，另外有4张彩纸。只求买了多少支彩笔，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3744",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "4支和3盒",
+    "stem": "每盒彩笔4支，买了3盒，另外有5张彩纸。只求买了多少支彩笔，需要哪些信息？"
+  },
+  {
+    "id": "sx-g2-s1-3742",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "4+3",
+    "stem": "书架上有4本故事书和3本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3742",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5+4",
+    "stem": "书架上有5本故事书和4本科普书，求一共有多少本，应怎样列式？"
+  },
+  {
+    "id": "sx-g2-s1-3745",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "每盘同样多，要求几份合起来的总数",
+    "stem": "有3盘饼干，每盘4块。选择乘法解决总数问题的原因是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3745",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "每盘同样多，要求几份合起来的总数",
+    "stem": "有4盘饼干，每盘5块。选择乘法解决总数问题的原因是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3743",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "9-4",
+    "stem": "原有9盒彩泥，用掉4盒，求还剩多少盒，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3743",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "meaning",
+    "proof": null,
+    "expected": "5-2",
+    "stem": "原有5盒彩泥，用掉2盒，求还剩多少盒，应列哪道算式？"
+  },
+  {
+    "id": "sx-g2-s1-3746",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "用加法把两组数量合起来",
+    "stem": "两组物品的数量分别是5和4，并没有说两组一样多。求合起来的数量，最直接的方法是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3746",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-38",
+    "courseOrder": 38,
+    "cap": "connections",
+    "proof": null,
+    "expected": "用加法把两组数量合起来",
+    "stem": "两组物品的数量分别是3和2，并没有说两组一样多。求合起来的数量，最直接的方法是什么？"
+  },
+  {
+    "id": "sx-g2-s1-3761",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": {
+        "op": "×",
+        "a": 3,
+        "b": 4
+      },
+      "b": 2
+    },
+    "expected": "6",
+    "stem": "有4盒彩笔，每盒3支。先求一共有多少支，再按每袋2支装袋，能装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3761",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": {
+        "op": "×",
+        "a": 6,
+        "b": 8
+      },
+      "b": 8
+    },
+    "expected": "6",
+    "stem": "有8盒彩笔，每盒6支。先求一共有多少支，再按每袋8支装袋，能装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3762",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "information",
+    "proof": null,
+    "expected": "彩笔的总支数",
+    "stem": "每盒4支，共6盒。接着要算按每袋3支能装几袋，第一问的哪个结果会用到？"
+  },
+  {
+    "id": "sx-g2-s1-3762",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "information",
+    "proof": null,
+    "expected": "彩笔的总支数",
+    "stem": "每盒4支，共9盒。接着要算按每袋6支能装几袋，第一问的哪个结果会用到？"
+  },
+  {
+    "id": "sx-g2-s1-3763",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "先求总数，再根据总数求袋数",
+    "stem": "题目先问6盒每盒5支共多少支，再问每袋6支装几袋。解题顺序怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3763",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "先求总数，再根据总数求袋数",
+    "stem": "题目先问8盒每盒3支共多少支，再问每袋4支装几袋。解题顺序怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3764",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 48,
+      "b": 8
+    },
+    "expected": "6",
+    "stem": "已经求出总数48枚，现在每8枚放一袋，第二问可以装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3764",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 36,
+      "b": 4
+    },
+    "expected": "9",
+    "stem": "已经求出总数36枚，现在每4枚放一袋，第二问可以装几袋？"
+  },
+  {
+    "id": "sx-g2-s1-3766",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "没有先求出彩笔的总支数",
+    "stem": "有人把“8盒、每盒3支”中的盒数8直接当成彩笔总数，再分袋。问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3766",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "没有先求出彩笔的总支数",
+    "stem": "有人把“9盒、每盒6支”中的盒数9直接当成彩笔总数，再分袋。问题在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3770",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "information",
+    "proof": null,
+    "expected": "每盒4支和8盒",
+    "stem": "每盒4支，买了8盒，另有8张彩纸。只求彩笔总数，需要哪些条件？"
+  },
+  {
+    "id": "sx-g2-s1-3770",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "information",
+    "proof": null,
+    "expected": "每盒5支和6盒",
+    "stem": "每盒5支，买了6盒，另有6张彩纸。只求彩笔总数，需要哪些条件？"
+  },
+  {
+    "id": "sx-g2-s1-3765",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": null,
+    "expected": "6×6应等于36",
+    "stem": "算出36枚每6枚可装6袋后，怎样检查第二问？"
+  },
+  {
+    "id": "sx-g2-s1-3765",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": null,
+    "expected": "8×5应等于40",
+    "stem": "算出40枚每8枚可装5袋后，怎样检查第二问？"
+  },
+  {
+    "id": "sx-g2-s1-3767",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "÷",
+        "a": 36,
+        "b": 4
+      },
+      "b": 2
+    },
+    "expected": "18",
+    "stem": "把36张卡平均分给4个小组，每组分得多少张？再求其中2组共有多少张。"
+  },
+  {
+    "id": "sx-g2-s1-3767",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "÷",
+        "a": 32,
+        "b": 8
+      },
+      "b": 2
+    },
+    "expected": "8",
+    "stem": "把32张卡平均分给8个小组，每组分得多少张？再求其中2组共有多少张。"
+  },
+  {
+    "id": "sx-g2-s1-3768",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": null,
+    "expected": "分别说清每一步求什么，并核对单位",
+    "stem": "算完连续两问，怎样检查结果的意思？"
+  },
+  {
+    "id": "sx-g2-s1-3768",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": {
+      "op": "claim",
+      "claim": "只检查最后一个数字是否最大",
+      "correctClaim": "分别说清每一步求什么，并核对单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "算完连续两问，怎样检查结果的意思？小宁回答“只检查最后一个数字是否最大”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3769",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": null,
+    "expected": "知道总数后，要按给定份数求每份数",
+    "stem": "已知每份6个、9份。先求总数，再平均分成9份，第二步为什么要用除法？"
+  },
+  {
+    "id": "sx-g2-s1-3769",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-39",
+    "courseOrder": 39,
+    "cap": "model",
+    "proof": null,
+    "expected": "知道总数后，要按给定份数求每份数",
+    "stem": "已知每份4个、6份。先求总数，再平均分成3份，第二步为什么要用除法？"
+  },
+  {
+    "id": "sx-g2-s1-3781",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "东",
+    "stem": "小宁面向北，右边是什么方向？"
+  },
+  {
+    "id": "sx-g2-s1-3781",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "南",
+    "stem": "小宁面向东，右边是什么方向？"
+  },
+  {
+    "id": "sx-g2-s1-3782",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": null,
+    "expected": "1厘米",
+    "stem": "直尺相邻两个整厘米刻度之间的长度表示什么？"
+  },
+  {
+    "id": "sx-g2-s1-3782",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": {
+      "op": "claim",
+      "claim": "1米",
+      "correctClaim": "1厘米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "直尺相邻两个整厘米刻度之间的长度表示什么？小宁回答“1米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3783",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 3
+    },
+    "expected": "5",
+    "stem": "按颜色整理卡片，记录为红色2张、蓝色3张。两类一共几张？"
+  },
+  {
+    "id": "sx-g2-s1-3783",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": {
+      "op": "+",
+      "a": 3,
+      "b": 4
+    },
+    "expected": "7",
+    "stem": "按颜色整理卡片，记录为红色3张、蓝色4张。两类一共几张？"
+  },
+  {
+    "id": "sx-g2-s1-3784",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "西",
+    "stem": "图上礼堂在花园东边。反过来看，花园在礼堂哪边？"
+  },
+  {
+    "id": "sx-g2-s1-3784",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": {
+      "op": "claim",
+      "claim": "东",
+      "correctClaim": "西",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "图上礼堂在花园东边。反过来看，花园在礼堂哪边？小宁回答“东”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3785",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": {
+      "op": "-",
+      "a": 3,
+      "b": 0
+    },
+    "expected": "3",
+    "stem": "每小格代表1厘米，线段从0到3，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3785",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 0
+    },
+    "expected": "4",
+    "stem": "每小格代表1厘米，线段从0到4，表示几厘米？"
+  },
+  {
+    "id": "sx-g2-s1-3786",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": null,
+    "expected": "最终各颜色与形状组合的数量不变",
+    "stem": "整理同一批卡片，都使用颜色和形状两个标准。交换分类的先后顺序，会怎样？"
+  },
+  {
+    "id": "sx-g2-s1-3786",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": {
+      "op": "claim",
+      "claim": "卡片总数一定增加",
+      "correctClaim": "最终各颜色与形状组合的数量不变",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "整理同一批卡片，都使用颜色和形状两个标准。交换分类的先后顺序，会怎样？小宁回答“卡片总数一定增加”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3787",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "北",
+    "stem": "先面向南，转身面向相反方向，现在面向哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3787",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "东",
+    "stem": "先面向西，转身面向相反方向，现在面向哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3788",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": null,
+    "expected": "厘米",
+    "stem": "想知道一枚小橡皮的长度，用哪个单位记录更方便？"
+  },
+  {
+    "id": "sx-g2-s1-3788",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "length",
+    "proof": {
+      "op": "claim",
+      "claim": "米",
+      "correctClaim": "厘米",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "想知道一枚小橡皮的长度，用哪个单位记录更方便？小宁回答“米”。这个回答符合题意吗？"
+  },
+  {
+    "id": "sx-g2-s1-3789",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": {
+      "op": "+",
+      "a": 2,
+      "b": 1
+    },
+    "expected": "3",
+    "stem": "先按颜色，再按形状整理：红圆片2张、红方片1张、蓝圆片3张。红色大类一共有几张？"
+  },
+  {
+    "id": "sx-g2-s1-3789",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "classification",
+    "proof": {
+      "op": "+",
+      "a": 3,
+      "b": 1
+    },
+    "expected": "4",
+    "stem": "先按颜色，再按形状整理：红圆片3张、红方片1张、蓝圆片4张。红色大类一共有几张？"
+  },
+  {
+    "id": "sx-g2-s1-3790",
+    "part": "main",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": null,
+    "expected": "北边",
+    "stem": "图中花园在阅览室南边。若以花园为参照，阅览室在哪里？"
+  },
+  {
+    "id": "sx-g2-s1-3790",
+    "part": "variant",
+    "courseId": "math-g2-s1-semester-40",
+    "courseOrder": 40,
+    "cap": "orientation",
+    "proof": {
+      "op": "claim",
+      "claim": "南边",
+      "correctClaim": "北边",
+      "isCorrect": false
+    },
+    "expected": "不符合题意",
+    "stem": "图中花园在阅览室南边。若以花园为参照，阅览室在哪里？小宁回答“南边”。这个回答符合题意吗？"
+  }
+]

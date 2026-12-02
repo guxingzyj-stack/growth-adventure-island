@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  启动器页面：家长在电视上用的第一个界面。
+
+  这一版的排布原则（2026-11 改，按电视是 16:9 来排）：
+    · **一个页面装下所有设置**，不再让人一层层点进去、上下翻。
+    · **16:9 的画面又宽又扁**：宽了就该多列排、别把内容拉满整屏。
+      之前两列、每个按钮横跨半屏（950×50，比例 19:1），
+      看着就是「一根根横杠」——这才是真正难看的地方，不是按钮多。
+      现在改成**四列网格** + **面板收窄到 76% 居中**，
+      按钮长宽比回到 7:1 左右，两侧留白，宽屏上才不散。
+    · 按钮文案一律缩短（「试一次开机自启（和电视开机走同一条路）」→「试开机自启」），
+      短文案 + 小字号 = 一格放得下，网格才密得起来。
+    · 内容不足一屏时**垂直居中**（fillViewport + gravity），上下留白均衡。
+
+  遥控器（这个布局最要紧的一点）：
+    1. 根节点 ScrollView 关掉自身焦点，并让焦点先落到子控件上。
+       不这样的话，Activity 默认在「触摸模式」，
+       焦点会被 ScrollView 吃掉，方向键变成滚页面，遥控器就选不中任何按钮。
+    2. 每个按钮都 focusable + focusableInTouchMode。
+    3. 按钮底色带聚焦态（橙色描边），坐着看电视也一眼看得出选中的是哪个。
+    4. **按钮在屏幕上的左右顺序（同一行从左到右）= MainActivity.focusables() 的顺序**，
+       遥控器上下键就是按这个列表走的。改布局就两处一起改，
+       不然遥控器会跳到看不见的按钮上（按了没反应，最烦人）。
+
+  排布（也是遥控器焦点顺序）：
+    行1 开始看电视 / 换一个 / 悬浮窗权限 / 启动闸门
+    行2 试一次弹题 / 全部设置 ▾ / 弹层方式 / 屏保设置
+    行3 开机先做题 / 试开机自启 / 系统自启动 / 直接答题页
+    行4 复制家长端 / 免口令诊断 / 复制口令 / 复制诊断报告
+    行5 通知权限 / 无障碍 / 端口
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:descendantFocusability="afterDescendants"
+    android:fillViewport="true"
+    android:focusable="false"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:descendantFocusability="afterDescendants"
+        android:focusable="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- 左右各留 1 份空白，中间内容占 8 份 = 面板宽 80%。
+             （Android 的布局参数不支持百分比宽度，所以用权重来做「收窄居中」。） -->
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <!-- 内容面板：收窄居中。16:9 上铺满 1920 会显得松散 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="8"
+            android:orientation="vertical">
+
+            <!-- ============ 标题行：名字 + 状态，一行说完 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textColor="#2F3338"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/versionText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:textColor="#8A9099"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_stopped"
+                    android:textColor="#636C79"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ============ 行 0：给维护者用的四个入口 ============
+                 放在最上面，不能放到页面底下——
+                 电视屏幕装不下整页时，底下的东西就永远看不见，
+                 家长会说「你让我点的那个按钮根本没有」。
+
+                 · 让电脑看看电视屏幕 —— 家长同意一次系统授权，
+                   电脑那边就能直接抓图看电视现在是什么画面，
+                   不用再靠口头描述来回确认。
+                 · 电视的儿童锁 / 锁定哪些 App / 单次时长 ——
+                   跳到创维系统自带的儿童锁（真正的硬边界）。
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnScreenShot"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_screen"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnChildLock"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_child_lock"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnChildLockApps"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_child_lock_apps"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnChildLockTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_child_lock_time"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/webWarn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#FBE9E7"
+                android:padding="4dp"
+                android:text="@string/warn_no_webview"
+                android:textColor="#A33"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <!-- 「开机先做题」被关掉时，这行必须显眼：
+                 闸门开机起来了、但因为这个开关关着而不弹题，
+                 家长会以为「开机没反应」。 -->
+            <TextView
+                android:id="@+id/bootWarn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/boot_warn_off"
+                android:textColor="#B35A00"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <!-- ============ 行 1 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnStartTv"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="11dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_start_tv"
+                    android:textColor="@color/btn_text"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnWatchApp"
+                    android:visibility="gone"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_pick_watch_app_short"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnOverlay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_overlay"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnToggle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_start"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- ============ 行 2 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTest"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_test_gate"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnMore"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_more"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnMode"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/mode_overlay"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnDream"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_bg"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="9dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/btn_dream_settings"
+                    android:textColor="@color/btn_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- ============ 全部设置（默认展开：一个页面装下所有设置） ============ -->
+            <LinearLayout
+                android:id="@+id/moreBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 说明文字：都是小字，挤在一起 -->
+                <TextView
+                    android:id="@+id/permSelfCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/lastError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/bootStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <!-- 上次崩溃：电视上没有日志，这是唯一的线索 -->
+                <TextView
+                    android:id="@+id/crashText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#A33"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/modeDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mode_desc_overlay"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/overlayPath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/overlay_path"
+                    android:textColor="#636C79"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <!-- 行 3：开机先做题 / 试开机自启 / 系统自启动 / 直接答题页 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnBootQuiz"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/boot_quiz_on"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnBootTest"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_boot_test"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnAutoStart"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_autostart_settings"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnDirect"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_direct_gate"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- 行 4：复制家长端 / 免口令诊断 / 复制口令 / 复制诊断报告 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPreview"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_copy_addr"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnDiagOpen"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/diag_open_off"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnCopyToken"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_copy_token"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnCopyDiag"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_copy_diag"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- 行 5：通知权限 / 无障碍 / 电池优化 / 应用设置 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnNotif"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_notif"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnA11y"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_a11y"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <!-- 电池优化：国产 ROM 的后台清理多半就是「省电优化」在管。
+                         不把它加进白名单，闸门服务活不过一次清后台。 -->
+                    <Button
+                        android:id="@+id/btnBattery"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_battery"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <!-- 应用设置：自启动 / 后台运行 / 权限，都在这一页里 -->
+                    <Button
+                        android:id="@+id/btnAppDetails"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_bg"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="9dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/btn_app_details"
+                        android:textColor="@color/btn_text"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="140dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:labelFor="@id/portInput"
+                            android:text="@string/label_port"
+                            android:textColor="#636C79"
+                            android:textSize="12sp" />
+
+                        <EditText
+                            android:id="@+id/portInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:autofillHints="@string/hint_port"
+                            android:focusable="true"
+                            android:focusableInTouchMode="true"
+                            android:importantForAutofill="no"
+                            android:inputType="number"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 地址与口令：三行小字 -->
+                <TextView
+                    android:id="@+id/diagAddrText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="#2F3338"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/diagTokenText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/addrText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#3D7FD0"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/permText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#2F3338"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tip_port"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- 状态小字：看片 App + 悬浮窗权限 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/watchAppText"
+                    android:visibility="gone"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="8dp"
+                    android:textColor="#636C79"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/permOverlayText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#2F3338"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 右侧留白（跟左侧对称） -->
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+    </LinearLayout>
+</ScrollView>

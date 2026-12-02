@@ -1,0 +1,114 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    buildFeatures { buildConfig true }
+    namespace 'com.kids.quizgate'
+    compileSdk 34
+
+    defaultConfig {
+        // 独立身份与端口的真机登录回归，保留家庭应用现有密码和学习数据。
+        applicationId project.hasProperty('kbAuthTest') ? "com.kids.quizgate.logintest" : "com.kids.quizgate"
+        minSdk 24            // Android 7.0，电视盒子基本都够
+        targetSdk 34
+        versionCode 130
+        versionName "5.54"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // 网页资源（gate.html / brain.html / parent.html / js / css / data）放在
+    // src/main/assets/www/，由 tools/sync-android-assets.mjs 从项目根同步过来。
+    // 别手改 assets 里的东西，下次同步会被覆盖。
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    implementation files('libs/zxing-core-3.5.3.jar')
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-datasource-okhttp:1.4.1'
+}
+
+
+// ---------------------------------------------------------------------------
+// 编译完自动把 APK 拷一份出去
+//
+// 默认保存在工程 android/dist/；共享盘仅在显式指定 -PkbApkCopyDir=Z:/ 时额外导出。
+// 部署包与便于查找的安装文件由 tools/Pack-TV.ps1 保存到项目交付文件/当前版本。
+//
+// 为什么放在构建里：每次编译完手动拷一遍是典型的「这次忘了」来源。
+// 可选导出目录未挂载时不影响工程内产物。
+// ---------------------------------------------------------------------------
+def apkCopyDir = project.findProperty('kbApkCopyDir')
+def apkCopyName = project.findProperty('kbApkCopyName') ?: '成长冒险岛-debug.apk'
+
+tasks.register('copyApkOut') {
+    dependsOn ':settings-bridge:assembleDebug'
+    doLast {
+        if (project.hasProperty('kbAuthTest')) return
+        def src = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
+        if (!src.exists()) {
+            logger.warn('[copyApkOut] 没找到 APK，跳过')
+            return
+        }
+        def targets = [new File(rootProject.projectDir, 'dist/' + apkCopyName)]
+        def dstDir = apkCopyDir ? new File(apkCopyDir as String) : null
+        if (dstDir != null) {
+            if (dstDir.exists()) targets << new File(dstDir, apkCopyName as String)
+            else logger.warn("[copyApkOut] 可选导出目录不存在，跳过：${dstDir}")
+        }
+
+        targets.each { dst ->
+            try {
+                dst.parentFile.mkdirs()
+                src.withInputStream { ins ->
+                    dst.withOutputStream { outs ->
+                        outs << ins
+                    }
+                }
+                logger.lifecycle("[copyApkOut] 已拷贝 → ${dst}（${String.format('%.2f', src.length() / 1024 / 1024)} MB）")
+            } catch (Exception e) {
+                logger.warn("[copyApkOut] 拷贝失败（不影响编译）：${e.message}")
+            }
+        }
+        def bridge = new File(rootProject.projectDir, 'settings-bridge/build/outputs/apk/debug/settings-bridge-debug.apk')
+        if (bridge.exists()) {
+            def folders = [new File(rootProject.projectDir, 'dist')]
+            if (dstDir != null && dstDir.exists()) folders << dstDir
+            folders.each { folder ->
+                try {
+                    def dst = new File(folder, '闸门后台许可-debug.apk')
+                    folder.mkdirs()
+                    bridge.withInputStream { ins -> dst.withOutputStream { outs -> outs << ins } }
+                    logger.lifecycle("[copyApkOut] 已拷贝后台许可组件 → ${dst}")
+                } catch (Exception e) { logger.warn("[copyApkOut] 后台许可组件拷贝失败：${e.message}") }
+            }
+        }
+    }
+}
+
+// 用 configureEach 而不是 tasks.named：
+// AGP 是延迟注册变体任务的，脚本跑到这一行时 assembleDebug 还不存在，
+// 直接 named 会报「Task with name 'assembleDebug' not found」。
+tasks.matching { it.name == 'assembleDebug' }.configureEach {
+    finalizedBy 'copyApkOut'
+}

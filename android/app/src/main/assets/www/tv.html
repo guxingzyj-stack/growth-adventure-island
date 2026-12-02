@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电视模式 · 小学知识题库</title>
+<link rel="stylesheet" href="css/tv.css?v=tv7">
+<link rel="stylesheet" href="css/child-controls.css?v=541">
+</head>
+<body class="tvbody">
+
+<!-- 模拟电视正在播放的画面 -->
+<div id="tvScreen">
+  <div class="tv-top">
+    <span class="tv-badge">📺 正在观看</span>
+    <span id="tvClock">--:--</span>
+  </div>
+
+  <div class="tv-playing">
+    <div class="tv-wave">📺</div>
+    <p>这里是你平时看的动画片 / 视频</p>
+    <p class="tv-hint">原型里的模拟画面。真实版这里播的是电视原有内容，我们不碰它。</p>
+  </div>
+
+  <div class="tv-panel">
+    <div class="tv-stat-row">
+      <div><b id="stWatched">0</b><span>已观看（分钟）</span></div>
+      <div><b id="stNext">--</b><span>距下次弹题</span></div>
+      <div><b id="stDone">0 题</b><span>今天做题</span></div>
+    </div>
+    <p class="tv-note" id="stTarget"></p>
+    <div class="tv-btns">
+      <button id="btnSim5">模拟：又看了 5 分钟</button>
+      <button id="btnSim25">模拟：又看了 25 分钟</button>
+      <button id="btnForce">立刻弹题</button>
+    </div>
+    <p class="tv-note" id="tvTip" style="display:none"></p>
+    <p class="tv-note">键盘 ↑↓ 移动 · Enter 确认 · Esc 不响应（弹层不能跳过）　|　<span id="bankInfo">题库加载中…</span></p>
+    <p class="tv-note"><a href="parent.html" style="color:#4c8dff">家长端 →</a></p>
+  </div>
+</div>
+
+<!-- 弹层：到点自动盖上来 -->
+<div id="gate" class="gate" hidden>
+  <div class="gate-inner">
+    <!-- 头部只留一行：左边「第几题 / 共几题」，右边「什么题」。详见 gate.html 的说明。 -->
+    <div class="gate-head">
+      <span class="gate-prog" id="gateProg"></span>
+      <span class="gate-meta" id="gateMeta"></span>
+    </div>
+    <!-- 题干和选项放这里滚动；下面两个按钮固定在底部，
+         保证屏幕再矮，遥控器也一定够得着「下一题」 -->
+    <div class="gate-scroll">
+      <div class="gate-stem" id="gateStem"></div>
+      <div class="gate-opts" id="gateOpts"></div>
+      <div class="gate-note" id="gateNote"></div>
+    </div>
+    <div class="gate-actions" id="gateActions"></div>
+    <div class="gate-foot">完成练习后继续看电视。</div>
+  </div>
+</div>
+
+<script>window.KB_DATA = [];</script>
+<!-- 桥接层必须在 core 之前：真机上它把存储换成原生的 SharedPreferences -->
+<script src="js/kb-bridge.js?v=541"></script>
+<script src="js/bank-domain.js?v=536"></script>
+<script src="js/tv-core.js?v=538"></script>
+<script src="js/child-question.js?v=539"></script><script src="js/question-reading.js?v=541"></script>
+<script src="js/gate-ui.js?v=541"></script>
+<script src="js/tv-ui.js?v=tv7"></script>
+</body>
+</html>

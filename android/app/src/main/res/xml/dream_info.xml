@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  屏保服务的说明文件。
+  settingsActivity：用户在系统「屏幕保护程序」列表里点了我们之后，
+  电视的「设置」里点「屏保设置」会跳回这个页面（也就是我们的启动器页）。
+-->
+<dream xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.kids.quizgate.MainActivity" />

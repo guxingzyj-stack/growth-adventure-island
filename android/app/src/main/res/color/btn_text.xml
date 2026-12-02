@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 按钮文字颜色：聚焦时变蓝，和橙色描边一起把「选中」这件事说清楚。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="#A8AEB6" />
+    <item android:state_focused="true" android:color="#1B5FA8" />
+    <item android:color="#2F3338" />
+</selector>

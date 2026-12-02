@@ -1,0 +1,6305 @@
+[
+  {
+    "id": "sx-g2-s2-4001",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": null,
+    "expected": "7:10"
+  },
+  {
+    "id": "sx-g2-s2-4001",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": null,
+    "expected": "8:15"
+  },
+  {
+    "id": "sx-g2-s2-4002",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 5
+    },
+    "expected": "15"
+  },
+  {
+    "id": "sx-g2-s2-4002",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": {
+      "op": "claim",
+      "claim": "16",
+      "correctClaim": "15",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4003",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": {
+      "op": "constant",
+      "value": 60
+    },
+    "expected": "60"
+  },
+  {
+    "id": "sx-g2-s2-4003",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": {
+      "op": "constant",
+      "value": 60
+    },
+    "expected": "60"
+  },
+  {
+    "id": "sx-g2-s2-4004",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "走一个大格"
+  },
+  {
+    "id": "sx-g2-s2-4004",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": {
+      "op": "claim",
+      "claim": "走一整圈",
+      "correctClaim": "走一个大格",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4005",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": null,
+    "expected": "12个"
+  },
+  {
+    "id": "sx-g2-s2-4005",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": {
+      "op": "claim",
+      "claim": "12个",
+      "correctClaim": "12个",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4006",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": null,
+    "expected": "经过60秒，也就是1分"
+  },
+  {
+    "id": "sx-g2-s2-4006",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": {
+      "op": "claim",
+      "claim": "经过12秒",
+      "correctClaim": "经过60秒，也就是1分",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4007",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": null,
+    "expected": "60秒再加20秒"
+  },
+  {
+    "id": "sx-g2-s2-4007",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "units",
+    "proof": {
+      "op": "claim",
+      "claim": "60秒再加20秒",
+      "correctClaim": "60秒再加20秒",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4008",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "7和8的正中间"
+  },
+  {
+    "id": "sx-g2-s2-4008",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "8和9的正中间"
+  },
+  {
+    "id": "sx-g2-s2-4009",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": null,
+    "expected": "时针"
+  },
+  {
+    "id": "sx-g2-s2-4009",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "clock",
+    "proof": {
+      "op": "claim",
+      "claim": "时针",
+      "correctClaim": "时针",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4010",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "把大格当成了小格，应为5分"
+  },
+  {
+    "id": "sx-g2-s2-4010",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-01",
+    "order": 1,
+    "cap": "interpret",
+    "proof": {
+      "op": "claim",
+      "claim": "分针不表示分钟",
+      "correctClaim": "把大格当成了小格，应为5分",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4021",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": null,
+    "expected": "秒"
+  },
+  {
+    "id": "sx-g2-s2-4021",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": {
+      "op": "claim",
+      "claim": "秒",
+      "correctClaim": "秒",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4022",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": null,
+    "expected": "分"
+  },
+  {
+    "id": "sx-g2-s2-4022",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": {
+      "op": "claim",
+      "claim": "时",
+      "correctClaim": "分",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4023",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": null,
+    "expected": "时"
+  },
+  {
+    "id": "sx-g2-s2-4023",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "units",
+    "proof": {
+      "op": "claim",
+      "claim": "时",
+      "correctClaim": "时",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4024",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": null,
+    "expected": "计时60秒，记录自己完成的活动"
+  },
+  {
+    "id": "sx-g2-s2-4024",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": {
+      "op": "claim",
+      "claim": "看别人写了多少字就算1分钟",
+      "correctClaim": "计时60秒，记录自己完成的活动",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4025",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": null,
+    "expected": "35秒的那次"
+  },
+  {
+    "id": "sx-g2-s2-4025",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": {
+      "op": "claim",
+      "claim": "35秒的那次",
+      "correctClaim": "35秒的那次",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4026",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": null,
+    "expected": "先感受1分钟，再用计时工具核对"
+  },
+  {
+    "id": "sx-g2-s2-4026",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": {
+      "op": "claim",
+      "claim": "把所有活动都写成1秒",
+      "correctClaim": "先感受1分钟，再用计时工具核对",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4027",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": null,
+    "expected": "先把2分换成120秒再比较"
+  },
+  {
+    "id": "sx-g2-s2-4027",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": {
+      "op": "claim",
+      "claim": "先把2分换成120秒再比较",
+      "correctClaim": "先把2分换成120秒再比较",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4028",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": null,
+    "expected": "相同时长内完成的数量可以不同"
+  },
+  {
+    "id": "sx-g2-s2-4028",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": {
+      "op": "claim",
+      "claim": "1分钟因人不同而变长短",
+      "correctClaim": "相同时长内完成的数量可以不同",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4029",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": null,
+    "expected": "活动名称、用时数值和时间单位"
+  },
+  {
+    "id": "sx-g2-s2-4029",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "record",
+    "proof": {
+      "op": "claim",
+      "claim": "活动名称、用时数值和时间单位",
+      "correctClaim": "活动名称、用时数值和时间单位",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4030",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": null,
+    "expected": "开始跑时计时，到达终点时停止"
+  },
+  {
+    "id": "sx-g2-s2-4030",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-02",
+    "order": 2,
+    "cap": "experience",
+    "proof": {
+      "op": "claim",
+      "claim": "跑完后随便猜一个数",
+      "correctClaim": "开始跑时计时，到达终点时停止",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4041",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": null,
+    "expected": "画画"
+  },
+  {
+    "id": "sx-g2-s2-4041",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": null,
+    "expected": "画画"
+  },
+  {
+    "id": "sx-g2-s2-4042",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": {
+      "op": "-",
+      "a": 25,
+      "b": 10
+    },
+    "expected": "15"
+  },
+  {
+    "id": "sx-g2-s2-4042",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": {
+      "op": "-",
+      "a": 30,
+      "b": 15
+    },
+    "expected": "15"
+  },
+  {
+    "id": "sx-g2-s2-4043",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": {
+      "op": "+",
+      "a": 10,
+      "b": 10
+    },
+    "expected": "20"
+  },
+  {
+    "id": "sx-g2-s2-4043",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": {
+      "op": "+",
+      "a": 10,
+      "b": 10
+    },
+    "expected": "20"
+  },
+  {
+    "id": "sx-g2-s2-4044",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": null,
+    "expected": "按活动发生的先后记录时刻"
+  },
+  {
+    "id": "sx-g2-s2-4044",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": {
+      "op": "claim",
+      "claim": "按自己喜欢的颜色打乱时刻",
+      "correctClaim": "按活动发生的先后记录时刻",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4045",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": null,
+    "expected": "7时20分"
+  },
+  {
+    "id": "sx-g2-s2-4045",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": null,
+    "expected": "8时20分"
+  },
+  {
+    "id": "sx-g2-s2-4046",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": null,
+    "expected": "先算到整点20分，再加5分"
+  },
+  {
+    "id": "sx-g2-s2-4046",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "elapsed",
+    "proof": null,
+    "expected": "先算到整点20分，再加5分"
+  },
+  {
+    "id": "sx-g2-s2-4047",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": null,
+    "expected": "8:05、8:10、8:20"
+  },
+  {
+    "id": "sx-g2-s2-4047",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": {
+      "op": "claim",
+      "claim": "8:05、8:10、8:20",
+      "correctClaim": "8:05、8:10、8:20",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4048",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": null,
+    "expected": "不够，合计15分，需要调整"
+  },
+  {
+    "id": "sx-g2-s2-4048",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": {
+      "op": "claim",
+      "claim": "够，两项中较短的是7分",
+      "correctClaim": "不够，合计15分，需要调整",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4049",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": null,
+    "expected": "一个时刻"
+  },
+  {
+    "id": "sx-g2-s2-4049",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "order",
+    "proof": {
+      "op": "claim",
+      "claim": "一个时刻",
+      "correctClaim": "一个时刻",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4050",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": null,
+    "expected": "根据实际用时修订后续计划"
+  },
+  {
+    "id": "sx-g2-s2-4050",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-03",
+    "order": 3,
+    "cap": "plan",
+    "proof": {
+      "op": "claim",
+      "claim": "把记录改成和计划一样",
+      "correctClaim": "根据实际用时修订后续计划",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4061",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": null,
+    "expected": "实际计时后的活动与数量记录"
+  },
+  {
+    "id": "sx-g2-s2-4061",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": {
+      "op": "claim",
+      "claim": "实际计时后的活动与数量记录",
+      "correctClaim": "实际计时后的活动与数量记录",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4062",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": null,
+    "expected": "研究问题、计时方法、记录和发现"
+  },
+  {
+    "id": "sx-g2-s2-4062",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "先讲无关故事，再跳过记录",
+      "correctClaim": "研究问题、计时方法、记录和发现",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4063",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": null,
+    "expected": "先比较活动、计时方法和记录"
+  },
+  {
+    "id": "sx-g2-s2-4063",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": {
+      "op": "claim",
+      "claim": "先比较活动、计时方法和记录",
+      "correctClaim": "先比较活动、计时方法和记录",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4064",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": null,
+    "expected": "根据记录多留整理时间"
+  },
+  {
+    "id": "sx-g2-s2-4064",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": {
+      "op": "claim",
+      "claim": "坚持只留3分",
+      "correctClaim": "根据记录多留整理时间",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4065",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": null,
+    "expected": "秒针走一圈60小格，每格1秒"
+  },
+  {
+    "id": "sx-g2-s2-4065",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "秒针走一圈60小格，每格1秒",
+      "correctClaim": "秒针走一圈60小格，每格1秒",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4066",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": null,
+    "expected": "活动名称及对应的时间单位"
+  },
+  {
+    "id": "sx-g2-s2-4066",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": {
+      "op": "claim",
+      "claim": "纸张的价格",
+      "correctClaim": "活动名称及对应的时间单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4067",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": null,
+    "expected": "请同伴根据记录复述结论并提问"
+  },
+  {
+    "id": "sx-g2-s2-4067",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "请同伴根据记录复述结论并提问",
+      "correctClaim": "请同伴根据记录复述结论并提问",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4068",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": null,
+    "expected": "按记录规划活动并检查执行情况"
+  },
+  {
+    "id": "sx-g2-s2-4068",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": {
+      "op": "claim",
+      "claim": "把所有休息都取消",
+      "correctClaim": "按记录规划活动并检查执行情况",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4069",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": null,
+    "expected": "两次活动相同条件下的用时记录"
+  },
+  {
+    "id": "sx-g2-s2-4069",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "evidence",
+    "proof": {
+      "op": "claim",
+      "claim": "两次活动相同条件下的用时记录",
+      "correctClaim": "两次活动相同条件下的用时记录",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4070",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": null,
+    "expected": "指出实际困难并提出下一次的改进方法"
+  },
+  {
+    "id": "sx-g2-s2-4070",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-04",
+    "order": 4,
+    "cap": "reflect",
+    "proof": {
+      "op": "claim",
+      "claim": "只说自己永远不会",
+      "correctClaim": "指出实际困难并提出下一次的改进方法",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4081",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "floor",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4081",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "floor",
+      "a": 18,
+      "b": 4
+    },
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4082",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "%",
+      "a": 14,
+      "b": 4
+    },
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4082",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "%",
+      "a": 28,
+      "b": 5
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4083",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": {
+      "op": "divrem",
+      "a": 23,
+      "b": 5,
+      "format": "equation"
+    },
+    "expected": "23÷5=4……3"
+  },
+  {
+    "id": "sx-g2-s2-4083",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": {
+      "op": "divrem",
+      "a": 16,
+      "b": 6,
+      "format": "equation"
+    },
+    "expected": "16÷6=2……4"
+  },
+  {
+    "id": "sx-g2-s2-4084",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "5袋"
+  },
+  {
+    "id": "sx-g2-s2-4084",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "3袋"
+  },
+  {
+    "id": "sx-g2-s2-4085",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "1枚还不够再装一袋"
+  },
+  {
+    "id": "sx-g2-s2-4085",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "3枚还不够再装一袋"
+  },
+  {
+    "id": "sx-g2-s2-4086",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": null,
+    "expected": "15除以4等于3余3"
+  },
+  {
+    "id": "sx-g2-s2-4086",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": null,
+    "expected": "28除以5等于5余3"
+  },
+  {
+    "id": "sx-g2-s2-4087",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "divrem",
+      "a": 23,
+      "b": 5,
+      "format": "bundles"
+    },
+    "expected": "4捆还剩3根"
+  },
+  {
+    "id": "sx-g2-s2-4087",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "meaning",
+    "proof": {
+      "op": "divrem",
+      "a": 15,
+      "b": 6,
+      "format": "bundles"
+    },
+    "expected": "2捆还剩3根"
+  },
+  {
+    "id": "sx-g2-s2-4088",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": null,
+    "expected": "5袋，余3张"
+  },
+  {
+    "id": "sx-g2-s2-4088",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "notation",
+    "proof": null,
+    "expected": "3袋，余1张"
+  },
+  {
+    "id": "sx-g2-s2-4089",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "每组规定的枚数"
+  },
+  {
+    "id": "sx-g2-s2-4089",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "每组规定的枚数"
+  },
+  {
+    "id": "sx-g2-s2-4090",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": null,
+    "expected": "不可以，它们表示的数量不同"
+  },
+  {
+    "id": "sx-g2-s2-4090",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-05",
+    "order": 5,
+    "cap": "parts",
+    "proof": {
+      "op": "claim",
+      "claim": "可以，只要数字都写上",
+      "correctClaim": "不可以，它们表示的数量不同",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4101",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": {
+      "op": "-",
+      "a": 3,
+      "b": 1
+    },
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4101",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": {
+      "op": "-",
+      "a": 4,
+      "b": 1
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4102",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "余数为4"
+  },
+  {
+    "id": "sx-g2-s2-4102",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "余数为5"
+  },
+  {
+    "id": "sx-g2-s2-4103",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": {
+      "op": "divrem",
+      "a": 23,
+      "b": 5,
+      "format": "bags"
+    },
+    "expected": "4袋余3枚"
+  },
+  {
+    "id": "sx-g2-s2-4103",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": {
+      "op": "divrem",
+      "a": 16,
+      "b": 6,
+      "format": "bags"
+    },
+    "expected": "2袋余4枚"
+  },
+  {
+    "id": "sx-g2-s2-4104",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": null,
+    "expected": "6×5+4=34，且4<6"
+  },
+  {
+    "id": "sx-g2-s2-4104",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": null,
+    "expected": "3×3+1=10，且1<3"
+  },
+  {
+    "id": "sx-g2-s2-4105",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": null,
+    "expected": "整除是没有剩余的情况"
+  },
+  {
+    "id": "sx-g2-s2-4105",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": null,
+    "expected": "整除是没有剩余的情况"
+  },
+  {
+    "id": "sx-g2-s2-4106",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": {
+      "op": "%",
+      "a": 13,
+      "b": 4
+    },
+    "expected": "1"
+  },
+  {
+    "id": "sx-g2-s2-4106",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": {
+      "op": "%",
+      "a": 26,
+      "b": 5
+    },
+    "expected": "1"
+  },
+  {
+    "id": "sx-g2-s2-4107",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "不合理，还能再分一整组"
+  },
+  {
+    "id": "sx-g2-s2-4107",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "不合理，还能再分一整组"
+  },
+  {
+    "id": "sx-g2-s2-4108",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4108",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "bound",
+    "proof": null,
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4109",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": null,
+    "expected": "都按相同的每份数进行分组"
+  },
+  {
+    "id": "sx-g2-s2-4109",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "connection",
+    "proof": {
+      "op": "claim",
+      "claim": "都按相同的每份数进行分组",
+      "correctClaim": "都按相同的每份数进行分组",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4110",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 4,
+        "b": 3
+      },
+      "b": 1
+    },
+    "expected": "13"
+  },
+  {
+    "id": "sx-g2-s2-4110",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-06",
+    "order": 6,
+    "cap": "check",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 5,
+        "b": 5
+      },
+      "b": 3
+    },
+    "expected": "28"
+  },
+  {
+    "id": "sx-g2-s2-4121",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": null,
+    "expected": "被除数"
+  },
+  {
+    "id": "sx-g2-s2-4121",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": null,
+    "expected": "被除数"
+  },
+  {
+    "id": "sx-g2-s2-4122",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 3
+    },
+    "expected": "12"
+  },
+  {
+    "id": "sx-g2-s2-4122",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 5
+    },
+    "expected": "25"
+  },
+  {
+    "id": "sx-g2-s2-4123",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": null,
+    "expected": "余数"
+  },
+  {
+    "id": "sx-g2-s2-4123",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "parts",
+    "proof": null,
+    "expected": "余数"
+  },
+  {
+    "id": "sx-g2-s2-4124",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "divrem",
+      "a": 34,
+      "b": 6
+    },
+    "expected": "5余4"
+  },
+  {
+    "id": "sx-g2-s2-4124",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "divrem",
+      "a": 10,
+      "b": 3
+    },
+    "expected": "3余1"
+  },
+  {
+    "id": "sx-g2-s2-4125",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "商乘除数，求已分掉的数量"
+  },
+  {
+    "id": "sx-g2-s2-4125",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": {
+      "op": "claim",
+      "claim": "商乘除数，求已分掉的数量",
+      "correctClaim": "商乘除数，求已分掉的数量",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4126",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "15-12"
+  },
+  {
+    "id": "sx-g2-s2-4126",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "28-25"
+  },
+  {
+    "id": "sx-g2-s2-4127",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "-",
+      "a": 23,
+      "b": 20
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4127",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "-",
+      "a": 15,
+      "b": 12
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4128",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "把商调小后重新计算"
+  },
+  {
+    "id": "sx-g2-s2-4128",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "把商调小后重新计算"
+  },
+  {
+    "id": "sx-g2-s2-4129",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 3,
+        "b": 2
+      },
+      "b": 1
+    },
+    "expected": "7"
+  },
+  {
+    "id": "sx-g2-s2-4129",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 4,
+        "b": 4
+      },
+      "b": 1
+    },
+    "expected": "17"
+  },
+  {
+    "id": "sx-g2-s2-4130",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": null,
+    "expected": "被除数的个位上方"
+  },
+  {
+    "id": "sx-g2-s2-4130",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-07",
+    "order": 7,
+    "cap": "steps",
+    "proof": {
+      "op": "claim",
+      "claim": "被除数的十位上方",
+      "correctClaim": "被除数的个位上方",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4141",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": {
+      "op": "floor",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4141",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": {
+      "op": "floor",
+      "a": 18,
+      "b": 4
+    },
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4142",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "把商调小"
+  },
+  {
+    "id": "sx-g2-s2-4142",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "把商调小"
+  },
+  {
+    "id": "sx-g2-s2-4143",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "把商调大"
+  },
+  {
+    "id": "sx-g2-s2-4143",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "把商调大"
+  },
+  {
+    "id": "sx-g2-s2-4144",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "6×5"
+  },
+  {
+    "id": "sx-g2-s2-4144",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "3×3"
+  },
+  {
+    "id": "sx-g2-s2-4145",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": {
+      "op": "%",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "1"
+  },
+  {
+    "id": "sx-g2-s2-4145",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": {
+      "op": "%",
+      "a": 19,
+      "b": 4
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4146",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": null,
+    "expected": "4×3+3"
+  },
+  {
+    "id": "sx-g2-s2-4146",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": null,
+    "expected": "5×5+3"
+  },
+  {
+    "id": "sx-g2-s2-4147",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "乘积不超过被除数"
+  },
+  {
+    "id": "sx-g2-s2-4147",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": {
+      "op": "claim",
+      "claim": "乘积不超过被除数",
+      "correctClaim": "乘积不超过被除数",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4148",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "增加1"
+  },
+  {
+    "id": "sx-g2-s2-4148",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "adjust",
+    "proof": null,
+    "expected": "增加1"
+  },
+  {
+    "id": "sx-g2-s2-4149",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": null,
+    "expected": "乘回再加余数得到8，与总数不符"
+  },
+  {
+    "id": "sx-g2-s2-4149",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "check",
+    "proof": null,
+    "expected": "乘回再加余数得到18，与总数不符"
+  },
+  {
+    "id": "sx-g2-s2-4150",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "剩下1个，不足4个"
+  },
+  {
+    "id": "sx-g2-s2-4150",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-08",
+    "order": 8,
+    "cap": "estimate",
+    "proof": null,
+    "expected": "剩下3个，不足5个"
+  },
+  {
+    "id": "sx-g2-s2-4161",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4161",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 18,
+      "b": 4
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4162",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": {
+      "op": "floor",
+      "a": 14,
+      "b": 4
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4162",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": {
+      "op": "floor",
+      "a": 28,
+      "b": 5
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4163",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "5车"
+  },
+  {
+    "id": "sx-g2-s2-4163",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "3车"
+  },
+  {
+    "id": "sx-g2-s2-4164",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 30,
+      "b": 6
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4164",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4165",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4165",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "roundup",
+    "proof": {
+      "op": "ceil",
+      "a": 19,
+      "b": 4
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4166",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": {
+      "op": "floor",
+      "a": 15,
+      "b": 4
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4166",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": {
+      "op": "floor",
+      "a": 28,
+      "b": 5
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4167",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "余钱，不算一件完整物品"
+  },
+  {
+    "id": "sx-g2-s2-4167",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "余钱，不算一件完整物品"
+  },
+  {
+    "id": "sx-g2-s2-4168",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "把所有物品装进容量固定的盒子"
+  },
+  {
+    "id": "sx-g2-s2-4168",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": {
+      "op": "claim",
+      "claim": "只能购买完整商品且不能超预算",
+      "correctClaim": "把所有物品装进容量固定的盒子",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4169",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": null,
+    "expected": "2组"
+  },
+  {
+    "id": "sx-g2-s2-4169",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "discard",
+    "proof": null,
+    "expected": "4组"
+  },
+  {
+    "id": "sx-g2-s2-4170",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": null,
+    "expected": "不是，要看问题是否需要容纳全部对象"
+  },
+  {
+    "id": "sx-g2-s2-4170",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-09",
+    "order": 9,
+    "cap": "interpret",
+    "proof": {
+      "op": "claim",
+      "claim": "是，所有余数都要变成1",
+      "correctClaim": "不是，要看问题是否需要容纳全部对象",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4181",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": null,
+    "expected": "红、蓝"
+  },
+  {
+    "id": "sx-g2-s2-4181",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": null,
+    "expected": "红、蓝、黄"
+  },
+  {
+    "id": "sx-g2-s2-4182",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": {
+      "op": "cycle",
+      "items": [
+        "红",
+        "蓝"
+      ],
+      "n": 7
+    },
+    "expected": "红"
+  },
+  {
+    "id": "sx-g2-s2-4182",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": {
+      "op": "cycle",
+      "items": [
+        "红",
+        "蓝",
+        "黄"
+      ],
+      "n": 10
+    },
+    "expected": "红"
+  },
+  {
+    "id": "sx-g2-s2-4183",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": {
+      "op": "cycle",
+      "items": [
+        "红",
+        "蓝"
+      ],
+      "n": 8
+    },
+    "expected": "蓝"
+  },
+  {
+    "id": "sx-g2-s2-4183",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": {
+      "op": "cycle",
+      "items": [
+        "红",
+        "蓝",
+        "黄"
+      ],
+      "n": 12
+    },
+    "expected": "黄"
+  },
+  {
+    "id": "sx-g2-s2-4184",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": {
+      "op": "constant",
+      "value": 2
+    },
+    "expected": "2"
+  },
+  {
+    "id": "sx-g2-s2-4184",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4185",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "这一项是完整一组的最后一项"
+  },
+  {
+    "id": "sx-g2-s2-4185",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "这一项是完整一组的最后一项",
+      "correctClaim": "这一项是完整一组的最后一项",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4186",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "相同"
+  },
+  {
+    "id": "sx-g2-s2-4186",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "相同"
+  },
+  {
+    "id": "sx-g2-s2-4187",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": null,
+    "expected": "确定重复的一组及组内顺序"
+  },
+  {
+    "id": "sx-g2-s2-4187",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "cycle",
+    "proof": {
+      "op": "claim",
+      "claim": "确定重复的一组及组内顺序",
+      "correctClaim": "确定重复的一组及组内顺序",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4188",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": null,
+    "expected": "第1个"
+  },
+  {
+    "id": "sx-g2-s2-4188",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "position",
+    "proof": null,
+    "expected": "第1个"
+  },
+  {
+    "id": "sx-g2-s2-4189",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "商表示完整组数，余数才帮助定位组内位置"
+  },
+  {
+    "id": "sx-g2-s2-4189",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "商表示完整组数，余数才帮助定位组内位置",
+      "correctClaim": "商表示完整组数，余数才帮助定位组内位置",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4190",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "按组标出序号，再数到所求位置"
+  },
+  {
+    "id": "sx-g2-s2-4190",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-10",
+    "order": 10,
+    "cap": "check",
+    "proof": null,
+    "expected": "按组标出序号，再数到所求位置"
+  },
+  {
+    "id": "sx-g2-s2-4201",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": null,
+    "expected": "分组过程、除法算式、商和余数的意义"
+  },
+  {
+    "id": "sx-g2-s2-4201",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "分组过程、除法算式、商和余数的意义",
+      "correctClaim": "分组过程、除法算式、商和余数的意义",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4202",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": null,
+    "expected": "分完后不足再分一整份"
+  },
+  {
+    "id": "sx-g2-s2-4202",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "所有余数都等于1",
+      "correctClaim": "分完后不足再分一整份",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4203",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": {
+      "op": "divrem",
+      "a": 34,
+      "b": 6
+    },
+    "expected": "5余4"
+  },
+  {
+    "id": "sx-g2-s2-4203",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": {
+      "op": "divrem",
+      "a": 10,
+      "b": 3
+    },
+    "expected": "3余1"
+  },
+  {
+    "id": "sx-g2-s2-4204",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": {
+      "op": "ceil",
+      "a": 7,
+      "b": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4204",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": {
+      "op": "ceil",
+      "a": 18,
+      "b": 4
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4205",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": {
+      "op": "floor",
+      "a": 14,
+      "b": 4
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4205",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": {
+      "op": "floor",
+      "a": 28,
+      "b": 5
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4206",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": null,
+    "expected": "既还原被除数，又检查余数小于除数"
+  },
+  {
+    "id": "sx-g2-s2-4206",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": null,
+    "expected": "既还原被除数，又检查余数小于除数"
+  },
+  {
+    "id": "sx-g2-s2-4207",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 3,
+        "b": 2
+      },
+      "b": 1
+    },
+    "expected": "7"
+  },
+  {
+    "id": "sx-g2-s2-4207",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 4,
+        "b": 4
+      },
+      "b": 1
+    },
+    "expected": "17"
+  },
+  {
+    "id": "sx-g2-s2-4208",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": null,
+    "expected": "不是，要看问题是否需要容纳全部对象"
+  },
+  {
+    "id": "sx-g2-s2-4208",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "apply",
+    "proof": {
+      "op": "claim",
+      "claim": "是，所有余数都要变成1",
+      "correctClaim": "不是，要看问题是否需要容纳全部对象",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4209",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": null,
+    "expected": "列出余数在不同情境中的含义"
+  },
+  {
+    "id": "sx-g2-s2-4209",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "列出余数在不同情境中的含义",
+      "correctClaim": "列出余数在不同情境中的含义",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4210",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": null,
+    "expected": "回到分物或画图，说明错误发生在哪一步"
+  },
+  {
+    "id": "sx-g2-s2-4210",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-11",
+    "order": 11,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只把错题答案背下来",
+      "correctClaim": "回到分物或画图，说明错误发生在哪一步",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4221",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": null,
+    "expected": "3颗红珠"
+  },
+  {
+    "id": "sx-g2-s2-4221",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": null,
+    "expected": "4颗红珠"
+  },
+  {
+    "id": "sx-g2-s2-4222",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 4
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4222",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": {
+      "op": "÷",
+      "a": 30,
+      "b": 5
+    },
+    "expected": "6"
+  },
+  {
+    "id": "sx-g2-s2-4223",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "3份，每份5颗"
+  },
+  {
+    "id": "sx-g2-s2-4223",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "4份，每份6颗"
+  },
+  {
+    "id": "sx-g2-s2-4224",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "6×5"
+  },
+  {
+    "id": "sx-g2-s2-4224",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×6"
+  },
+  {
+    "id": "sx-g2-s2-4225",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": null,
+    "expected": "红珠的颗数"
+  },
+  {
+    "id": "sx-g2-s2-4225",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": null,
+    "expected": "红珠的颗数"
+  },
+  {
+    "id": "sx-g2-s2-4226",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "5个同样多的红珠数量"
+  },
+  {
+    "id": "sx-g2-s2-4226",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "6个同样多的红珠数量"
+  },
+  {
+    "id": "sx-g2-s2-4227",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "15÷3"
+  },
+  {
+    "id": "sx-g2-s2-4227",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "24÷4"
+  },
+  {
+    "id": "sx-g2-s2-4228",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": null,
+    "expected": "不能，要重新按新的标准量比较"
+  },
+  {
+    "id": "sx-g2-s2-4228",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "能，倍数与标准量无关",
+      "correctClaim": "不能，要重新按新的标准量比较",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4229",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "总数包含3个3"
+  },
+  {
+    "id": "sx-g2-s2-4229",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "multiple",
+    "proof": null,
+    "expected": "总数包含4个4"
+  },
+  {
+    "id": "sx-g2-s2-4230",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "20÷4"
+  },
+  {
+    "id": "sx-g2-s2-4230",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-12",
+    "order": 12,
+    "cap": "model",
+    "proof": null,
+    "expected": "30÷5"
+  },
+  {
+    "id": "sx-g2-s2-4241",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": null,
+    "expected": "9÷3"
+  },
+  {
+    "id": "sx-g2-s2-4241",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": null,
+    "expected": "16÷4"
+  },
+  {
+    "id": "sx-g2-s2-4242",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 20,
+      "b": 4
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4242",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 30,
+      "b": 5
+    },
+    "expected": "6"
+  },
+  {
+    "id": "sx-g2-s2-4243",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": null,
+    "expected": "红花的数量"
+  },
+  {
+    "id": "sx-g2-s2-4243",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "红花的数量",
+      "correctClaim": "红花的数量",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4244",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "6×5=30"
+  },
+  {
+    "id": "sx-g2-s2-4244",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "3×6=18"
+  },
+  {
+    "id": "sx-g2-s2-4245",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": null,
+    "expected": "3颗"
+  },
+  {
+    "id": "sx-g2-s2-4245",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": null,
+    "expected": "4颗"
+  },
+  {
+    "id": "sx-g2-s2-4246",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "不对，减法求的是相差数量"
+  },
+  {
+    "id": "sx-g2-s2-4246",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "不对，减法求的是相差数量"
+  },
+  {
+    "id": "sx-g2-s2-4247",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": null,
+    "expected": "每5个圈一组，数共有几组"
+  },
+  {
+    "id": "sx-g2-s2-4247",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": null,
+    "expected": "每6个圈一组，数共有几组"
+  },
+  {
+    "id": "sx-g2-s2-4248",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": null,
+    "expected": "大本子数量"
+  },
+  {
+    "id": "sx-g2-s2-4248",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "小本子数量",
+      "correctClaim": "大本子数量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4249",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 9,
+      "b": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4249",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 16,
+      "b": 4
+    },
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4250",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "倍数表示份数关系，相差数量要另作比较"
+  },
+  {
+    "id": "sx-g2-s2-4250",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-13",
+    "order": 13,
+    "cap": "check",
+    "proof": null,
+    "expected": "倍数表示份数关系，相差数量要另作比较"
+  },
+  {
+    "id": "sx-g2-s2-4261",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3"
+  },
+  {
+    "id": "sx-g2-s2-4261",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "4×4"
+  },
+  {
+    "id": "sx-g2-s2-4262",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 5
+    },
+    "expected": "20"
+  },
+  {
+    "id": "sx-g2-s2-4262",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 5,
+      "b": 6
+    },
+    "expected": "30"
+  },
+  {
+    "id": "sx-g2-s2-4263",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "小雨有3份，每份5张"
+  },
+  {
+    "id": "sx-g2-s2-4263",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "小雨有4份，每份6张"
+  },
+  {
+    "id": "sx-g2-s2-4264",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "用30÷6看是否等于5"
+  },
+  {
+    "id": "sx-g2-s2-4264",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "用18÷3看是否等于6"
+  },
+  {
+    "id": "sx-g2-s2-4265",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 3
+    },
+    "expected": "9"
+  },
+  {
+    "id": "sx-g2-s2-4265",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 4,
+      "b": 4
+    },
+    "expected": "16"
+  },
+  {
+    "id": "sx-g2-s2-4266",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "5表示有几份，不是再添5个"
+  },
+  {
+    "id": "sx-g2-s2-4266",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "6表示有几份，不是再添6个"
+  },
+  {
+    "id": "sx-g2-s2-4267",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "另一个数量的总数"
+  },
+  {
+    "id": "sx-g2-s2-4267",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "另一个数量的总数"
+  },
+  {
+    "id": "sx-g2-s2-4268",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 6,
+      "b": 5
+    },
+    "expected": "30"
+  },
+  {
+    "id": "sx-g2-s2-4268",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": 3,
+      "b": 6
+    },
+    "expected": "18"
+  },
+  {
+    "id": "sx-g2-s2-4269",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": null,
+    "expected": "一份数是多少、共有几份"
+  },
+  {
+    "id": "sx-g2-s2-4269",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "model",
+    "proof": {
+      "op": "claim",
+      "claim": "一份数是多少、共有几份",
+      "correctClaim": "一份数是多少、共有几份",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4270",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "按5个4合起来核对"
+  },
+  {
+    "id": "sx-g2-s2-4270",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-14",
+    "order": 14,
+    "cap": "check",
+    "proof": null,
+    "expected": "按6个5合起来核对"
+  },
+  {
+    "id": "sx-g2-s2-4281",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "一份的标准量"
+  },
+  {
+    "id": "sx-g2-s2-4281",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "一份的标准量"
+  },
+  {
+    "id": "sx-g2-s2-4282",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": null,
+    "expected": "20÷5"
+  },
+  {
+    "id": "sx-g2-s2-4282",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": null,
+    "expected": "30÷6"
+  },
+  {
+    "id": "sx-g2-s2-4283",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 15,
+      "b": 3
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4283",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 24,
+      "b": 4
+    },
+    "expected": "6"
+  },
+  {
+    "id": "sx-g2-s2-4284",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": null,
+    "expected": "6×5应等于30"
+  },
+  {
+    "id": "sx-g2-s2-4284",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": null,
+    "expected": "3×6应等于18"
+  },
+  {
+    "id": "sx-g2-s2-4285",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "平均分成3份"
+  },
+  {
+    "id": "sx-g2-s2-4285",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "平均分成4份"
+  },
+  {
+    "id": "sx-g2-s2-4286",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": null,
+    "expected": "把已有几份再次扩大，偏离所求一份"
+  },
+  {
+    "id": "sx-g2-s2-4286",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": null,
+    "expected": "把已有几份再次扩大，偏离所求一份"
+  },
+  {
+    "id": "sx-g2-s2-4287",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 15,
+      "b": 3
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4287",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "model",
+    "proof": {
+      "op": "÷",
+      "a": 24,
+      "b": 4
+    },
+    "expected": "6"
+  },
+  {
+    "id": "sx-g2-s2-4288",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "乙"
+  },
+  {
+    "id": "sx-g2-s2-4288",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "乙"
+  },
+  {
+    "id": "sx-g2-s2-4289",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "几倍的量和倍数"
+  },
+  {
+    "id": "sx-g2-s2-4289",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "unit",
+    "proof": null,
+    "expected": "几倍的量和倍数"
+  },
+  {
+    "id": "sx-g2-s2-4290",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": null,
+    "expected": "把一份重复倍数所示的次数，核对原总量"
+  },
+  {
+    "id": "sx-g2-s2-4290",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-15",
+    "order": 15,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "把倍数改成想要的数",
+      "correctClaim": "把一份重复倍数所示的次数，核对原总量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4301",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "乙有多少张"
+  },
+  {
+    "id": "sx-g2-s2-4301",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "乙有多少张"
+  },
+  {
+    "id": "sx-g2-s2-4302",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 4,
+        "b": 5
+      },
+      "b": 2
+    },
+    "expected": "22"
+  },
+  {
+    "id": "sx-g2-s2-4302",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 5,
+        "b": 6
+      },
+      "b": 2
+    },
+    "expected": "32"
+  },
+  {
+    "id": "sx-g2-s2-4303",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": null,
+    "expected": "乙的数量"
+  },
+  {
+    "id": "sx-g2-s2-4303",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": null,
+    "expected": "乙的数量"
+  },
+  {
+    "id": "sx-g2-s2-4304",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 6,
+        "b": 5
+      },
+      "b": 6
+    },
+    "expected": "36"
+  },
+  {
+    "id": "sx-g2-s2-4304",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "×",
+        "a": 3,
+        "b": 6
+      },
+      "b": 3
+    },
+    "expected": "21"
+  },
+  {
+    "id": "sx-g2-s2-4305",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "蓝花数量是第二问所需的已知条件"
+  },
+  {
+    "id": "sx-g2-s2-4305",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": {
+      "op": "claim",
+      "claim": "蓝花数量是第二问所需的已知条件",
+      "correctClaim": "蓝花数量是第二问所需的已知条件",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4306",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": null,
+    "expected": "先说明第一步求什么，再说明结果如何用于第二步"
+  },
+  {
+    "id": "sx-g2-s2-4306",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "只报最后一个数字",
+      "correctClaim": "先说明第一步求什么，再说明结果如何用于第二步",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4307",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "×",
+        "a": 5,
+        "b": 3
+      },
+      "b": 2
+    },
+    "expected": "30"
+  },
+  {
+    "id": "sx-g2-s2-4307",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "calculate",
+    "proof": {
+      "op": "×",
+      "a": {
+        "op": "×",
+        "a": 6,
+        "b": 4
+      },
+      "b": 2
+    },
+    "expected": "48"
+  },
+  {
+    "id": "sx-g2-s2-4308",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "30"
+  },
+  {
+    "id": "sx-g2-s2-4308",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "18"
+  },
+  {
+    "id": "sx-g2-s2-4309",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": null,
+    "expected": "清楚标出第一问结果在第二问中的位置"
+  },
+  {
+    "id": "sx-g2-s2-4309",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "清楚标出第一问结果在第二问中的位置",
+      "correctClaim": "清楚标出第一问结果在第二问中的位置",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4310",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": null,
+    "expected": "不可靠，还需回查第一问"
+  },
+  {
+    "id": "sx-g2-s2-4310",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-16",
+    "order": 16,
+    "cap": "dependency",
+    "proof": {
+      "op": "claim",
+      "claim": "可靠，最后一步对就行",
+      "correctClaim": "不可靠，还需回查第一问",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4321",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "一共有多少颗"
+  },
+  {
+    "id": "sx-g2-s2-4321",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "一共有多少颗"
+  },
+  {
+    "id": "sx-g2-s2-4322",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "平均分成几袋"
+  },
+  {
+    "id": "sx-g2-s2-4322",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "平均分成几袋"
+  },
+  {
+    "id": "sx-g2-s2-4323",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "蓝珠有多少颗"
+  },
+  {
+    "id": "sx-g2-s2-4323",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "蓝珠有多少颗"
+  },
+  {
+    "id": "sx-g2-s2-4324",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "这些笔共多少钱"
+  },
+  {
+    "id": "sx-g2-s2-4324",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "这些笔共多少钱"
+  },
+  {
+    "id": "sx-g2-s2-4325",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "乙有多少个"
+  },
+  {
+    "id": "sx-g2-s2-4325",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "乙有多少个"
+  },
+  {
+    "id": "sx-g2-s2-4326",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "不需要，已有数量条件足够"
+  },
+  {
+    "id": "sx-g2-s2-4326",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "不需要，已有数量条件足够"
+  },
+  {
+    "id": "sx-g2-s2-4327",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "不够，需要明确的份数或其他等价数量关系"
+  },
+  {
+    "id": "sx-g2-s2-4327",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": {
+      "op": "claim",
+      "claim": "不够，需要明确的份数或其他等价数量关系",
+      "correctClaim": "不够，需要明确的份数或其他等价数量关系",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4328",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "乙的数量是甲的几倍"
+  },
+  {
+    "id": "sx-g2-s2-4328",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "question",
+    "proof": null,
+    "expected": "乙的数量是甲的几倍"
+  },
+  {
+    "id": "sx-g2-s2-4329",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": null,
+    "expected": "检查条件与问题是否相关，且数量关系不矛盾"
+  },
+  {
+    "id": "sx-g2-s2-4329",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "check",
+    "proof": {
+      "op": "claim",
+      "claim": "检查条件与问题是否相关，且数量关系不矛盾",
+      "correctClaim": "检查条件与问题是否相关，且数量关系不矛盾",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4330",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "乙有多少个"
+  },
+  {
+    "id": "sx-g2-s2-4330",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-17",
+    "order": 17,
+    "cap": "condition",
+    "proof": null,
+    "expected": "乙有多少个"
+  },
+  {
+    "id": "sx-g2-s2-4341",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": null,
+    "expected": "求倍数、求几倍的量、求一份量"
+  },
+  {
+    "id": "sx-g2-s2-4341",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "求倍数、求几倍的量、求一份量",
+      "correctClaim": "求倍数、求几倍的量、求一份量",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4342",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "9÷3"
+  },
+  {
+    "id": "sx-g2-s2-4342",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "16÷4"
+  },
+  {
+    "id": "sx-g2-s2-4343",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "3×3"
+  },
+  {
+    "id": "sx-g2-s2-4343",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "4×4"
+  },
+  {
+    "id": "sx-g2-s2-4344",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "20÷5"
+  },
+  {
+    "id": "sx-g2-s2-4344",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "model",
+    "proof": null,
+    "expected": "30÷6"
+  },
+  {
+    "id": "sx-g2-s2-4345",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "不同，前者相差关系，后者相同份数关系"
+  },
+  {
+    "id": "sx-g2-s2-4345",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "不同，前者相差关系，后者相同份数关系"
+  },
+  {
+    "id": "sx-g2-s2-4346",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": null,
+    "expected": "4×5=20，20÷4=5，20÷5=4"
+  },
+  {
+    "id": "sx-g2-s2-4346",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": null,
+    "expected": "5×6=30，30÷5=6，30÷6=5"
+  },
+  {
+    "id": "sx-g2-s2-4347",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "用30÷6看是否等于5"
+  },
+  {
+    "id": "sx-g2-s2-4347",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "用18÷3看是否等于6"
+  },
+  {
+    "id": "sx-g2-s2-4348",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": null,
+    "expected": "同一个标准量"
+  },
+  {
+    "id": "sx-g2-s2-4348",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "每段可以随意表示不同数量",
+      "correctClaim": "同一个标准量",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4349",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "把已有几份再次扩大，偏离所求一份"
+  },
+  {
+    "id": "sx-g2-s2-4349",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "check",
+    "proof": null,
+    "expected": "把已有几份再次扩大，偏离所求一份"
+  },
+  {
+    "id": "sx-g2-s2-4350",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": null,
+    "expected": "已知与所求的数量关系"
+  },
+  {
+    "id": "sx-g2-s2-4350",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-18",
+    "order": 18,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "题目里出现哪种物品",
+      "correctClaim": "已知与所求的数量关系",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4361",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "+",
+        "a": 300,
+        "b": 20
+      },
+      "b": 4
+    },
+    "expected": "324"
+  },
+  {
+    "id": "sx-g2-s2-4361",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": {
+      "op": "+",
+      "a": {
+        "op": "+",
+        "a": 400,
+        "b": 20
+      },
+      "b": 5
+    },
+    "expected": "425"
+  },
+  {
+    "id": "sx-g2-s2-4362",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": null,
+    "expected": "3个百"
+  },
+  {
+    "id": "sx-g2-s2-4362",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": null,
+    "expected": "4个百"
+  },
+  {
+    "id": "sx-g2-s2-4363",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 344
+    },
+    "expected": "三百四十四"
+  },
+  {
+    "id": "sx-g2-s2-4363",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 445
+    },
+    "expected": "四百四十五"
+  },
+  {
+    "id": "sx-g2-s2-4364",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三百五十四"
+    },
+    "expected": "354"
+  },
+  {
+    "id": "sx-g2-s2-4364",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "四百五十五"
+    },
+    "expected": "455"
+  },
+  {
+    "id": "sx-g2-s2-4365",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 324,
+      "b": 1
+    },
+    "expected": "325"
+  },
+  {
+    "id": "sx-g2-s2-4365",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 425,
+      "b": 1
+    },
+    "expected": "426"
+  },
+  {
+    "id": "sx-g2-s2-4366",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 320,
+      "b": 10
+    },
+    "expected": "330"
+  },
+  {
+    "id": "sx-g2-s2-4366",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 420,
+      "b": 10
+    },
+    "expected": "430"
+  },
+  {
+    "id": "sx-g2-s2-4367",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": null,
+    "expected": "先十根一捆，再十捆一大捆"
+  },
+  {
+    "id": "sx-g2-s2-4367",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "claim",
+      "claim": "先十根一捆，再十捆一大捆",
+      "correctClaim": "先十根一捆，再十捆一大捆",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4368",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": {
+      "op": "constant",
+      "value": 4
+    },
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4368",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "compose",
+    "proof": {
+      "op": "constant",
+      "value": 5
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4369",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "constant",
+      "value": 304
+    },
+    "expected": "304"
+  },
+  {
+    "id": "sx-g2-s2-4369",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "readwrite",
+    "proof": {
+      "op": "constant",
+      "value": 405
+    },
+    "expected": "405"
+  },
+  {
+    "id": "sx-g2-s2-4370",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 300,
+      "b": 100
+    },
+    "expected": "400"
+  },
+  {
+    "id": "sx-g2-s2-4370",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-19",
+    "order": 19,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 400,
+      "b": 100
+    },
+    "expected": "500"
+  },
+  {
+    "id": "sx-g2-s2-4381",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": {
+      "op": "×",
+      "a": 10,
+      "b": 100
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4381",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": {
+      "op": "claim",
+      "claim": "1000",
+      "correctClaim": "1000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4382",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 999,
+      "b": 1
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4382",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "claim",
+      "claim": "1001",
+      "correctClaim": "1000",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4383",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": null,
+    "expected": "1个千"
+  },
+  {
+    "id": "sx-g2-s2-4383",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "1个千",
+      "correctClaim": "1个千",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4384",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": null,
+    "expected": "百位、十位、个位上都没有剩余的单位"
+  },
+  {
+    "id": "sx-g2-s2-4384",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "这个数没有数量",
+      "correctClaim": "百位、十位、个位上都没有剩余的单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4385",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 900,
+      "b": 100
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4385",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "claim",
+      "claim": "1000",
+      "correctClaim": "1000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4386",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": {
+      "op": "writeChinese",
+      "text": "一千"
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4386",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": {
+      "op": "claim",
+      "claim": "100",
+      "correctClaim": "1000",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4387",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 990,
+      "b": 10
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4387",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "claim",
+      "claim": "1000",
+      "correctClaim": "1000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4388",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": null,
+    "expected": "百位换成0颗，千位增加1颗"
+  },
+  {
+    "id": "sx-g2-s2-4388",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "个位增加1颗，百位不变",
+      "correctClaim": "百位换成0颗，千位增加1颗",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4389",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": null,
+    "expected": "同样多"
+  },
+  {
+    "id": "sx-g2-s2-4389",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "thousand",
+    "proof": {
+      "op": "claim",
+      "claim": "同样多",
+      "correctClaim": "同样多",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4390",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "-",
+      "a": 1000,
+      "b": 1
+    },
+    "expected": "999"
+  },
+  {
+    "id": "sx-g2-s2-4390",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-20",
+    "order": 20,
+    "cap": "count",
+    "proof": {
+      "op": "claim",
+      "claim": "1000",
+      "correctClaim": "999",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4401",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": {
+      "op": "constant",
+      "value": 2324
+    },
+    "expected": "2324"
+  },
+  {
+    "id": "sx-g2-s2-4401",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": {
+      "op": "constant",
+      "value": 3325
+    },
+    "expected": "3325"
+  },
+  {
+    "id": "sx-g2-s2-4402",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": null,
+    "expected": "2个千"
+  },
+  {
+    "id": "sx-g2-s2-4402",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": null,
+    "expected": "3个千"
+  },
+  {
+    "id": "sx-g2-s2-4403",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 2544
+    },
+    "expected": "二千五百四十四"
+  },
+  {
+    "id": "sx-g2-s2-4403",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 3545
+    },
+    "expected": "三千五百四十五"
+  },
+  {
+    "id": "sx-g2-s2-4404",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "二千三百五十四"
+    },
+    "expected": "2354"
+  },
+  {
+    "id": "sx-g2-s2-4404",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三千三百五十五"
+    },
+    "expected": "3355"
+  },
+  {
+    "id": "sx-g2-s2-4405",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 2424,
+      "b": 1
+    },
+    "expected": "2425"
+  },
+  {
+    "id": "sx-g2-s2-4405",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 3425,
+      "b": 1
+    },
+    "expected": "3426"
+  },
+  {
+    "id": "sx-g2-s2-4406",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 2534,
+      "b": 100
+    },
+    "expected": "2634"
+  },
+  {
+    "id": "sx-g2-s2-4406",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 3535,
+      "b": 100
+    },
+    "expected": "3635"
+  },
+  {
+    "id": "sx-g2-s2-4407",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": null,
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4407",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "compose",
+    "proof": null,
+    "expected": "4"
+  },
+  {
+    "id": "sx-g2-s2-4408",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "constant",
+      "value": 2454
+    },
+    "expected": "2454"
+  },
+  {
+    "id": "sx-g2-s2-4408",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "readwrite",
+    "proof": {
+      "op": "constant",
+      "value": 3455
+    },
+    "expected": "3455"
+  },
+  {
+    "id": "sx-g2-s2-4409",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 2590,
+      "b": 10
+    },
+    "expected": "2600"
+  },
+  {
+    "id": "sx-g2-s2-4409",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "+",
+      "a": 3590,
+      "b": 10
+    },
+    "expected": "3600"
+  },
+  {
+    "id": "sx-g2-s2-4410",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "-",
+      "a": 2334,
+      "b": 1
+    },
+    "expected": "2333"
+  },
+  {
+    "id": "sx-g2-s2-4410",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-21",
+    "order": 21,
+    "cap": "count",
+    "proof": {
+      "op": "-",
+      "a": 3335,
+      "b": 1
+    },
+    "expected": "3334"
+  },
+  {
+    "id": "sx-g2-s2-4421",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": null,
+    "expected": "梁"
+  },
+  {
+    "id": "sx-g2-s2-4421",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": {
+      "op": "claim",
+      "claim": "梁",
+      "correctClaim": "梁",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4422",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": null,
+    "expected": "十位"
+  },
+  {
+    "id": "sx-g2-s2-4422",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": {
+      "op": "claim",
+      "claim": "百位",
+      "correctClaim": "十位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4423",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": {
+      "op": "+",
+      "a": 5,
+      "b": 0
+    },
+    "expected": "5"
+  },
+  {
+    "id": "sx-g2-s2-4423",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": {
+      "op": "+",
+      "a": 5,
+      "b": 1
+    },
+    "expected": "6"
+  },
+  {
+    "id": "sx-g2-s2-4424",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": null,
+    "expected": "1颗上珠和4颗下珠"
+  },
+  {
+    "id": "sx-g2-s2-4424",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": {
+      "op": "claim",
+      "claim": "只有4颗下珠",
+      "correctClaim": "1颗上珠和4颗下珠",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4425",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": null,
+    "expected": "这一数位表示0，仍保留它的位置"
+  },
+  {
+    "id": "sx-g2-s2-4425",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "这一数位表示0，仍保留它的位置",
+      "correctClaim": "这一数位表示0，仍保留它的位置",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4426",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": {
+      "op": "constant",
+      "value": 2054
+    },
+    "expected": "2054"
+  },
+  {
+    "id": "sx-g2-s2-4426",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": {
+      "op": "constant",
+      "value": 3065
+    },
+    "expected": "3065"
+  },
+  {
+    "id": "sx-g2-s2-4427",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": null,
+    "expected": "看哪些珠子靠梁，并考虑所在数位"
+  },
+  {
+    "id": "sx-g2-s2-4427",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "structure",
+    "proof": {
+      "op": "claim",
+      "claim": "看哪些珠子靠梁，并考虑所在数位",
+      "correctClaim": "看哪些珠子靠梁，并考虑所在数位",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4428",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": {
+      "op": "constant",
+      "value": 3
+    },
+    "expected": "3"
+  },
+  {
+    "id": "sx-g2-s2-4428",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "bead",
+    "proof": {
+      "op": "claim",
+      "claim": "4",
+      "correctClaim": "3",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4429",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": null,
+    "expected": "不一样，十位表示10，个位表示1"
+  },
+  {
+    "id": "sx-g2-s2-4429",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "不一样，十位表示10，个位表示1",
+      "correctClaim": "不一样，十位表示10，个位表示1",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4430",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": null,
+    "expected": "50"
+  },
+  {
+    "id": "sx-g2-s2-4430",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-22",
+    "order": 22,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "5",
+      "correctClaim": "50",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4441",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "×",
+      "a": 10,
+      "b": 1000
+    },
+    "expected": "10000"
+  },
+  {
+    "id": "sx-g2-s2-4441",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "claim",
+      "claim": "10000",
+      "correctClaim": "10000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4442",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "个、十、百、千、万"
+  },
+  {
+    "id": "sx-g2-s2-4442",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": {
+      "op": "claim",
+      "claim": "万、千、百、十、个",
+      "correctClaim": "个、十、百、千、万",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4443",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "×",
+      "a": 100,
+      "b": 100
+    },
+    "expected": "10000"
+  },
+  {
+    "id": "sx-g2-s2-4443",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "claim",
+      "claim": "10000",
+      "correctClaim": "10000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4444",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": null,
+    "expected": "万位"
+  },
+  {
+    "id": "sx-g2-s2-4444",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "千位",
+      "correctClaim": "万位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4445",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "万位"
+  },
+  {
+    "id": "sx-g2-s2-4445",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": {
+      "op": "claim",
+      "claim": "万位",
+      "correctClaim": "万位",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4446",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": null,
+    "expected": "个、十、百、千逐位满十，形成1个万"
+  },
+  {
+    "id": "sx-g2-s2-4446",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "claim",
+      "claim": "因为数字9不能再写",
+      "correctClaim": "个、十、百、千逐位满十，形成1个万",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4447",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": null,
+    "expected": "百"
+  },
+  {
+    "id": "sx-g2-s2-4447",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "百",
+      "correctClaim": "百",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4448",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": null,
+    "expected": "万位"
+  },
+  {
+    "id": "sx-g2-s2-4448",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "sequence",
+    "proof": {
+      "op": "claim",
+      "claim": "个位",
+      "correctClaim": "万位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4449",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "÷",
+      "a": 10000,
+      "b": 1000
+    },
+    "expected": "10"
+  },
+  {
+    "id": "sx-g2-s2-4449",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "tenThousand",
+    "proof": {
+      "op": "claim",
+      "claim": "10",
+      "correctClaim": "10",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4450",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": null,
+    "expected": "4000和400"
+  },
+  {
+    "id": "sx-g2-s2-4450",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-23",
+    "order": 23,
+    "cap": "place",
+    "proof": {
+      "op": "claim",
+      "claim": "400和40",
+      "correctClaim": "4000和400",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4461",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": {
+      "op": "readChinese",
+      "value": 2324
+    },
+    "expected": "二千三百二十四"
+  },
+  {
+    "id": "sx-g2-s2-4461",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": {
+      "op": "readChinese",
+      "value": 3325
+    },
+    "expected": "三千三百二十五"
+  },
+  {
+    "id": "sx-g2-s2-4462",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 2004
+    },
+    "expected": "二千零四"
+  },
+  {
+    "id": "sx-g2-s2-4462",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 3005
+    },
+    "expected": "三千零五"
+  },
+  {
+    "id": "sx-g2-s2-4463",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "百位与个位之间缺少十，需要表示空位"
+  },
+  {
+    "id": "sx-g2-s2-4463",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "百位与个位之间缺少十，需要表示空位"
+  },
+  {
+    "id": "sx-g2-s2-4464",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 2200
+    },
+    "expected": "二千二百"
+  },
+  {
+    "id": "sx-g2-s2-4464",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 3200
+    },
+    "expected": "三千二百"
+  },
+  {
+    "id": "sx-g2-s2-4465",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": null,
+    "expected": "千位"
+  },
+  {
+    "id": "sx-g2-s2-4465",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": null,
+    "expected": "千位"
+  },
+  {
+    "id": "sx-g2-s2-4466",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "末尾的0占位，但读数时不读出来"
+  },
+  {
+    "id": "sx-g2-s2-4466",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "末尾的0占位，但读数时不读出来"
+  },
+  {
+    "id": "sx-g2-s2-4467",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 2004
+    },
+    "expected": "二千零四"
+  },
+  {
+    "id": "sx-g2-s2-4467",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "zero",
+    "proof": {
+      "op": "readChinese",
+      "value": 3005
+    },
+    "expected": "三千零五"
+  },
+  {
+    "id": "sx-g2-s2-4468",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "逐位比较原数各位数字与读法中的计数单位"
+  },
+  {
+    "id": "sx-g2-s2-4468",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "逐位比较原数各位数字与读法中的计数单位"
+  },
+  {
+    "id": "sx-g2-s2-4469",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": {
+      "op": "readChinese",
+      "value": 2020
+    },
+    "expected": "二千零二十"
+  },
+  {
+    "id": "sx-g2-s2-4469",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "read",
+    "proof": {
+      "op": "readChinese",
+      "value": 3020
+    },
+    "expected": "三千零二十"
+  },
+  {
+    "id": "sx-g2-s2-4470",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": null,
+    "expected": "从高位读起，中间连续0读一个零，末尾0不读"
+  },
+  {
+    "id": "sx-g2-s2-4470",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-24",
+    "order": 24,
+    "cap": "explain",
+    "proof": {
+      "op": "claim",
+      "claim": "从个位开始读",
+      "correctClaim": "从高位读起，中间连续0读一个零，末尾0不读",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4481",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "writeChinese",
+      "text": "二千三百二十四"
+    },
+    "expected": "2324"
+  },
+  {
+    "id": "sx-g2-s2-4481",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三千三百二十五"
+    },
+    "expected": "3325"
+  },
+  {
+    "id": "sx-g2-s2-4482",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": null,
+    "expected": "百位和十位都用0占位"
+  },
+  {
+    "id": "sx-g2-s2-4482",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": null,
+    "expected": "百位和十位都用0占位"
+  },
+  {
+    "id": "sx-g2-s2-4483",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": {
+      "op": "writeChinese",
+      "text": "二千二百零四"
+    },
+    "expected": "2204"
+  },
+  {
+    "id": "sx-g2-s2-4483",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三千二百零五"
+    },
+    "expected": "3205"
+  },
+  {
+    "id": "sx-g2-s2-4484",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "读回所写数，发现千与百的数位没有保留"
+  },
+  {
+    "id": "sx-g2-s2-4484",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "读回所写数，发现千与百的数位没有保留"
+  },
+  {
+    "id": "sx-g2-s2-4485",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "writeChinese",
+      "text": "二千零二十"
+    },
+    "expected": "2020"
+  },
+  {
+    "id": "sx-g2-s2-4485",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三千零二十"
+    },
+    "expected": "3020"
+  },
+  {
+    "id": "sx-g2-s2-4486",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": null,
+    "expected": "3个"
+  },
+  {
+    "id": "sx-g2-s2-4486",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": null,
+    "expected": "3个"
+  },
+  {
+    "id": "sx-g2-s2-4487",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "按数位读回，并核对各位组成"
+  },
+  {
+    "id": "sx-g2-s2-4487",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "按数位读回，并核对各位组成"
+  },
+  {
+    "id": "sx-g2-s2-4488",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "constant",
+      "value": 2504
+    },
+    "expected": "2504"
+  },
+  {
+    "id": "sx-g2-s2-4488",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "write",
+    "proof": {
+      "op": "constant",
+      "value": 3505
+    },
+    "expected": "3505"
+  },
+  {
+    "id": "sx-g2-s2-4489",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": null,
+    "expected": "不是，要按每个数位是否空缺来写"
+  },
+  {
+    "id": "sx-g2-s2-4489",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "zero",
+    "proof": {
+      "op": "claim",
+      "claim": "不是，要按每个数位是否空缺来写",
+      "correctClaim": "不是，要按每个数位是否空缺来写",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4490",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "原读法与千百十个各位的组成"
+  },
+  {
+    "id": "sx-g2-s2-4490",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-25",
+    "order": 25,
+    "cap": "check",
+    "proof": null,
+    "expected": "原读法与千百十个各位的组成"
+  },
+  {
+    "id": "sx-g2-s2-4501",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": {
+      "op": "larger",
+      "a": 2324,
+      "b": 324
+    },
+    "expected": "2324"
+  },
+  {
+    "id": "sx-g2-s2-4501",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": {
+      "op": "larger",
+      "a": 3325,
+      "b": 425
+    },
+    "expected": "3325"
+  },
+  {
+    "id": "sx-g2-s2-4502",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "千位"
+  },
+  {
+    "id": "sx-g2-s2-4502",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "千位"
+  },
+  {
+    "id": "sx-g2-s2-4503",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "百位"
+  },
+  {
+    "id": "sx-g2-s2-4503",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "百位"
+  },
+  {
+    "id": "sx-g2-s2-4504",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "sort",
+      "values": [
+        2374,
+        2354,
+        2364
+      ],
+      "ascending": true
+    },
+    "expected": "2354、2364、2374"
+  },
+  {
+    "id": "sx-g2-s2-4504",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "sort",
+      "values": [
+        3375,
+        3355,
+        3365
+      ],
+      "ascending": true
+    },
+    "expected": "3355、3365、3375"
+  },
+  {
+    "id": "sx-g2-s2-4505",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": null,
+    "expected": "位数"
+  },
+  {
+    "id": "sx-g2-s2-4505",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": {
+      "op": "claim",
+      "claim": "位数",
+      "correctClaim": "位数",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4506",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": null,
+    "expected": "没有先比较位数"
+  },
+  {
+    "id": "sx-g2-s2-4506",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "digits",
+    "proof": null,
+    "expected": "没有先比较位数"
+  },
+  {
+    "id": "sx-g2-s2-4507",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "比较个位"
+  },
+  {
+    "id": "sx-g2-s2-4507",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "比较个位"
+  },
+  {
+    "id": "sx-g2-s2-4508",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "min",
+      "values": [
+        2454,
+        2554,
+        2354
+      ],
+      "unit": "元"
+    },
+    "expected": "2354元"
+  },
+  {
+    "id": "sx-g2-s2-4508",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "min",
+      "values": [
+        3455,
+        3555,
+        3355
+      ],
+      "unit": "元"
+    },
+    "expected": "3355元"
+  },
+  {
+    "id": "sx-g2-s2-4509",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "sort",
+      "values": [
+        2524,
+        2534,
+        2514
+      ],
+      "ascending": false
+    },
+    "expected": "2534、2524、2514"
+  },
+  {
+    "id": "sx-g2-s2-4509",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "order",
+    "proof": {
+      "op": "sort",
+      "values": [
+        3525,
+        3535,
+        3515
+      ],
+      "ascending": false
+    },
+    "expected": "3535、3525、3515"
+  },
+  {
+    "id": "sx-g2-s2-4510",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": null,
+    "expected": "较高数位首先决定数量的较大部分"
+  },
+  {
+    "id": "sx-g2-s2-4510",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-26",
+    "order": 26,
+    "cap": "compare",
+    "proof": {
+      "op": "claim",
+      "claim": "个位永远最重要",
+      "correctClaim": "较高数位首先决定数量的较大部分",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4521",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": 2000,
+      "b": 3000
+    },
+    "expected": "5000"
+  },
+  {
+    "id": "sx-g2-s2-4521",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": 3000,
+      "b": 3000
+    },
+    "expected": "6000"
+  },
+  {
+    "id": "sx-g2-s2-4522",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "-",
+      "a": 600,
+      "b": 300
+    },
+    "expected": "300"
+  },
+  {
+    "id": "sx-g2-s2-4522",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "-",
+      "a": 900,
+      "b": 500
+    },
+    "expected": "400"
+  },
+  {
+    "id": "sx-g2-s2-4523",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "4个十加4个十"
+  },
+  {
+    "id": "sx-g2-s2-4523",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "5个十加2个十"
+  },
+  {
+    "id": "sx-g2-s2-4524",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 500,
+      "b": 500
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4524",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 600,
+      "b": 300
+    },
+    "expected": "900"
+  },
+  {
+    "id": "sx-g2-s2-4525",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": 60,
+      "b": 20
+    },
+    "expected": "80"
+  },
+  {
+    "id": "sx-g2-s2-4525",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "calculate",
+    "proof": {
+      "op": "+",
+      "a": 20,
+      "b": 40
+    },
+    "expected": "60"
+  },
+  {
+    "id": "sx-g2-s2-4526",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "结果是几个百，要写出相应的数量"
+  },
+  {
+    "id": "sx-g2-s2-4526",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "结果是几个百，要写出相应的数量"
+  },
+  {
+    "id": "sx-g2-s2-4527",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "-",
+      "a": 7000,
+      "b": 2000
+    },
+    "expected": "5000"
+  },
+  {
+    "id": "sx-g2-s2-4527",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "-",
+      "a": 7000,
+      "b": 3000
+    },
+    "expected": "4000"
+  },
+  {
+    "id": "sx-g2-s2-4528",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "百"
+  },
+  {
+    "id": "sx-g2-s2-4528",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "百"
+  },
+  {
+    "id": "sx-g2-s2-4529",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 50,
+      "b": 20
+    },
+    "expected": "70"
+  },
+  {
+    "id": "sx-g2-s2-4529",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 60,
+      "b": 40
+    },
+    "expected": "100"
+  },
+  {
+    "id": "sx-g2-s2-4530",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": null,
+    "expected": "先算单位个数，再把结果读回原来的单位"
+  },
+  {
+    "id": "sx-g2-s2-4530",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-27",
+    "order": 27,
+    "cap": "unit",
+    "proof": {
+      "op": "claim",
+      "claim": "只看答案是否以0结尾",
+      "correctClaim": "先算单位个数，再把结果读回原来的单位",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4541",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": null,
+    "expected": "计数单位、数位顺序、数的组成、读写与比较"
+  },
+  {
+    "id": "sx-g2-s2-4541",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "计数单位、数位顺序、数的组成、读写与比较",
+      "correctClaim": "计数单位、数位顺序、数的组成、读写与比较",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4542",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 2004
+    },
+    "expected": "二千零四"
+  },
+  {
+    "id": "sx-g2-s2-4542",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": {
+      "op": "readChinese",
+      "value": 3005
+    },
+    "expected": "三千零五"
+  },
+  {
+    "id": "sx-g2-s2-4543",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "二千零二十"
+    },
+    "expected": "2020"
+  },
+  {
+    "id": "sx-g2-s2-4543",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": {
+      "op": "writeChinese",
+      "text": "三千零二十"
+    },
+    "expected": "3020"
+  },
+  {
+    "id": "sx-g2-s2-4544",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "min",
+      "values": [
+        2454,
+        2554,
+        2354
+      ],
+      "unit": "元"
+    },
+    "expected": "2354元"
+  },
+  {
+    "id": "sx-g2-s2-4544",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "min",
+      "values": [
+        3455,
+        3555,
+        3355
+      ],
+      "unit": "元"
+    },
+    "expected": "3355元"
+  },
+  {
+    "id": "sx-g2-s2-4545",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": null,
+    "expected": "逐位对照相同的计数单位及个数"
+  },
+  {
+    "id": "sx-g2-s2-4545",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "逐位对照相同的计数单位及个数",
+      "correctClaim": "逐位对照相同的计数单位及个数",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4546",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 500,
+      "b": 500
+    },
+    "expected": "1000"
+  },
+  {
+    "id": "sx-g2-s2-4546",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 600,
+      "b": 300
+    },
+    "expected": "900"
+  },
+  {
+    "id": "sx-g2-s2-4547",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "+",
+      "a": 9999,
+      "b": 1
+    },
+    "expected": "10000"
+  },
+  {
+    "id": "sx-g2-s2-4547",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "apply",
+    "proof": {
+      "op": "claim",
+      "claim": "10000",
+      "correctClaim": "10000",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4548",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": null,
+    "expected": "不是，要按每个数位是否空缺来写"
+  },
+  {
+    "id": "sx-g2-s2-4548",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "readwrite",
+    "proof": {
+      "op": "claim",
+      "claim": "是，读一个零永远写一个0",
+      "correctClaim": "不是，要按每个数位是否空缺来写",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4549",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": null,
+    "expected": "数字的意义由数位和计数单位共同决定"
+  },
+  {
+    "id": "sx-g2-s2-4549",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "数字的意义由数位和计数单位共同决定",
+      "correctClaim": "数字的意义由数位和计数单位共同决定",
+      "isCorrect": true
+    },
+    "expected": "符合题意"
+  },
+  {
+    "id": "sx-g2-s2-4550",
+    "part": "main",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": null,
+    "expected": "用同一个数说明组成、读写、比较与按单位数数"
+  },
+  {
+    "id": "sx-g2-s2-4550",
+    "part": "variant",
+    "courseId": "math-g2-s2-lesson-28",
+    "order": 28,
+    "cap": "organize",
+    "proof": {
+      "op": "claim",
+      "claim": "只背书页的编号",
+      "correctClaim": "用同一个数说明组成、读写、比较与按单位数数",
+      "isCorrect": false
+    },
+    "expected": "不符合题意"
+  }
+]

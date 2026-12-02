@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 局域网 HTTP 服务要用（手机连电视改设置） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- 不要声明 ACCESS_WIFI_STATE：有些电视只接网线，声明了 WIFI 权限反而会被商店/桌面判定为「只支持 Wi-Fi」。
+         我们只是枚举网卡拿 IP，不需要任何 Wi-Fi 权限。 -->
+
+    <!-- 常驻计时 + 全屏遮罩 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 厂商后台许可由同签名、无网络的单用途兼容组件维护。 -->
+    <uses-permission android:name="com.kids.quizgate.permission.MANAGE_BOX_POLICY" />
+    <!-- 全屏通知：用系统自己把答题页弹出来，绕开「后台不能启动 Activity」的限制 -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- 电池优化白名单：这台国产电视的后台清理就是「省电优化」在管。
+         不加进白名单，应用退到后台一会儿就被清掉——
+         而「被清掉」= force-stop，会连看门狗的闹钟一起取消，
+         于是闸门服务再也起不来（真机上实测过好几轮）。
+         有了这个权限，首页的「电池优化」按钮能直接弹系统的同意框。 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- 电视桌面用 banner 当封面；手机/平板上这个属性会被忽略 -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <!--
+      包可见性：Android 11 起，想列出电视上所有「能启动的应用」
+      （家长要在里面挑一个当「看片 App」）必须先声明这个。
+      有了它就不需要 QUERY_ALL_PACKAGES 那种敏感权限。
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/adventure_banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/adventure_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <!-- 启动器页面：看状态、开权限、显示手机要访问的地址 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <!-- 不锁方向：电视屏本来就是横的，锁了反而在某些机器上被信箱化 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Android TV 桌面只认这一类。没有它，很多电视的桌面根本不显示这个应用。 -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".SetupActivity" android:exported="false" />
+        <activity android:name=".ChildHubActivity" android:exported="false" />
+        <activity android:name=".MaintenanceActivity" android:exported="false" />
+        <activity android:name=".VoiceInputActivity" android:exported="false" android:excludeFromRecents="true" />
+        <activity android:name=".LearningVideoActivity" android:exported="false" android:excludeFromRecents="true" />
+        <activity android:name=".OfficialLessonsActivity" android:exported="false" android:excludeFromRecents="true" />
+
+        <!-- 屏保路：把我们注册成系统「屏幕保护程序」。
+             家长在电视「设置 → 显示 → 屏幕保护程序」里选我们，
+             电视空闲时显示我们的答题页——这条路不需要任何权限。 -->
+        <service
+            android:name=".QuizDreamService"
+            android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dreams.DreamService"
+                android:resource="@xml/dream_info" />
+        </service>
+
+        <!-- 备用弹层：电视不给悬浮窗权限时，用全屏 Activity 代替（见 GateActivity 的说明）。
+             不进最近任务列表——孩子不该在最近任务里看到这个答题页。 -->
+        <activity
+            android:name=".GateActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/GateTheme" />
+
+        <!-- 开机自启：电视一开机就把闸门拉起来。
+             孩子不能靠「重启电视」绕过闸门——重启完第一件事就是出题。
+             另外还接「屏幕亮起 / 解锁」：很多智能电视的「关机」其实是待机，
+             唤醒时系统不重启、不发开机广播，服务早被杀了，得在这儿拉回来。 -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <!-- 有些电视（尤其是国产 ROM）只发 LOCKED_BOOT_COMPLETED，
+                     或者在用户「解锁之前」就已经发完了 —— 多接一个，多一分机会。 -->
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+            </intent-filter>
+            <!-- 刚更新完 App：顺手把闸门拉起来。
+                 不然每次升级之后都要家长手动点一次「启动闸门」，
+                 而那一步一忘，电视开机后就没人管了。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 看门狗：闸门服务被系统杀掉后，用系统闹钟把它拉回来。
+             显式广播（闹钟带组件名），所以 exported=false 也能收到，
+             也不用申请「后台启动」之类的额外权限。 -->
+        <receiver
+            android:name=".WatchdogReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver android:name=".PolicyBootReceiver" android:exported="true"
+            android:directBootAware="true"
+            android:permission="com.kids.quizgate.permission.MANAGE_BOX_POLICY" />
+
+        <!-- 常驻服务：跑「脑子」计时 + 局域网 HTTP 服务 + 拉起全屏遮罩 -->
+        <service
+            android:name=".GateService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse|mediaProjection">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="屏幕时间闸门需要持续计时并在看片时弹出全屏答题遮罩" />
+        </service>
+
+        <!-- 无障碍服务：可选。用来识别当前前台 App（白名单、只在视频 App 计时）。
+             没开启也不影响主流程，只是「什么算看电视」只能按最保守的方式算。 -->
+        <service
+            android:name=".WatchAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+    </application>
+</manifest>

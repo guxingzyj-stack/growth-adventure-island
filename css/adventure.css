@@ -1,0 +1,46 @@
+/* 真实题目及焦点保留为动态控件；插画只作为装饰背景。 */
+body.gatebody{background:#f9f1dd url('../assets/adventure/journal-bg.webp') center/cover no-repeat;color:#102b48}
+body.gatebody .gate{padding:0;background:transparent}
+body.gatebody .gate-inner{box-sizing:border-box;width:100%;max-width:none;height:100vh;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:5vh 7vw 4vh;display:flex;flex-direction:column}
+body.gatebody .gate-head{flex:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:2vh;color:#102b48;font-weight:700;font-size:2vw}
+body.gatebody .gate-prog{color:#102b48;font-size:2.4vw;white-space:normal}
+body.gatebody .gate-meta{max-width:50%;font-size:1.5vw;text-align:right;line-height:1.4}
+body.gatebody .gate-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 1vw 1vh}
+body.gatebody .gate-stem{font-size:3vw;line-height:1.5;margin:1vh 0 2.5vh;color:#102b48;white-space:pre-wrap;overflow-wrap:break-word}
+body.gatebody .gate-opts{display:block}
+body.gatebody .gopt{box-sizing:border-box;width:100%;display:flex;align-items:center;text-align:left;font-size:2.5vw;min-height:8vh;padding:1vh 1.7vw;margin:1vh 0;border:2px solid #cbbda2;border-radius:14px;background:#fffaf0;color:#102b48;box-shadow:none;line-height:1.35}
+body.gatebody .gletter{flex:none;min-width:3.4vw;margin-right:1.7vw;background:#eee5d1;color:#102b48}
+body.gatebody .gtext{overflow-wrap:break-word;white-space:pre-wrap}
+body.gatebody .gopt:focus,body.gatebody .gbtn:focus{outline:5px solid #ed9507;outline-offset:1px;background:#eaf2fb}
+body.gatebody .gopt.on{border-color:#1c6093;background:#dcecf8}
+body.gatebody .gate-actions{flex:none;margin-top:1vh;display:flex}
+body.gatebody .gbtn{color:#153c60;background:#fffaf0;border:2px solid #cbbda2;border-radius:14px;min-height:7vh;padding:1vh 2.5vw;font-size:2.2vw;line-height:1.4;margin-right:1.3vw}
+body.gatebody .gbtn.primary{background:#e9f2fc;color:#174778}
+body.gatebody .gate-note{font-size:2.2vw;line-height:1.55;background:#fffaf0;border-radius:12px;color:#102b48;padding:2vh 2vw}
+body.gatebody .gate-note .gn-title{font-size:2.6vw}
+body.gatebody .gate-foot{flex:none;text-align:center;font-size:1.6vw;padding-top:1.4vh;color:#526276}
+body.gatebody .gate-loading{background:#fbf5e7;color:#102b48}
+body.gatebody .gl-title{font-size:3vw}body.gatebody .gl-sub{font-size:2vw}
+.adventure-screen{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;box-sizing:border-box;background:#f9f1dd url('../assets/adventure/journal-bg.webp') center/cover no-repeat;padding:3vh 7vw;color:#102b48;overflow-y:auto}
+.adventure-screen[hidden]{display:none}
+.adventure-brand{font-size:2vw;font-weight:700;margin:0 0 1vh}
+.adventure-screen h1{font-size:3.2vw;line-height:1.3;margin:1vh 0;text-align:center}
+.reward-subtitle{text-align:center;font-size:2vw;margin:0 0 1vh}
+.reward-body{display:flex;align-items:center;height:49vh;margin:1vh 0}
+.reward-body .explorer{width:34%;height:100%;object-fit:contain}
+.reward-values{flex:1;padding-left:3vw}
+.reward-values p{font-size:2.8vw;margin:1.4vh 0}.reward-values strong{color:#995800;font-size:3.5vw;margin-left:1vw}
+.reward-values h2{font-size:2vw;margin:1.6vh 0}.reward-values h2 span{float:right}
+.reward-values progress{width:100%;height:2.3vh;accent-color:#d58c12}.reward-values small{font-size:1.4vw}
+.reward-hint{text-align:center;font-size:1.8vw;margin:1vh 0}.reward-actions{display:flex;justify-content:center;margin:1.5vh 0}.auto-return{text-align:center;font-size:1.5vw;margin:1vh 0}
+.reward-board{display:flex;margin:3vh 0}.rank-list{width:48%;margin-right:4%}.rank-row{display:flex;justify-content:space-between;padding:2.5vh 0;border-bottom:1px solid #cbbda2;font-size:2.2vw}.reward-shop{flex:1}.reward-shop h2{font-size:2.2vw}.reward-shop button{display:block;width:100%;margin-bottom:1.4vh}.reward-message{font-size:1.7vw;line-height:1.5}
+
+.reward-actions .gbtn{min-width:32vw}.adventure-screen .gbtn{font-weight:700}body.gatebody .gopt:focus::after,body.gatebody .gbtn:focus::after{display:none}
+
+body.gatebody .gopt:focus,body.gatebody .gbtn:focus{outline:none;box-shadow:0 0 0 4px #ed9507;border-color:#ed9507;transform:none}
+body.gatebody .gate-stem,body.gatebody .gtext{font-weight:700}
+.reward-values progress{-webkit-appearance:none;appearance:none;border:1px solid #cbbda2;border-radius:20px;overflow:hidden;background:#e3dccf}
+.reward-values progress::-webkit-progress-bar{background:#e3dccf;border-radius:20px}
+.reward-values progress::-webkit-progress-value{background:#e3a12b;border-radius:20px}
+
+body.gatebody.short-question .gate-stem{font-size:4.5vw;margin-top:3vh;margin-bottom:4vh}body.gatebody.short-question .gopt{font-size:3vw;min-height:10vh}

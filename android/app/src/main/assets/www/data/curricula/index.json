@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "ready": [
+    {
+      "id": "pep-math-g2-s1-2025",
+      "title": "人教版新教材二年级上册数学",
+      "grade": 2,
+      "semester": 1,
+      "subject": "数学",
+      "bookId": "f547036d-8c1a-4dca-b8ef-b148a180bac8",
+      "alignment": "pep-math-g2-s1-alignment.json",
+      "expectedLessons": 40,
+      "alignedLessons": 40,
+      "contentComplete": true
+    },
+    {
+      "id": "pep-math-g2-s2-2026",
+      "title": "人教版新教材二年级下册数学",
+      "grade": 2,
+      "semester": 2,
+      "subject": "数学",
+      "bookId": "397e9ca4-1930-4f30-8698-8244f870d9eb",
+      "alignment": "pep-math-g2-s2-alignment.json",
+      "expectedLessons": 42,
+      "alignedLessons": 28,
+      "contentComplete": false
+    }
+  ],
+  "expansionPolicy": "逐册核对教材版本、教学目标、配题范围和评估证据，通过验收后才加入ready；目录接入不等于配题完成；升级不自动扩大孩子范围",
+  "pending": [
+    {
+      "grade": 2,
+      "semester": 2,
+      "subject": "数学",
+      "status": "partial",
+      "expectedLessons": 42,
+      "alignedLessons": 28,
+      "pendingLessons": 14
+    },
+    {
+      "grades": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "subject": "数学",
+      "status": "planned"
+    },
+    {
+      "grades": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "subjects": [
+        "语文",
+        "英语及其他学科"
+      ],
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/* 手机家长端共用布局。保持桌面可用，常用操作以手机触达为准。 */
+.parentbody { line-height: 1.55; }
+.parentbody *, .parentbody *::before, .parentbody *::after { box-sizing: border-box; }
+.phead { position: static; padding: 24px max(16px, calc((100% - 680px) / 2)) 8px; box-shadow: none; }
+.phead h1 { font-size: 25px; margin: 3px 0 8px; }
+.phead .eyebrow { font-size: 12px; color: #52657c; letter-spacing: .04em; }
+.phead .pstatus { font-size: 14px; color: #46576d; overflow-wrap: anywhere; }
+.pwrap { max-width: 720px; padding: 14px 16px calc(108px + env(safe-area-inset-bottom)); }
+.pbtn, .pchip, .ptab, .pdetails > summary { min-height: 48px; }
+.pbtn, .pchip, .ptab { display: inline-flex; align-items: center; justify-content: center; font: inherit; }
+.pdetails > summary { display: block; padding-top: 10px; padding-bottom: 10px; }
+.pfield { margin-bottom: 16px; min-width: 0; }
+.pfield input, .pfield select, .pfield textarea { font-size: 16px !important; min-height: 48px; max-width: 100%; width: 100%; }
+.pfield input:not([type=checkbox]), .pfield select { border: 1px solid #ced8e4; border-radius: 10px; padding: 11px 12px; }
+.pfield > span { color: #475569; font-size: 14px; }
+.pnote, .pcard .pdesc { color: #526176; line-height: 1.65; }
+.bottom-nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 8px max(12px, calc((100% - 680px) / 2)) calc(8px + env(safe-area-inset-bottom)); background: #fffffff5; border-top: 1px solid #dce3ed; display: flex; gap: 8px; }
+.bottom-nav .ptab { flex: 1; padding: 10px; border: 0; border-radius: 12px; background: transparent; color: #526176; }
+.bottom-nav .ptab.on { color: #1d4ed8; background: #eaf1ff; font-weight: 700; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pstats { margin: 16px 0; gap: 8px; }
+.pstat { min-width: 0; padding: 14px 10px; background: #f5f8fd; border: 0; }
+.pstat b { font-size: 23px; overflow-wrap: anywhere; }
+.goal-heading { display: flex; justify-content: space-between; margin: 8px 0; color: #526176; font-size: 14px; }
+.learning-card { padding: 14px 0; border-bottom: 1px solid #e6ebf2; }
+.learning-card:last-child { border: 0; }
+.learning-card p { margin: 5px 0; overflow-wrap: anywhere; }
+.learning-card small { color: #526176; }
+.learning-card .pbar { margin-top: 8px; }
+.number-control { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; }
+.number-control .pbtn { min-width: 48px; width: 48px; padding: 0; font-size: 22px; }
+.number-control input { text-align: center; }
+.preset-row { display: flex; gap: 8px; margin-bottom: 20px; }
+.preset-row .pchip { flex: 1; padding: 8px; }
+.two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.save-panel { position: fixed; z-index: 25; bottom: calc(73px + env(safe-area-inset-bottom)); left: max(12px, calc((100% - 688px) / 2)); right: max(12px, calc((100% - 688px) / 2)); margin: 0; border: 1px solid #dce3ed; border-radius: 14px; background: #fff; padding: 12px; box-shadow: 0 -4px 25px #213d6314; }
+.save-panel p { margin: 0 0 7px; font-size: 12px; color: #526176; }
+.save-actions { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 8px; }
+.save-actions .pbtn { padding: 10px; font-size: 15px; width: auto; }
+body[data-page=setup] .pwrap { padding-bottom: calc(236px + env(safe-area-inset-bottom)); }
+body[data-page=board] .parent-fieldset[data-page=setup], body[data-page=board] [data-page=setup]:not(.ptab), body[data-page=setup] [data-page=board]:not(.ptab) { display: none; }
+body[data-ready=false] .connected-only { display: none !important; }
+body.keyboard-open .save-panel { position: static; margin-bottom: 20px; }
+body.keyboard-open .bottom-nav { display: none; }
+.auth-card { border-color: #b9ccef; }
+.family-fields { border:0; padding:0; margin:0; min-width:0; }
+.family-fields:disabled { opacity:.7; }
+.member-card { border-top:1px solid #e0e6ef; margin-top:10px; }
+.auth-card h2 { margin-bottom: 8px; }
+.auth-card .auth-message { color: #9f1239; white-space: pre-wrap; }
+.auth-card .pbtn { width: 100%; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #93b4fc; outline-offset: 2px; }
+@media(min-width:701px) { .pwrap { padding-top: 14px; } .phead h1 { font-size: 28px; } }
+@media(max-width:700px) { .pwrap { padding-left: 12px; padding-right: 12px; } .phead { margin: 0; padding: 20px 16px 6px; } .phead h1 { font-size: 24px; } .pcard { padding: 18px 16px; border-radius: 16px; } .pchip { padding: 10px 14px; } .pchip-check { width: auto; } .pchip-check input { flex: 0 0 20px; } .parent-message { font-size: 14px; } }
+
+.reward-request{padding:16px 0;border-bottom:1px solid #dce3ed}.reward-request small{color:#526176}.reward-request .prow{margin-top:12px}

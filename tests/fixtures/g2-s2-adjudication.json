@@ -1,0 +1,11 @@
+{
+  "resolutions":[
+    {"id":"sx-g2-s2-4130","part":"main","expected":"A","reason":"官方本课教学设计第3页明确商与被除数个位对齐；一位商表示几个一。模型把商放在十位的解答错误。"},
+    {"id":"sx-g2-s2-4130","part":"variant","expected":"C","reason":"与原题同一对齐规则，十位上方的声明不符合题意。"},
+    {"id":"sx-g2-s2-4168","part":"variant","expected":"B","reason":"模型的文字依据也说应去尾、不符合题意；其返回字母C却对应符合题意，字母映射错误。"},
+    {"id":"sx-g2-s2-4408","part":"main","expected":"C","reason":"2千+4百+5十+4=2454。模型把百位4和十位5换位。"},
+    {"id":"sx-g2-s2-4426","part":"main","expected":"B","reason":"2千+0百+5十+4=2054。模型把百位0和十位5换位。"}
+  ],
+  "correctedBeforeAcceptance":[{"id":"sx-g2-s2-4102","parts":["main","variant"],"issue":"题干缺少除数条件","fix":"补出明确除数，重新独立审核通过"}],
+  "teacherCertified":false
+}

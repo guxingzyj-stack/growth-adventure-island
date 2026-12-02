@@ -1,0 +1,76 @@
+// 不同应用身份的真机验收；模拟云服务验证协议，绝不修改真实孩子数据或家长密码。
+import fs from 'node:fs';import os from 'node:os';import http from 'node:http';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+import {LocalVault} from './lib/local-vault.mjs';
+import {execFileSync,spawnSync} from 'node:child_process';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),C=require('../js/tv-core.js'),B=require('../js/bank-domain.js');
+const adb='D:/androidtool/android-sdk/platform-tools/adb.exe',serial='192.168.0.53:5555',pkg='com.kids.quizgate.logintest',real='com.kids.quizgate',base='http://192.168.0.53:18789';
+const textOnly=process.argv.includes('--text-only');
+const out=textOnly?'docs/reports/deepseek-first-20261106':'docs/reports/standalone-20261106',folder='.local/standalone-test';fs.mkdirSync(out,{recursive:true});fs.mkdirSync(folder,{recursive:true});
+const run=(args,input)=>execFileSync(adb,['-s',serial,...args],{input,windowsHide:true,maxBuffer:24*1024*1024,timeout:45000}),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const apk=process.argv[2]||'android/app/build/outputs/apk/debug/app-debug.apk';assert.ok(execFileSync('D:/androidtool/android-sdk/build-tools/34.0.0/aapt.exe',['dump','badging',apk],{encoding:'utf8',windowsHide:true}).includes("package: name='"+pkg+"'"));
+assert.ok(!spawnSync(adb,['-s',serial,'shell','pm','path',pkg],{encoding:'utf8',windowsHide:true}).stdout.includes('package:'));
+const token=crypto.randomBytes(16).toString('hex'),pin=String(crypto.randomInt(100000,999999)),secret='fixture-'+crypto.randomBytes(16).toString('hex');
+let session='',installed=false,original=null,enabled=null,a11y=false,server,browser;const checks=[],calls=[];
+const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
+const flag=(text,value)=>{const clean=text.replace(/\s*<boolean name="enabled" value="(?:true|false)"\s*\/>/g,'');return value===null?clean:clean.replace('</map>','<boolean name="enabled" value="'+value+'"/></map>');};
+function writeApp(text){run(['shell','run-as',real,'sh','-c',"'cat > shared_prefs/kb_app.xml'"],text);run(['shell','run-as',real,'rm','-f','shared_prefs/kb_app.xml.bak']);}
+async function api(route,body,auth=session){const r=await fetch(base+route,{method:body===undefined?'GET':'POST',headers:{'X-KB-Token':token,'Content-Type':'application/json',...(auth?{'X-KB-Parent':auth}:{})},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});return {status:r.status,data:await r.json()};}
+async function ok(route,body,auth=session){const r=await api(route,body,auth);assert.ok(r.status>=200&&r.status<300,route+': '+JSON.stringify(r.data));return r.data;}
+async function waitJob(job){const end=Date.now()+90000;while(Date.now()<end){const now=await ok('/api/ai/jobs/'+job.id);if(['succeeded','failed'].includes(now.status))return now;await sleep(500);}throw Error('任务等待超时');}
+function hierarchy(){run(['shell','uiautomator','dump','/data/local/tmp/kb-standalone-ui.xml']);return run(['exec-out','cat','/data/local/tmp/kb-standalone-ui.xml']).toString();}
+function tap(text){const match=[...hierarchy().matchAll(/<node\b([^>]+)>/g)].map(m=>Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(x=>[x[1],x[2]]))).find(n=>(n.text||'').includes(text));assert.ok(match,'没有找到：'+text);const b=match.bounds.match(/\[(\d+),(\d+)\]\[(\d+),(\d+)\]/).slice(1).map(Number);run(['shell','input','tap',String(Math.round((b[0]+b[2])/2)),String(Math.round((b[1]+b[3])/2))]);}
+const wav=Buffer.alloc(44+16000*2*18);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(16000,24);wav.writeUInt32LE(32000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(wav.length-44,40);for(let i=0;i<(wav.length-44)/2;i++)wav.writeInt16LE(Math.round(1500*Math.sin(i*2*Math.PI*440/16000)),44+i*2);
+try{
+ original=run(['exec-out','run-as',real,'cat','shared_prefs/kb_app.xml']).toString();fs.writeFileSync(folder+'/production-app-before-'+Date.now()+'.xml',original);enabled=original.match(/<boolean name="enabled" value="(true|false)"\s*\/>/)?.[1]||null;
+ let learningBefore;
+ a11y=run(['shell','settings','get','secure','enabled_accessibility_services']).toString().includes(real+'/');run(['shell','am','force-stop',real]);writeApp(flag(run(['exec-out','run-as',real,'cat','shared_prefs/kb_app.xml']).toString(),'false'));const pausedData=run(['exec-out','run-as',real,'cat','shared_prefs/kb_tv.xml']);learningBefore=crypto.createHash('sha256').update(pausedData).digest('hex');fs.writeFileSync(folder+'/production-tv-paused-'+Date.now()+'.xml',pausedData);
+ run(['install',apk]);installed=true;
+ const address=Object.values(os.networkInterfaces()).flat().find(x=>x?.family==='IPv4'&&x.address.startsWith('192.168.0.')&&!x.internal)?.address;assert.ok(address);
+ const cfg=C.defaults();cfg.gate.tutorVoiceEnabled=true;cfg.profile.subjects=['数学'];cfg.profile.semester=1;cfg.profile.types=['choice'];cfg.gate.bootQuiz=false;
+ const q=JSON.parse(fs.readFileSync('data/bank-base.json','utf8')).questions.find(q=>q.id==='sx-g3-s1-001');const pending={createdAt:Date.now(),idx:0,baseCount:1,questionIds:[q.id],answers:{},questionSnapshot:{[q.id]:q}};
+ const tv={gateState:{...cfg.gateState,pending},daily:{},progress:{}};
+ const app='<map><int name="port" value="18789"/><string name="token">'+token+'</string><boolean name="enabled" value="false"/><boolean name="boot_quiz" value="false"/></map>';
+ const storage='<map><string name="kb_tv_cfg_v1">'+xml(JSON.stringify(cfg))+'</string><string name="kb_tv_v2">'+xml(JSON.stringify(tv))+'</string><string name="kb_state_v1">{}</string></map>';
+ run(['shell','run-as',pkg,'mkdir','-p','shared_prefs']);for(const [name,data] of [['kb_app',app],['kb_tv',storage]])run(['shell','run-as',pkg,'sh','-c',"'cat > shared_prefs/"+name+".xml'"],data);
+ if(textOnly){run(['shell','run-as',pkg,'mkdir','-p','files']);const createdAt=Number(run(['shell','date','+%s']).toString().trim())*1000;run(['shell','run-as',pkg,'sh','-c',"'cat > files/ai-connection-import.json'"],JSON.stringify({schema:1,createdAt,connection:{apiKey:secret,model:'deepseek-flash'}}));}
+ run(['shell','am','start','-n',pkg+'/com.kids.quizgate.MainActivity']);for(let i=0;;i++){try{await api('/api/parent-auth');break;}catch(e){if(i>30)throw e;await sleep(500);}}
+ session=(await ok('/api/parent-auth/setup',{pin,confirmation:pin,username:'测试家长'},'')).session;
+ assert.equal((await api('/api/ai/config',undefined,'')).status,401);assert.equal((await api('/api/ai/config',{apiKey:secret},'')).status,401);checks.push('连接口令不能查看智能设置或写入密钥，仍需家长身份');
+ server=http.createServer(async(req,res)=>{try{let text='';for await(const chunk of req)text+=chunk;assert.equal(req.headers.authorization,'Bearer '+secret);const body=JSON.parse(text);calls.push({route:req.url,model:body.model});let result;
+  if(req.url==='/multimodal'){if(body.model.includes('asr')){const audio=body.input.messages[0].content[0].audio;assert.ok(audio.startsWith('data:audio/wav;base64,'));const audioBytes=Buffer.from(audio.split(',')[1],'base64');assert.equal(audioBytes.toString('ascii',0,4),'RIFF');assert.equal(audioBytes.readUInt32LE(24),16000);result={output:{choices:[{message:{content:[{text:'这题怎么想'}]}}]}};}else result={output:{audio:{data:wav.toString('base64')}}};}
+  else{const sys=body.messages[0].content;let value;
+   if(sys.includes('connectivity')||body.messages[1].content.includes('connectivity'))value={ok:true};
+   else if(sys.includes('独立解答与可解性')){const problem=JSON.parse(body.messages[1].content);const solve=item=>({answer:B.solveSimple(item)?.answer||q.answer,explanation:'隔离测试独立核算',ambiguous:false});value={main:solve(problem.main),variant:solve(problem.variant)};}
+   else if(sys.includes('编写员'))value={questions:[{type:'choice',difficulty:3,stem:'13分=( )秒',options:['730秒','780秒','800秒'],answer:'B',analysis:'13乘60等于780。',variant:{type:'choice',stem:'14分=( )秒',options:['820秒','840秒','860秒'],answer:'B',analysis:'14乘60等于840。'}}]};
+   else if(sys.includes('复核员'))value={verdict:'pass',issues:[],summary:'隔离测试复核'};
+   else value={text:'我们先看题目给出的条件，再想想单位之间的关系。你可以说说第一步准备怎么做。'};
+   result={choices:[{finish_reason:'stop',message:{content:JSON.stringify(value)}}],model:'fixture-model'};
+  }
+  res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(result));
+ }catch(e){res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'测试替身校验失败'}));}});await new Promise(r=>server.listen(18790,'0.0.0.0',r));
+ if(textOnly){await sleep(500);assert.equal((await ok('/api/ai/status')).configured,true);assert.ok(run(['shell','run-as',pkg,'ls','files']).toString().indexOf('ai-connection-import.json')<0);assert.equal((await api('/api/ai/config',{modelProvider:'bailian'})).status,400);assert.equal((await ok('/api/ai/status')).modelProvider,'deepseek');checks.push('一次性迁移后删除中转文件，缺少百炼账号不会误切换当前DeepSeek');}
+ const config=await ok('/api/ai/config',{apiKey:secret,...(!textOnly?{speechKey:secret}:{}),testOrigin:'http://'+address+':18790'});assert.equal(config.requiresComputer,false);assert.equal(config.configured,true);assert.ok(!JSON.stringify(config).includes(secret));
+ const prefs=run(['exec-out','run-as',pkg,'cat','shared_prefs/kb_app.xml']).toString();assert.ok(prefs.includes('ai_connection_encrypted_v1')&&!prefs.includes(secret));checks.push('电视原生保存加密连接，网页与偏好文件均不回显明文密钥');
+ const connection=await waitJob(await ok('/api/ai/test',{}));assert.equal(connection.status,'succeeded',connection.error);assert.equal((await ok('/api/ai/status')).verified,true);checks.push('电视按需启动独立智能组件并直接调用模型协议');
+ const plan=await ok('/api/ai/plan?child=child-1');assert.ok(Array.isArray(plan.items));checks.push('补题规划读取电视孩子范围和真实记录，不请求电脑服务');
+ if(!textOnly){const recognition=await ok('/api/ai/probe',{childId:'child-1',questionId:q.id,pcm:wav.subarray(44,44+32000).toString('base64')});assert.equal(recognition.text,'这题怎么想');checks.push('语音直连将16kHz单声道样本包装为WAV，接收识别文字');}
+ const before=await ok('/api/learning?child=child-1');const audit=await waitJob(await ok('/api/ai/jobs',{type:'audit',childId:'child-1',questionIds:[q.id],curriculum:'测试已学范围',reference:'测试参考'}));assert.equal(audit.status,'succeeded',audit.error);assert.equal(audit.results.length,1);assert.ok(audit.results[0].audit.independent);checks.push('原有独立解答与二次复核链路迁到电视，未直接发布');console.log('直连、密钥、规划及审题检查已通过。');
+ const bankBefore=await ok('/api/bank');const generated=await waitJob(await ok('/api/ai/jobs',{type:'generate',childId:'child-1',unitId:q.unitId,kp:'时间换算',count:1,curriculum:'小学三年级已学分钟与秒',reference:'1分钟等于60秒，训练分钟换算成秒。'}));assert.equal(generated.status,'succeeded',generated.error);assert.equal(generated.results[0].accepted,true);assert.equal((await ok('/api/bank')).revision,bankBefore.revision);assert.equal((await ok('/api/bank/drafts')).drafts.length,1);checks.push('电视生成候选题、独立审核并仅保存草稿，原题库版本未变化');
+ const members=await ok('/api/parents');const viewerPin=String(100000+((Number(pin)-100000+1)%900000));await ok('/api/parents',{action:'add',expectedRevision:members.revision,name:'只读测试',role:'viewer',pin:viewerPin,confirmation:viewerPin});const viewer=(await ok('/api/parent-auth/unlock',{username:'只读测试',pin:viewerPin},'')).session;
+ assert.equal((await api('/api/ai/config',{apiKey:secret},viewer)).status,403);assert.equal((await api('/api/ai/jobs',{type:'audit',questionIds:[q.id]},viewer)).status,403);checks.push('只读家长不能改服务连接或提交付费智能任务');
+ run(['shell','input','keyevent','23']);await sleep(1600);tap('召唤精灵');tap('讲讲题意');
+ if(textOnly){for(let i=0;;i++){const ui=hierarchy();if(ui.includes('我们先看题目给出的条件')){assert.ok(!ui.includes('和精灵说话')&&!ui.includes('停止朗读')&&!ui.includes('再听一遍'));break;}if(i>15)throw Error('文字讲解没有显示');await sleep(300);}assert.equal(calls.some(c=>c.route==='/multimodal'),false);checks.push('保留孩子语音偏好但未配置账号时不收音不朗读，DeepSeek文字照常可用');fs.writeFileSync(out+'/text-only.png',run(['exec-out','screencap','-p']));}else{
+ for(let i=0;;i++){if(calls.some(c=>c.route==='/multimodal'&&c.model.includes('tts')))break;if(i>50)throw Error('回答后没有自动合成声音');await sleep(300);}
+ await sleep(800);assert.ok(hierarchy().includes('停止朗读'));checks.push('真实答题页生成讲解后自动请求语音，无需再点击朗读');fs.writeFileSync(out+'/auto-read.png',run(['exec-out','screencap','-p']));tap('停止朗读');assert.ok(hierarchy().includes('再听一遍'));checks.push('真实遥控页面可停止并重新朗读');
+ }
+ assert.deepEqual(await ok('/api/learning?child=child-1'),before);checks.push('讲解和朗读没有改变未完成题目、分数或记录');
+ const {chromium}=require(process.cwd()+'/.local/test-tools/node_modules/playwright');browser=await chromium.launch({channel:'msedge',headless:true});
+ for(const width of [360,390,430]){const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true});await context.addInitScript(({base,session})=>{sessionStorage.setItem('kb_parent_connection',JSON.stringify({base,token:''}));sessionStorage.setItem('kb_parent_session',JSON.stringify({base,session}));},{base,session});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/bank.html');await page.waitForFunction(()=>document.body.dataset.ready==='true');await page.waitForFunction(()=>document.querySelector('#workerState').textContent.includes('无需电脑'));await page.locator('#aiConnectionSettings summary').click();assert.equal(await page.locator('#aiModelKey').inputValue(),'');assert.equal(await page.locator('#aiSpeechKey').inputValue(),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);fs.writeFileSync(out+'/phone-'+width+'.png',await page.screenshot({fullPage:true}));assert.deepEqual(errors,[]);await context.close();}checks.push('手机360/390/430宽度可配置直连，密钥不回显、无横向溢出');
+ assert.equal(crypto.createHash('sha256').update(run(['exec-out','run-as',real,'cat','shared_prefs/kb_tv.xml'])).digest('hex'),learningBefore);checks.push('真实家庭学习数据文件保持一致');
+ if(process.argv.includes('--live')){const existing=new LocalVault('.local/management/credentials.protected.json').get();assert.ok(existing.apiKey);await ok('/api/ai/config',{apiKey:existing.apiKey,testOrigin:''});const live=await waitJob(await ok('/api/ai/test',{}));assert.equal(live.status,'succeeded',live.error);checks.push('真实盒子直接通过HTTPS调用已有DeepSeek官方连接成功，未经过电脑模型服务');}
+ fs.writeFileSync(out+'/native.json',JSON.stringify({passed:true,checks,cloudMock:true,liveDeepSeek:process.argv.includes('--live'),naturalVoiceAudibilityVerified:false,voiceDeferred:textOnly,realUserAudioRecorded:false,calls},null,2));console.log(JSON.stringify({passed:true,checks:checks.length}));
+}finally{
+ if(browser)await browser.close();if(server){server.closeAllConnections();await new Promise(r=>server.close(r));}
+ if(installed)run(['uninstall',pkg]);
+ if(original!==null){run(['shell','am','force-stop',real]);writeApp(flag(run(['exec-out','run-as',real,'cat','shared_prefs/kb_app.xml']).toString(),enabled));execFileSync(process.execPath,['tools/box-setup.mjs','--apply',...(a11y?['--boot-service']:[])],{windowsHide:true,stdio:'pipe'});run(['shell','am','start','-n',real+'/.MainActivity']);console.log('真实应用已恢复；隔离测试包已移除。守护开关原值：'+enabled);}
+}

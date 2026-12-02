@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const file='data/courses.json',data=JSON.parse(fs.readFileSync(file,'utf8'));
+const official='https://basic.smartedu.cn/syncClassroom?defaultTag=e7bbb2de-0590-11ed-9c79-92fc3b3249d5%2Fe7bbd304-0590-11ed-9c79-92fc3b3249d5%2Fe7bbcf80-0590-11ed-9c79-92fc3b3249d5%2Fff8080814371757b01437c363a187b0a%2Fff8080814371757b014390f883db0453%2F5136342961&reportHistory=true';
+const rows=[["given","按给定标准分类","math.classify.given",["按给定的颜色或形状标准分类","数出每一类的数量，检查不重复、不遗漏"]],["choose","自选标准分类","math.classify.choose",["自己选择并说明分类标准","比较不同分法，发现总数不变"]],["steps","逐层分类","math.classify.steps",["先分大类，再在各大类中分小类","同时检查两个特征，核对各层数量"]]];
+const courses=rows.map(([slug,title,kp,objectives],i)=>({id:'math-g2-s1-classify-'+slug,title,grade:2,semester:1,subject:'数学',publisher:'人教版',edition:'新教材 · 二年级上册 · 第一单元',curriculumId:'pep-math-g2-s1-2025',chapter:'一、分类与整理',format:'video',videoOnly:true,sourceName:'国家中小学智慧教育平台',referenceUrl:official,referenceStatus:'官方同名课程需登录；仅作家长资料参考，不计为已接入视频',referenceAccess:'login-required',unitIds:['sx-g2-s1-u101'],kpIds:[kp],objectives,questionIds:Array.from({length:10},(_,n)=>'sx-g2-s1-'+(801+i*10+n))}));
+const officialIds=[['87a8b820-1919-ddb5-0251-a7a4dd8fcba9','384f2b20-581a-4e31-8d3d-d62e8a8f7293'],['5bdb6b21-1b13-be3c-4f2a-d049986cc86d','ad836b3e-346c-4fab-844f-29f19f973d31'],['2faba8cc-9c88-d1c2-6a06-bf4dff00abf1','069097e1-acbd-4e69-b05d-86124f47b3cb']];
+courses.forEach((c,i)=>{const [activityId,chapterId]=officialIds[i];const url='https://basic.smartedu.cn/syncClassroom/classActivity?'+new URLSearchParams({activityId,chapterId,teachingmaterialId:'f547036d-8c1a-4dca-b8ef-b148a180bac8',fromPrepare:'0'});c.webResource={title:c.title,source:'国家中小学智慧教育平台',url,primary:true,requiresLogin:true,verification:i===0?'a4101-playback-verified':'login-pending',note:'官网课程原页；首次登录官方账号，播放时需联网，不下载视频。'};c.referenceUrl=url;c.referenceStatus='官方视频课程（需登录），可在电视完成登录或扫码确认';});
+data.revision=(data.revision||0)+1;data.courses=[...courses,...data.courses.filter(c=>!c.id.startsWith('math-g2-s1-classify-'))];
+data.courses.forEach(c=>{delete c.cards;c.videoOnly=true;c.format=c.webResource?'video':'practice';});
+fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');
+console.log('三节视频课程已生成，保留旧课程编号。');

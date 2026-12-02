@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>手机壳预览 · 家长端</title>
+<style>
+  body { margin: 0; background: #20242b; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #cfd6df; }
+  .wrap { padding: 16px; }
+  .phones { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .phone { background: #000; border-radius: 26px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .phone > b { display: block; text-align: center; font-size: 13px; font-weight: 500; color: #8f9aa8; padding: 4px 0 10px; }
+  iframe { border: 0; border-radius: 14px; background: #fff; display: block; }
+  .note { font-size: 12.5px; color: #8f9aa8; line-height: 1.6; margin-top: 14px; max-width: 720px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phones">
+    <div class="phone">
+      <b>iPhone 12 · 390px</b>
+      <iframe id="f390" src="../parent.html?demo=1" width="390" height="780"></iframe>
+    </div>
+    <div class="phone">
+      <b>小屏手机 · 320px</b>
+      <iframe id="f320" src="../parent.html?demo=1" width="320" height="640"></iframe>
+    </div>
+  </div>
+  <p class="note">
+    这是开发用的窄屏预览壳：iframe 有自己的视口，里面的 @media 会按 iframe 宽度生效，
+    所以不用真的把窗口拉窄就能看家长端在手机上的排版。<br>
+    两个框里的页面和电脑上开的是同一份（localStorage 同源），改设置会互相影响。
+  </p>
+</div>
+</body>
+</html>

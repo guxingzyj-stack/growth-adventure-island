@@ -1,0 +1,32 @@
+# 家庭数据、连接配置和本机维护
+/.local/
+/.tv-server-state.json
+/inbox/
+/tools/.kb-token
+/tools/.tv-*
+/跨电脑交接.md
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# 构建、交付与验收截图
+node_modules/
+/android/dist/
+/android/.gradle/
+/android/app/build/
+/android/settings-bridge/build/
+/android/app/src/main/assets/.www-bak/
+/android/local.properties
+/交付文件/
+/docs/reports/*
+!/docs/reports/guardian-bank-courses-5.52.json
+*.apk
+*.aab
+*.log
+Thumbs.db
+.DS_Store

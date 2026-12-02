@@ -1,0 +1,7 @@
+{
+  "basis":"保留模型的原始异议，按题目条件重新计算和推演；不自动采信模型答案",
+  "resolutions":[
+    {"id":"sx-g2-s1-3041","part":"main","resolution":"model-false-positive","expected":"D","reason":"红圆片2张加红方片1张等于3张；D选项明确为3。模型自己计算出3，但误称选项里没有3。"},
+    {"id":"sx-g2-s1-2172","part":"variant","resolution":"model-false-positive","expected":"D","reason":"面向西，右转90度朝北；D选项为北。模型误把右手方向判断为南。"}
+  ]
+}

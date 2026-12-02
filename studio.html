@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek 连接设置</title><link rel="stylesheet" href="css/tv.css?v=tv7"><link rel="stylesheet" href="css/bank.css?v=tv7"></head>
+<body class="parentbody"><header class="phead"><h1>DeepSeek 电脑工作台</h1><p>密钥只在本机填写并加密保存，审核和补题在电脑处理。</p></header>
+<main class="pwrap"><p class="parent-message" id="studioMessage" role="status" hidden></p>
+<section class="pcard"><h2>连接设置</h2><p id="studioStatus" class="pdesc">正在读取…</p>
+<form id="studioForm"><label class="pfield"><span>盒子地址</span><input id="studioBox" type="url" required></label>
+<label class="pfield"><span>盒子连接口令（已保存时留空表示保留）</span><input id="studioToken" type="password" autocomplete="off"></label>
+<label class="pfield"><span>DeepSeek API 密钥（已保存时留空表示保留）</span><input id="studioKey" type="password" autocomplete="off" placeholder="在这里粘贴 API 密钥，不要发到聊天"></label>
+<label class="pfield"><span>DeepSeek 模型名称</span><input id="studioModel" type="text" value="deepseek-flash" required></label>
+<p class="pnote">当前默认使用 DeepSeek 官方接口和 deepseek-flash。也可填写账户支持的其他 DeepSeek 模型名称。</p>
+<div class="prow"><button class="pbtn primary" type="submit">保存连接设置</button><button class="pbtn" id="testBox" type="button">验证盒子连接</button><button class="pbtn" id="testDeepSeek" type="button">验证 DeepSeek 连接</button></div></form>
+<p class="pnote">“验证 DeepSeek 连接”会发起一次很短的模型请求。</p></section>
+<section class="pcard"><h2>开始管理</h2><p id="studioLan" class="pdesc"></p><p>返回盒子的家长端 → 题库管理，填写以上电脑服务地址，即可提交智能审核与补题任务。密钥设置只允许从电脑本机访问。</p>
+<a class="pbtn primary" id="openParent" href="#" target="_blank" rel="noreferrer">打开盒子家长端</a></section></main>
+<script src="js/studio.js?v=tv7"></script></body></html>

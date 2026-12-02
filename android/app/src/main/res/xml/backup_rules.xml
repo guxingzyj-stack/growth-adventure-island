@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 及更早版本的备份规则。
+  和 data_extraction_rules.xml 是同一件事的两套写法（分别对应 API 31 前后）。
+  口令（kb_app）不跟着换设备走——那是这台设备自己的局域网入口凭证。
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="kb_app.xml" />
+</full-backup-content>

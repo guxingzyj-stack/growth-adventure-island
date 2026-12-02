@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>学习挑战 · 成长冒险岛</title>
+<link rel="stylesheet" href="css/tv.css?v=tv7">
+<link rel="stylesheet" href="css/adventure.css?v=515">
+<link rel="stylesheet" href="css/tutor.css?v=5181">
+<link rel="stylesheet" href="css/learning.css?v=519">
+<link rel="stylesheet" href="css/study.css?v=530">
+<link rel="stylesheet" href="css/child-forest.css?v=5331">
+<link rel="stylesheet" href="css/child-controls.css?v=541">
+<link rel="stylesheet" href="css/child-hub.css?v=547">
+<link rel="stylesheet" href="css/child-journey.css?v=547">
+</head>
+<!-- gatebody：这一页是盖在视频上面的整屏遮罩，背景必须不透明 -->
+<body class="tvbody gatebody">
+
+<!-- 出题要先把题库读进来（现在只读当前年级/学期/科目的分片，电视上大概一秒）。
+     没有这块提示的话，屏幕会先空着米白色几秒，看着像卡死了。 -->
+<div id="gateLoading" class="gate-loading">
+  <div class="gl-spin"></div>
+  <div class="gl-title">正在出题…</div>
+  <div class="gl-sub">马上就好</div>
+</div>
+
+<!-- 弹层：真机上这一整页就是弹层，本色即全屏 -->
+<div id="gate" class="gate" hidden>
+  <div class="gate-inner">
+    <div class="child-route-brand"><img src="assets/adventure/forest-logo.webp" alt="成长冒险岛"><span>动脑小挑战</span><img class="route-spirit" src="assets/adventure/guide-spirit-xingya-v1.png" alt="星芽"></div>
+    <!-- 头部只留一行：左边「第几题 / 共几题」，右边「什么题」。
+         之前这里有标题 + 一行塞了六样东西的元信息（科目、年级、册、单元、知识点、难度星星），
+         对一个三年级孩子来说全是噪音，看着乱。现在只留必要信息。 -->
+    <div class="gate-head">
+      <span class="gate-prog" id="gateProg"></span>
+      <span class="gate-meta" id="gateMeta"></span>
+    </div>
+    <!-- 题干和选项放这里滚动；下面两个按钮固定在底部，
+         保证屏幕再矮，遥控器也一定够得着「下一题」 -->
+    <div class="gate-scroll">
+      <div class="gate-stem" id="gateStem"></div>
+      <div class="gate-opts" id="gateOpts"></div>
+      <div class="gate-note" id="gateNote"></div>
+    </div>
+    <div class="gate-actions" id="gateActions"></div>
+    <div class="gate-foot">方向键选择 · 确认键作答</div>
+  </div>
+</div>
+
+<section id="rewardScreen" class="adventure-screen" hidden aria-live="polite"></section>
+<section id="learningScreen" class="learning-screen" hidden aria-live="polite"></section>
+<script>window.KB_DATA = [];</script>
+<!-- 桥接层必须在 core 之前：真机上它把存储换成原生的 SharedPreferences -->
+<script src="js/kb-bridge.js?v=541"></script>
+<script src="js/bank-domain.js?v=536"></script>
+<script src="js/tv-core.js?v=538"></script>
+<script src="js/child-navigation.js?v=532"></script>
+<script src="js/question-reading.js?v=546"></script><script src="js/tutor-ui.js?v=541"></script>
+<script src="js/child-question.js?v=539"></script>
+<script src="js/gate-ui.js?v=541"></script>
+<script src="js/child-state.js?v=543"></script>
+<script src="js/adventure-ui.js?v=547"></script>
+
+
+<script src="js/study-ui.js?v=545"></script>
+<script src="js/learning-ui.js?v=554"></script>
+<script src="js/gate-page.js?v=537"></script>
+</body>
+</html>
+

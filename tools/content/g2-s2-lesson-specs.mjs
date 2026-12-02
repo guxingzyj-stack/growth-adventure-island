@@ -1,0 +1,32 @@
+// Original summaries of the28 currently published official lesson plans. Practical performance is not certified by choice questions.
+const row=(order,goals,bounds={})=>({order,goals:Object.entries(goals).map(([id,text])=>({id,text})),bounds});
+export const lowerSpecs=[
+ row(1,{clock:'识别钟面和读出时刻',units:'联系时、分、秒的进率',interpret:'解释指针转动与时间的关系'},{hourFormat:12}),
+ row(2,{units:'按生活活动选择时间单位',experience:'理解体验和估计时长的方法',record:'根据观察记录比较活动用时'}),
+ row(3,{order:'记录时刻并排列活动顺序',elapsed:'计算简单的经过时间',plan:'检查时间安排是否合理'},{sameMorningOnly:true,maxDurationMinutes:60}),
+ row(4,{evidence:'选择支持时间结论的观察资料',explain:'清楚表达时间研究的过程与结论',reflect:'根据记录调整时间安排'},{practicalPresentationNotVerified:true}),
+ row(5,{meaning:'把分组中的剩余联系到余数',notation:'读写有余数的除法算式',parts:'解释商和余数在分物中的意义'},{divisorMax:9,quotientMax:9}),
+ row(6,{bound:'理解余数必须小于除数',check:'检查分组和除法结果',connection:'联系整除与有余数的情况'},{divisorMax:9,quotientMax:9}),
+ row(7,{parts:'辨认竖式中各数的意义',steps:'联系分物理解竖式步骤',calculate:'正确计算并核对商和余数'},{divisorMax:9,quotientMax:9}),
+ row(8,{estimate:'用口诀选择合适的试商',adjust:'根据乘积或余数调整商',check:'用数量关系核对试商结果'},{divisorMax:9,quotientMax:9}),
+ row(9,{roundup:'全部装下时根据余数增加一份',discard:'只计算完整份时正确处理剩余',interpret:'解释实际问题中结果的单位与含义'},{oneDivisionOnly:true}),
+ row(10,{cycle:'找出重复排列的一组',position:'用余数或整除定位组内位置',check:'检查组界与排列结果'},{periodMax:4}),
+ row(11,{organize:'整理有余数除法的知识联系',calculate:'核对商、余数及其关系',apply:'按情境选择处理余数的方法'}),
+ row(12,{unit:'确定用作一份的比较量',multiple:'把倍理解为包含几个相同数量',model:'联系一份数、份数与总数'},{factorMax:9}),
+ row(13,{unit:'明确被比较的标准量',model:'用除法表示求几倍',check:'检查倍数及其含义'},{factorMax:9}),
+ row(14,{model:'把求几倍转化为几个几',calculate:'用乘法求对应数量',check:'联系表示方法核对结果'},{factorMax:9}),
+ row(15,{unit:'明确未知的一份量',model:'用除法求一份量',check:'把结果代回倍数关系检查'},{factorMax:9}),
+ row(16,{dependency:'找到第二问需要的中间数量',calculate:'按先后顺序解决连续两问',explain:'解释图示和两个结果的联系'},{twoQuestions:true}),
+ row(17,{question:'根据条件提出可解的问题',condition:'根据问题补充必要条件',check:'辨别信息是否充分和相关'}),
+ row(18,{organize:'区分三类倍数关系问题',model:'按所求数量选择乘除法',check:'比较相差关系与倍数关系'},{factorMax:9}),
+ row(19,{compose:'联系百、十、个理解数的组成',readwrite:'读写千以内的数',count:'按计数单位正确数数'},{maxNumber:999}),
+ row(20,{thousand:'理解一千和十个百的联系',count:'经历跨越999的计数',place:'解释1000中的数位意义'},{maxNumber:1000}),
+ row(21,{compose:'把四位数对应到千百十个',readwrite:'读写几千几百几十几的数',count:'按计数单位数四位数'},{maxNumber:9999}),
+ row(22,{structure:'认识算盘的梁、档及数位',bead:'理解上珠当五、下珠当一',place:'联系空档和数位读写数'},{maxNumber:9999,physicalAbacusNotVerified:true}),
+ row(23,{tenThousand:'理解10个千是一万',sequence:'掌握万以内的数位顺序',place:'联系数位与计数单位解释数'},{maxNumber:10000}),
+ row(24,{read:'按数位顺序读万以内的数',zero:'处理数中间与末尾的零',explain:'根据数的组成解释读法'},{maxNumber:9999}),
+ row(25,{write:'按读法写出万以内的数',zero:'用零占住缺少计数单位的数位',check:'用读回和数的组成检查写数'},{maxNumber:9999}),
+ row(26,{digits:'先比较两个数的位数',compare:'同位数时从高位依次比较',order:'按要求排序并解释大小'},{maxNumber:9999}),
+ row(27,{calculate:'口算整十、整百、整千的加减法',unit:'用相同计数单位解释口算',apply:'在简单情境中选择运算并检查'},{roundTensHundredsOnly:true,noGeneralColumnAlgorithm:true,maxNumber:9999}),
+ row(28,{organize:'联系计数单位、数位与数的组成',readwrite:'综合读写含零的万以内数',apply:'在比较、数数和口算中运用数感'},{noUnpublishedColumnLessons:true,maxNumber:10000})
+];

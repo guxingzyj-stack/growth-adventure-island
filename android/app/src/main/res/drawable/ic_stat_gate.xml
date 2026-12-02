@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知栏小图标：一个小本子。
+     通知栏图标必须是纯色剪影，系统会自己上色，所以这里用深色填充、不加 tint。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#3D7FD0"
+        android:pathData="M5,3h11a3,3 0 0 1 3,3v13a3,3 0 0 0 -3,-3H5z" />
+    <path
+        android:fillColor="#3D7FD0"
+        android:pathData="M19,3h2v18h-2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,7h7v1.6H8zM8,11h7v1.6H8z" />
+</vector>

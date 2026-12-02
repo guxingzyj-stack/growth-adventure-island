@@ -1,0 +1,49 @@
+{
+  "version": "5.52",
+  "versionCode": 128,
+  "apkSHA256": "c675aa17f7d6b501716f105753db80cdb246dc88793f24c3b7872bb4486c44be",
+  "installed": true,
+  "verifiedConfigFields": 3,
+  "familySettingsPreserved": true,
+  "guardFlagPreserved": true,
+  "isolatedPlaybackCheck": {
+    "package": "com.kids.quizgate.logintest",
+    "player": "com.xiaobaifile.tv/.view.VideoPlayActivity",
+    "isolated": true,
+    "before": {
+      "activity": "com.xiaobaifile.tv/.view.VideoPlayActivity",
+      "frames": null,
+      "screen": "1694df3a73e9fe80a46d3c0723258d923a28b87bd6839d01e63c50589cbe6362"
+    },
+    "during": {
+      "activity": "com.xiaobaifile.tv/.view.VideoPlayActivity",
+      "frames": null,
+      "focus": 0
+    },
+    "after": {
+      "activity": "com.xiaobaifile.tv/.view.VideoPlayActivity",
+      "frames": null,
+      "screen": "f4274fc471a32335a8ce9fabc57ef8b012ea1b8eb9cb72d6910733dc62fe1a61",
+      "focus": 0
+    },
+    "afterSample": {
+      "frames": null,
+      "screen": "00425a0b0986c098add8a4eb4fddb9d393f81766fbfb0a94de711e756e17b589"
+    },
+    "pictureProgressed": true,
+    "returned": true,
+    "playerStayedForeground": true
+  },
+  "automationChecks": {
+    "tvRules": 157,
+    "androidModelTests": 38,
+    "lintErrors": 0,
+    "bankCorrections": 3,
+    "legacyBankRebaseAndRollback": true,
+    "oldUnansweredSnapshotCorrected": true,
+    "officialVideoTargetBindings": 1470,
+    "curatedLessons": 68,
+    "curatedQuestions": 680
+  },
+  "officialPlaybackAfterUpgrade": "Existing unfinished household exercise remained visible above the preview. Full playback was not verified."
+}

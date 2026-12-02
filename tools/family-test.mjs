@@ -1,0 +1,22 @@
+// 真实核心与脑子代码：不同年级、共同观看、暂停、独立错题及排队，不连接真实家庭数据。
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import{createRequire}from'node:module';
+const require=createRequire(import.meta.url),C=require('../js/tv-core.js');const store={};C.setStorage({get:k=>store[k]||null,set:(k,v)=>{store[k]=v},remove:k=>{delete store[k]}});
+const family={children:[{id:'child-1',name:'妹妹'},{id:'child-second',name:'哥哥'}],viewingIds:['child-1','child-second'],activeChildId:'child-1'};store.kb_family_v1=JSON.stringify(family);
+const child=(id,action)=>C.withChild(id,action);let count=0;const check=(actual,expected)=>{assert.deepEqual(actual,expected);count++};
+for(const[id,grade,minutes]of[['child-1',1,1],['child-second',3,2]])child(id,()=>{const s=C.defaults();s.profile.grade=grade;s.profile.types=['choice'];s.gate.intervalMinutes=minutes;s.gate.batchQuestions=1;s.gate.activeFrom=s.gate.activeTo='00:00';s.gateState.lastTickAt=1000;C.saveConfig(s);C.save(s)});
+check(child('child-1',()=>C.load().profile.grade),1);check(child('child-second',()=>C.load().profile.grade),3);
+let now=1000;const events=[];class ClockDate extends Date{static now(){return now}};
+const window={KBTVCore:C,KBAndroid:{isNative:()=>true,notify:(...x)=>events.push(x)}};vm.runInNewContext(fs.readFileSync('js/brain.js','utf8'),{window,Date:ClockDate,document:{readyState:'complete',addEventListener(){}},setInterval(){}});
+now=61000;window.KBBrain.tickNow();check(child('child-1',()=>C.load().gateState.force),true);check(child('child-second',()=>C.load().gateState.accumulatedSec),60);
+now=601000;window.KBBrain.tickNow();check(child('child-second',()=>C.load().gateState.accumulatedSec),60);check(C.familyWork().id,'child-1');
+const base=JSON.parse(fs.readFileSync('data/bank-base.json')),questions=base.questions.filter(q=>q.type==='choice'&&[1,3].includes(q.grade));const bank={QUESTIONS:questions,BY_ID:Object.fromEntries(questions.map(q=>[q.id,q]))};
+let firstQ;child('child-1',()=>{const s=C.load(),task=C.buildTask(s,bank,now);firstQ=task.questionIds[0];check(bank.BY_ID[firstQ].grade,1);C.submitAnswer(s,bank,task,firstQ,bank.BY_ID[firstQ].answer.split(''),now);C.finishTask(s,now+2000);C.save(s)});
+check(child('child-1',()=>C.load().progress[firstQ].right),1);check(child('child-second',()=>C.load().progress[firstQ]),undefined);check(child('child-second',()=>C.appState().done),undefined);
+window.KBBrain.resume();now+=30000;window.KBBrain.tickNow();check(child('child-1',()=>C.load().gateState.accumulatedSec),30);check(child('child-second',()=>C.load().gateState.accumulatedSec),90);
+window.KBBrain.pause();now+=600000;window.KBBrain.tickNow();check(child('child-second',()=>C.load().gateState.accumulatedSec),90);window.KBBrain.resume();now+=30000;window.KBBrain.tickNow();check(child('child-1',()=>C.load().gateState.force),true);check(child('child-second',()=>C.load().gateState.force),true);
+child('child-second',()=>{const s=C.load();const task=C.buildTask(s,bank,now);check(bank.BY_ID[task.questionIds[0]].grade,3);C.save(s)});check(C.familyWork().id,'child-second');
+child('child-1',()=>{const s=C.load();s.gateState.force=false;C.save(s)});check(C.familyWork().id,'child-second');
+const before=store.kb_tv_cfg_v1;child('child-second',()=>{const s=C.load();s.gate.batchQuestions=3;C.saveConfig(s)});check(store.kb_tv_cfg_v1,before);
+family.viewingIds=['child-1'];store.kb_family_v1=JSON.stringify(family);child('child-second',()=>{const s=C.load();s.gateState.pending=null;s.gateState.force=false;C.save(s)});window.KBBrain.resume();now+=20000;window.KBBrain.tickNow();check(child('child-second',()=>C.load().gateState.accumulatedSec),0);
+const state=child('child-second',()=>C.load());assert.throws(()=>child('child-1',()=>C.save(state)),/拒绝写入/);count++;
+fs.mkdirSync('docs/reports/family-20261105',{recursive:true});fs.writeFileSync('docs/reports/family-20261105/core-family.json',JSON.stringify({passed:true,count,realFamilyDataModified:false},null,2));console.log('多孩子真实核心与计时回归：'+count+' 项通过');

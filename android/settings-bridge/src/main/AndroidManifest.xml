@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <permission android:name="com.kids.quizgate.permission.MANAGE_BOX_POLICY"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.kids.quizgate.permission.MANAGE_BOX_POLICY" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:label="闸门后台许可" android:allowBackup="false"
+        android:fullBackupContent="false" android:supportsRtl="true">
+        <service android:name=".PolicyService" android:exported="true"
+            android:permission="com.kids.quizgate.permission.MANAGE_BOX_POLICY" />
+        <receiver android:name=".PolicyReceiver" android:exported="true"
+            android:permission="com.kids.quizgate.permission.MANAGE_BOX_POLICY" />
+        <receiver android:name=".BootPolicyReceiver" android:exported="true"
+            android:directBootAware="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

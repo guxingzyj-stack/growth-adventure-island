@@ -1,0 +1,28 @@
+/* TV WebView focus: paint inside the rounded button; no outer rings or platform decoration. */
+body.gatebody button,body.tvbody .gopt,body.tvbody .gbtn{
+ -webkit-appearance:none!important;appearance:none!important;
+ outline:none!important;outline-offset:0!important;box-shadow:none!important;transform:none!important;
+ border-style:solid;border-width:3px!important;box-sizing:border-box;background-image:none;
+}
+body.gatebody button:focus,body.tvbody .gopt:focus,body.tvbody .gbtn:focus{
+ outline:none!important;box-shadow:none!important;border-color:#b87913!important;
+ background-color:#fff0c4;
+}
+body.gatebody button.primary:focus,body.tvbody .gbtn.primary:focus{background-color:#ffb52d}
+body.gatebody button.on:focus,body.gatebody button.selected:focus{background-color:#e8f0db!important}
+body.gatebody button:active{background-color:#ffe3a3}
+body.gatebody button:focus::before,body.gatebody button:focus::after,
+body.tvbody .gopt:focus::after,body.tvbody .gbtn:focus::after{content:none!important;display:none!important}
+body.gatebody button:disabled{outline:none!important;box-shadow:none!important;transform:none!important}
+body.gatebody button:disabled:not(.gopt){opacity:.48;cursor:default}
+body.gatebody button::-moz-focus-inner{border:0;padding:0}
+/* Keep the answer action and its illustrated help button on the same baseline. */
+body.gatebody #gateActions>.gbtn{height:7vh;display:inline-flex;align-items:center;justify-content:center}
+body.gatebody #gateActions .tutor-mascot{width:2.8vw;height:4.5vh;min-width:0;min-height:0;margin-right:.7vw}
+/* Small vector/data diagrams share the question scroll area; no image downloads. */
+.question-read-status{font-size:1.3vw;color:#74451d;align-self:center;max-width:21vw;line-height:1.35}.question-read-status:empty{display:none}
+.question-visual{margin:8px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#183b38;font-size:clamp(20px,1.6vw,28px)}
+.question-visual small{font-size:.7em}.qdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#356e5a;flex-shrink:0}.qdot-row{display:flex;gap:9px;height:20px;align-items:center}.qarray{padding:5px 10px;background:#f5edcf;border-radius:8px}.qgroups{display:flex;gap:6px;flex-wrap:wrap;max-width:750px}.qgroup{display:grid;grid-template-columns:repeat(3,14px);gap:4px;padding:7px;border:1px solid #b7c9af;border-radius:9px}.qtable{border-collapse:collapse;font-size:1em}.qtable th,.qtable td{border:1px solid #c3c5a5;padding:3px 18px;text-align:center}.qtable th{background:#eee9cf}.qmap{font-size:1em;text-align:center}.qmap>div{display:grid;grid-template-columns:repeat(3,100px);gap:2px}.qmap span{padding:2px 8px;border:1px solid #d8d1b8;min-height:1em}.qruler{width:min(560px,70vw);height:80px}
+@media(max-height:760px){.question-visual{margin:4px 0 6px}.qdot-row{height:15px;gap:7px}.qdot{width:10px;height:10px}.qgroup{grid-template-columns:repeat(3,10px);padding:5px;gap:3px}.qtable th,.qtable td{padding:1px 12px}.qruler{height:68px}.qmap span{padding:0 6px}}
+.qclock{height:150px;width:150px}.qabacus{height:150px;width:300px}.qdivision{min-width:125px;font:24px/1.05 monospace;text-align:right;padding:0 16px}.qdivision-top{padding:0 5px 4px}.qdivision-divisor{display:inline-block;padding-right:9px}.qdivision-dividend{display:inline-block;border-left:2px solid #315950;border-top:2px solid #315950;min-width:44px;padding:4px 5px}.qdivision-product{border-bottom:2px solid #315950;padding:0 5px 4px;margin-left:36px}.qdivision-remainder{padding:3px 5px}.qdivision-tail{font:15px/1.3 sans-serif;margin-top:8px}
+@media(max-height:760px){.qclock{height:118px;width:118px}.qabacus{height:125px;width:250px}.qdivision{font-size:22px}}

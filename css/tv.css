@@ -1,0 +1,449 @@
+/* 电视模式样式
+ *
+ * 设计原则：电视上要看 3 米远，字要大、对比要强、焦点要一眼可见。
+ * 弹层刻意做成「电视原生感」——不套品牌色、不用弹窗广告那套文案，
+ * 就是一个朴素的「该做练习了」面板，做完就消失。孩子对原厂弹窗不抵触，我们要的就是这个效果。
+ *
+ * 配色：暖调浅色系。
+ *   之前用的是近黑背景 + 冷灰面板，像监控后台，孩子看着压抑。
+ *   现在换成米白底 + 白卡片 + 柔和天蓝，像一台电视的系统界面，
+ *   亮但不刺眼，跟家里的电视搭，也不抢孩子片子的注意力。
+ */
+
+:root {
+  --tv-bg: #f3efe8;          /* 页面底：暖米白，不用纯白（纯白在电视上太冲） */
+  --tv-panel: #ffffff;       /* 卡片 / 弹层底 */
+  --tv-line: #e3ddd1;        /* 描边：暖灰 */
+  --tv-text: #2f3338;        /* 正文：深炭灰 */
+  --tv-muted: #636c79;       /* 次要文字（电视上要看得清，别太浅） */
+  --tv-accent: #3d7fd0;      /* 主色：柔和天蓝 */
+  --tv-accent-soft: #eaf2fb; /* 主色浅底 */
+  --tv-ok: #2f9e6e;          /* 对了 */
+  --tv-bad: #cf5a52;         /* 错了 */
+  --tv-warn: #dd8a1c;        /* 遥控器焦点 */
+  --tv-shadow: 0 10px 30px rgba(90, 76, 58, .10);
+}
+
+* { box-sizing: border-box; }
+
+body.tvbody {
+  margin: 0;
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ================= 模拟电视画面 ================= */
+#tvScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 34px;
+  gap: 20px;
+}
+.tv-top {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 18px; color: var(--tv-muted);
+}
+.tv-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border: 1px solid var(--tv-line); border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+}
+.tv-playing {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px;
+  background: linear-gradient(160deg, #fdfbf7, #f5f1e9);
+  border: 1px solid var(--tv-line);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: var(--tv-shadow);
+}
+.tv-playing .tv-wave {
+  width: 92px; height: 92px; border-radius: 50%;
+  border: 3px solid var(--tv-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+  animation: tvpulse 2.4s ease-in-out infinite;
+}
+@keyframes tvpulse { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.09); opacity: 1; } }
+.tv-playing p { margin: 0; font-size: 20px; }
+.tv-hint { color: var(--tv-muted); font-size: 15px !important; }
+
+.tv-panel { display: flex; flex-direction: column; gap: 14px; }
+.tv-stat-row { display: flex; gap: 14px; }
+.tv-stat-row > div {
+  flex: 1; background: var(--tv-panel); border: 1px solid var(--tv-line);
+  border-radius: 14px; padding: 14px 16px; box-shadow: var(--tv-shadow);
+}
+.tv-stat-row b { display: block; font-size: 30px; line-height: 1.15; }
+.tv-stat-row span { font-size: 14px; color: var(--tv-muted); }
+.tv-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.tv-note { margin: 0; font-size: 14px; color: var(--tv-muted); }
+
+button {
+  font-family: inherit; font-size: 17px; color: var(--tv-text);
+  background: #fff; border: 1px solid var(--tv-line);
+  border-radius: 10px; padding: 11px 18px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(90, 76, 58, .06);
+}
+button:hover { background: #faf7f1; }
+button:focus { outline: none; }
+button.primary { background: var(--tv-accent); border-color: var(--tv-accent); color: #fff; }
+
+/* ================= 弹层（该做练习了） ================= */
+
+/* 真机全屏弹层页（gate.html）：
+ * 这一页盖在视频 App 上面，所以整屏必须不透明——
+ * 半透明遮罩在电脑上是有意为之（透出后面的画面显得轻），
+ * 但在真机上后面是别的 App，透出来会露馅。 */
+body.gatebody { background: var(--tv-bg); }
+body.gatebody .gate { background: var(--tv-bg); }
+
+.gate {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50;
+  /* 暖调半透明遮罩：压得住底下的画面，又不是封死一片黑 */
+  background: rgba(58, 48, 38, .52);
+  display: flex; align-items: center; justify-content: center;
+  padding: 26px;
+}
+.gate[hidden] { display: none; }
+
+/* 出题中的等待提示（只在 gate.html 里用，电视上加载题库要几秒） */
+.gate-loading {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px;
+  background: var(--tv-bg);
+}
+.gate-loading[hidden] { display: none; }
+.gl-title { font-size: 26px; font-weight: 700; color: var(--tv-text); }
+.gl-sub { font-size: 17px; color: var(--tv-muted); }
+.gl-spin {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 5px solid var(--tv-line); border-top-color: var(--tv-accent);
+  animation: glspin 1s linear infinite;
+}
+@keyframes glspin { to { transform: rotate(360deg); } }
+.gate-inner {
+  /* ⚠️ 这里**不能用** min(1680px, 100%)。
+   *   CSS 的 min()/max() 数学函数是 Chrome 79+ 才有的，
+   *   这台电视的 WebView 更老——**不认识的写法会被整条丢掉**，
+   *   于是 width 退回 auto，卡片就缩成「内容多宽就多宽」，
+   *   缩在屏幕左上角，右半屏全是空的（真机截图查出来的）。
+   *   老写法 width + max-width 在任何浏览器都认。 */
+  width: 100%;
+  max-width: 1680px;
+  max-height: 100%;
+  /* 竖向 flex：题干区滚动，操作按钮和页脚固定在底部 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--tv-panel);
+  border: 1px solid var(--tv-line);
+  border-radius: 20px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 24px 70px rgba(58, 48, 38, .28);
+}
+.gate-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 头部：一行两件事——左边第几题，右边什么题。
+   之前是「标题 + 一行六样东西的元信息」，占掉半屏，孩子只看见一堆字。 */
+.gate-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px 20px; margin-bottom: 22px;
+  flex-wrap: wrap;            /* 屏幕窄的时候，右边那行换到下面去，不要挤在一起 */
+}
+.gate-prog { font-size: 27px; font-weight: 700; color: var(--tv-accent); white-space: nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.gate-meta {
+  font-size: 16px; color: var(--tv-muted); text-align: right;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 题干：不套框了。大字直接放在纸上，比「一个框里一段话」干净得多。 */
+.gate-stem {
+  font-size: 30px; line-height: 1.5; font-weight: 600; margin-bottom: 26px;
+  color: var(--tv-text);
+}
+.gate-opts { display: flex; flex-direction: column; gap: 12px; }
+.gopt {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; text-align: left;
+  font-size: 22px; padding: 16px 18px;
+  border-radius: 14px; border: 2px solid var(--tv-line);
+  background: #fff;
+  /* 选项是 <button>：不写这两行，长选项不会换行，
+     而是把框撑破、整个页面出现横向滚动条（窄屏上尤其明显）。 */
+  min-width: 0; white-space: normal;
+}
+.gopt .gtext { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.gopt .gletter {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f1ede5; color: var(--tv-text); font-weight: 700; font-size: 20px;
+}
+.gopt.on { border-color: var(--tv-accent); background: var(--tv-accent-soft); }
+.gopt.on .gletter { background: var(--tv-accent); color: #fff; }
+/* 焦点必须一眼可见：放大 + 亮边 */
+.gopt:focus, .gbtn:focus {
+  outline: none;
+  border-color: var(--tv-warn);
+  box-shadow: 0 0 0 4px rgba(221, 138, 28, .26);
+  transform: scale(1.015);
+}
+.gate-note {
+  margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+  font-size: 18px; line-height: 1.6;
+  display: none;
+}
+.gate-note.show { display: block; }
+.gate-note.ok { background: #eaf7f0; border: 1px solid #a8dcc2; color: #1f6b4c; }
+.gate-note.bad { background: #fdeceb; border: 1px solid #efb4ae; color: #a13f38; }
+.gate-note .gn-title { font-weight: 700; margin-bottom: 6px; }
+.gate-note .gn-ans { font-weight: 700; margin: 8px 0; }
+/* 简答题上方那行提示文字 */
+.gate-hint { font-size: 18px; color: var(--tv-muted); margin-bottom: 10px; }
+/* 参考答案：以前是拿「选项」样式套的，看着像一道可点的题，容易点错。
+   单独给一个样式：就是个淡底的答案块。 */
+.gate-ans {
+  padding: 18px 22px; border-radius: 14px;
+  background: #faf7f1; border: 1px solid var(--tv-line);
+  font-size: 22px; line-height: 1.6;
+}
+.gate-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; flex: 0 0 auto; }
+.gbtn { font-size: 20px; padding: 13px 24px; border-radius: 12px; }
+.gbtn.primary { background: var(--tv-accent); border-color: var(--tv-accent); }
+.gate-foot { margin-top: 14px; font-size: 14px; color: var(--tv-muted); flex: 0 0 auto; }
+
+/* ================= 电视大屏（真实电视 1920×1080） =================
+ * 上面的样式是按「电视浏览器 1080p、手机远程看」设计的中间值；
+ * 上了大屏统一放大一档，保证 3 米外能看清、遥控器焦点够大。
+ */
+@media (min-width: 1000px) {
+  #tvScreen { padding: 44px 56px; gap: 26px; }
+  .tv-top { font-size: 24px; }
+  .tv-badge { padding: 8px 20px; }
+  .tv-playing .tv-wave { width: 150px; height: 150px; font-size: 62px; }
+  .tv-playing p { font-size: 32px; }
+  .tv-hint { font-size: 21px !important; }
+  .tv-stat-row > div { padding: 20px 24px; }
+  .tv-stat-row b { font-size: 44px; }
+  .tv-stat-row span { font-size: 19px; }
+  .tv-note { font-size: 19px; }
+  button { font-size: 23px; padding: 15px 26px; }
+  .gate { padding: 40px; }
+  .gate-inner { width: 100%; max-width: 1500px; padding: 40px 46px 44px; border-radius: 26px; }
+  .gate-prog { font-size: 36px; }
+  .gate-meta { font-size: 21px; }
+  .gate-stem { font-size: 40px; line-height: 1.5; margin-bottom: 30px; }
+  .gate-opts { gap: 16px; }
+  .gopt { font-size: 30px; padding: 22px 26px; border-radius: 18px; gap: 20px; }
+  .gopt .gletter { width: 56px; height: 56px; font-size: 28px; border-radius: 14px; }
+  .gate-ans { font-size: 27px; padding: 24px 28px; border-radius: 18px; }
+  .gate-note { font-size: 25px; margin-top: 22px; padding: 18px 22px; }
+  .gate-actions { margin-top: 26px; gap: 16px; }
+  .gbtn { font-size: 27px; padding: 18px 34px; border-radius: 16px; }
+  .gate-foot { font-size: 19px; margin-top: 18px; }
+}
+
+/* 真·全屏（1920×1080 这类真电视）。
+ *
+ * 用户反馈：「题目并没有全屏显示，它只是在屏幕的局部，还有百分之十的空余，
+ * 导致题目显示不完整」。
+ *
+ * 之前大屏规则把答题卡片宽度限死在 1500px，1920 的屏上两侧各留了 11% 的空隙——
+ * 正好是那「百分之十」。这里把卡片铺满整块屏幕，
+ * 只把**内容**（题干、选项、按钮）限制在 1680px 以内居中：
+ *   · 观感上不再是「屏幕中间一块」，就是整屏
+ *   · 题干和选项依然有合理的行宽，不会拉成一整行
+ *   · 竖向空间也多了，长题目不容易挤
+ */
+@media (min-width: 1600px) {
+  .gate { padding: 0; }
+  .gate-inner {
+    width: 100%; max-width: none; height: 100%; max-height: 100%;
+    border: none; border-radius: 0; box-shadow: none;
+    padding: 34px 46px 38px;
+  }
+  .gate-head, .gate-meta, .gate-scroll, .gate-actions, .gate-foot {
+    width: 100%; max-width: 1680px; margin-left: auto; margin-right: auto;
+  }
+  .gate-stem { font-size: 44px; }
+  .gopt { font-size: 32px; }
+  .gate-prog { font-size: 40px; }
+  .gate-meta { font-size: 23px; }
+}
+
+/* 矮屏（720p 电视、部分笔记本屏）：把弹层压紧，别让内容溢出太多。
+ * 放在大屏规则之后——1280×720 两种都匹配时，以压紧的这套为准。 */
+@media (max-height: 800px) {
+  .gate { padding: 14px; }
+  /* 这台电视的 CSS 视口是 960×540（物理 1920×1080，density=2），
+     所以 width: 100% 才是「铺满整块屏」——不能用 min()（老 WebView 不认）。 */
+  .gate-inner { width: 100%; max-width: none; padding: 16px 22px 18px; border-radius: 16px; }
+  .gate-prog { font-size: 22px; }
+  .gate-meta { font-size: 14px; }
+  .gate-stem { font-size: 24px; line-height: 1.45; margin-bottom: 15px; }
+  .gate-opts { gap: 9px; }
+  .gopt { font-size: 19px; padding: 12px 15px; border-radius: 12px; gap: 12px; }
+  .gopt .gletter { width: 34px; height: 34px; font-size: 18px; border-radius: 9px; }
+  .gate-ans { font-size: 18px; padding: 12px 15px; border-radius: 12px; }
+  .gate-note { font-size: 16px; margin-top: 11px; padding: 11px 13px; }
+  .gate-actions { margin-top: 13px; gap: 10px; }
+  .gbtn { font-size: 18px; padding: 10px 19px; border-radius: 10px; }
+  .gate-foot { margin-top: 9px; font-size: 13px; }
+}
+
+/* ================= 家长端 ================= */
+body.parentbody {
+  margin: 0; background: #f4f6f9; color: #1e242c;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+}
+.pwrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 60px; }
+.phead { margin-bottom: 20px; }
+.phead h1 { margin: 0 0 6px; font-size: 25px; }
+.phead p { margin: 0; color: #67717e; font-size: 14px; }
+.pstatus { margin: 0 0 14px; }
+
+/* 分页切换：手机上把「设置」和「完成度」分开，不再是一长条 */
+.ptabs { display: flex; gap: 8px; }
+.ptab {
+  font-family: inherit; font-size: 16px; padding: 10px 20px;
+  border: 1px solid #d3d9e0; background: #fff; color: #1e242c; cursor: pointer;
+}
+.ptab.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+.pcard {
+  background: #fff; border: 1px solid #e3e7ec; border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 18px;
+}
+.pdetails > summary {
+  cursor: pointer; font-weight: 600; font-size: 16px;
+  list-style: none; padding: 2px 0;
+}
+.pdetails > summary::-webkit-details-marker { display: none; }
+.pdetails > summary::before { content: "▸ "; color: #67717e; }
+.pdetails[open] > summary::before { content: "▾ "; }
+.pdetails > summary::-webkit-details-marker { display: none; }
+.pdetails > *:not(summary) { margin-top: 12px; }
+.pnote-inline { font-weight: 400; color: #67717e; font-size: 13px; }
+.psub { font-size: 14px; margin: 20px 0 8px; color: #47505c; }
+.ptable-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pcard h2 { margin: 0 0 4px; font-size: 17px; }
+.pcard .pdesc { margin: 0 0 16px; color: #7a838f; font-size: 13px; }
+.prow { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.pfield { display: flex; flex-direction: column; gap: 6px; }
+.pfield > span { font-size: 13px; color: #67717e; }
+.pfield input[type="number"], .pfield input[type="text"], .pfield select {
+  font-family: inherit; font-size: 15px; padding: 8px 10px;
+  border: 1px solid #d3d9e0; border-radius: 8px; background: #fff; min-width: 92px;
+}
+.pchips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pchip {
+  font-size: 14px; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid #d3d9e0; background: #fff; cursor: pointer; user-select: none;
+}
+.pchip.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.punits { max-height: 210px; overflow: auto; border: 1px solid #e3e7ec; border-radius: 10px; padding: 10px; background: #fbfcfd; }
+.punits .pchip { font-size: 13px; padding: 5px 10px; }
+.pstats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.pstat { flex: 1; min-width: 130px; background: #f7f9fb; border: 1px solid #e3e7ec; border-radius: 12px; padding: 13px 15px; }
+.pstat b { display: block; font-size: 25px; }
+.pstat span { font-size: 13px; color: #67717e; }
+.pbar { height: 9px; background: #e6eaef; border-radius: 999px; overflow: hidden; }
+.pbar i { display: block; height: 100%; background: #2563eb; }
+.pbars { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding-top: 8px; }
+.pbars .pb { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pbars .pb i { display: block; width: 100%; background: #2563eb; border-radius: 5px 5px 0 0; min-height: 2px; }
+.pbars .pb em { font-style: normal; font-size: 12px; color: #67717e; }
+.ptable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ptable th, .ptable td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f4; }
+.ptable th { color: #67717e; font-weight: 600; }
+.pbtn {
+  font-family: inherit; font-size: 14px; padding: 8px 16px; border-radius: 8px;
+  border: 1px solid #d3d9e0; background: #fff; cursor: pointer;
+}
+.pbtn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.pbtn.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.pnote { font-size: 13px; color: #67717e; margin: 10px 0 0; }
+.pdone { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.pchip-check { display: inline-flex; gap: 8px; align-items: center; }
+.phead { padding: 22px max(20px, calc((100% - 1040px) / 2)) 12px; margin: 0; }
+.ptab { text-decoration: none; text-align: center; border-radius: 9px; }
+.parent-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.parent-fieldset:disabled { opacity: .62; }
+.parent-message { padding: 12px 14px; border-radius: 10px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e40af; white-space: pre-wrap; }
+.parent-message.error { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.parent-message[hidden], [hidden] { display: none !important; }
+.pfield.pgrow { flex: 1; min-width: 180px; }
+.pfield input[type="password"], .pfield input[type="url"], .pfield textarea { font: inherit; padding: 10px; border: 1px solid #d3d9e0; border-radius: 8px; min-width: 0; }
+.pbtn:disabled { opacity: .5; cursor: default; }
+.save-panel { box-shadow: 0 6px 22px #17255414; }
+.save-panel p { margin-top: 0; }
+body.parentbody[data-page="setup"] .pcard[data-page="board"],
+body.parentbody[data-page="board"] .pcard[data-page="setup"],
+body.parentbody[data-page="board"] .parent-fieldset[data-page="setup"] { display: none; }
+
+/* ================= 家长端 · 手机 =================
+ * 家长端是手机浏览器打开的（局域网访问电视上的 HTTP 服务），
+ * 所以窄屏下按「一屏能看完一块」来排：分页切换、控件加大、表格横滑。
+ */
+@media (max-width: 700px) {
+  body.parentbody { font-size: 16px; }
+  .pwrap { padding: 12px 12px 40px; }
+
+  .phead {
+    position: sticky; top: 0; z-index: 20;
+    background: #f4f6f9; margin-bottom: 12px; padding: 10px 12px 0;
+    box-shadow: 0 1px 0 #e3e7ec;
+  }
+  .phead h1 { font-size: 19px; margin-bottom: 2px; }
+  .pstatus { font-size: 12.5px; color: #67717e; margin-bottom: 8px; line-height: 1.4; }
+  .ptabs { display: flex; gap: 8px; padding-bottom: 8px; }
+  .ptab { flex: 1; padding: 12px 8px; font-size: 16px; border-radius: 10px 10px 0 0; }
+
+  /* 只显示当前页 */
+  body.parentbody[data-page="setup"] .pcard[data-page="board"] { display: none; }
+  body.parentbody[data-page="board"] .pcard[data-page="setup"] { display: none; }
+  body.parentbody[data-page="board"] .pdetails[data-page="setup"] { display: none; }
+
+  .pcard { padding: 16px 14px; border-radius: 12px; margin-bottom: 12px; }
+  .pcard h2 { font-size: 17px; }
+  .pcard .pdesc { font-size: 13px; margin-bottom: 12px; }
+
+  /* 表单一列，控件够大好按 */
+  .prow { flex-direction: column; align-items: stretch; gap: 12px; }
+  .pfield { gap: 5px; }
+  .pfield > span { font-size: 13.5px; }
+  .pfield input[type="number"], .pfield input[type="text"], .pfield select {
+    font-size: 17px; padding: 12px 12px; min-width: 0; width: 100%;
+    border-radius: 10px; background: #fbfcfd;
+  }
+  .pchips { gap: 8px; }
+  .pchip { font-size: 15px; padding: 10px 15px; border-radius: 999px; }
+  .pchip-check { border-radius: 10px; padding: 12px 14px; width: 100%; }
+  .pchip-check input[type="checkbox"] { width: 20px; height: 20px; }
+
+  .punits { max-height: 260px; }
+  .punits .pchip { font-size: 14px; padding: 9px 12px; }
+
+  .pstats { gap: 8px; }
+  .pstat { min-width: 0; padding: 12px 10px; }
+  .pstat b { font-size: 21px; }
+  .pstat span { font-size: 12px; }
+  .pbars { height: 100px; gap: 6px; }
+  .pbars .pb em { font-size: 11px; }
+
+  .ptable { font-size: 13.5px; min-width: 380px; }
+  .ptable th, .ptable td { padding: 9px 8px; }
+
+  .pbtn { font-size: 16px; padding: 12px 16px; width: 100%; }
+  .prow .pbtn { width: 100%; }
+}

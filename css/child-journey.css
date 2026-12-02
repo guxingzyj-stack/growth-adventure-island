@@ -1,0 +1,55 @@
+.learning-screen.journey-page,.adventure-screen.journey-finish{padding:4vh 5vw 4vh 40vw;background:#fff9ec url('../assets/adventure/hub-journey-v1.webp') center/100% 100% no-repeat fixed;overflow-x:hidden}
+.adventure-screen.journey-finish{background-image:url('../assets/adventure/hub-growth-v1.webp')}
+.learning-screen.journey-page>.child-learning-head,.learning-screen.journey-page>.study-heading,.learning-screen.journey-page>h1{background:none;margin-left:0;margin-right:0;padding:0}
+.journey-page .study-sprite,.journey-page .child-learning-head img{display:none}
+.learning-screen.journey-page h1,.adventure-screen.journey-finish h1{font-size:3vw;text-align:left;overflow-wrap:break-word}
+.journey-page .adventure-brand{margin:0;font-size:1.45vw}
+.journey-page>.child-learning-head{min-height:4vh}
+.journey-page .gbtn,.journey-finish .gbtn{min-height:7vh;font-size:1.75vw;white-space:normal}
+.journey-card{background:#fffdf5;border:2px solid #d9cfb4;border-radius:20px;padding:2.5vh 2vw;min-width:0}
+.journey-card h2{font-size:2.45vw;line-height:1.28;overflow-wrap:break-word}
+.journey-page .course-recommend{padding-top:1.7vh;padding-bottom:1.2vh}
+.journey-chip,.journey-facts span{display:inline-block;background:#e5efdc;color:#305b43;padding:.6vh 1vw;border-radius:20px;font-size:1.5vw;font-weight:700}
+.journey-facts span{margin:0 .65vw .7vh 0}
+.journey-page .course-recommend>.gbtn,.journey-page .study-result-actions .gbtn,.journey-finish .reward-actions .gbtn{margin:0 .85vw 1vh 0}
+.journey-page #learningChoices{padding:1vh 0 0}
+.journey-page .learning-mode{display:flex;align-items:center;margin-right:.65vw;min-width:0;justify-content:center;color:#305b43}
+.journey-page .learning-mode:last-child{margin-right:0}
+.journey-page .learning-courses .gbtn{margin:0 .8vw 1vh 0;text-align:left;overflow-wrap:break-word}
+.journey-mark{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#e8edda;color:#3b634d;width:3.1vw;height:3.1vw;border-radius:50%;font-size:1.8vw;margin-right:.65vw}
+.recommended .journey-mark{background:#ffe4a3;color:#734a09}
+.journey-metrics{display:flex;flex-wrap:wrap;margin:1vh -.4vw}
+.journey-metrics>div{flex:1 1 0;min-width:8vw;margin:.55vh .4vw;padding:1.3vh .8vw;background:#eaf0e0;border-radius:14px;text-align:center}
+.journey-metrics strong,.journey-metrics span{display:block;overflow-wrap:break-word}
+.journey-metrics strong{font-size:2.7vw;line-height:1.25}
+.journey-metrics span,.journey-page .journey-note{font-size:1.6vw;color:#38594b}
+.journey-route .route-stop{display:flex;align-items:center;margin-bottom:1.4vh;padding:1.45vh 1.4vw}
+.journey-route .recommended{border-color:#c89b49;background:#fff9e4}
+.route-stop>div{flex:1;min-width:0;margin:0 1vw}
+.route-stop h2{font-size:2vw;margin:.4vh 0}
+.route-stop .gbtn{flex:none;margin:0}
+.journey-report .study-skill{margin-right:.55vw;padding:1.3vh 1vw}
+.journey-report .study-skill h3{font-size:1.65vw;overflow-wrap:break-word}
+.journey-page .learning-progress{font-size:2.5vw;font-weight:bold;margin:2vh 0 1vh}
+.journey-page .learning-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+.journey-page .learning-actions>.gbtn{width:auto;margin:0 .85vw 1vh 0}
+.journey-page.learning-lesson .learning-content{min-height:0;padding-left:2vw}
+.journey-page.learning-lesson .learning-content:before{content:none}
+.journey-page.learning-lesson .learning-actions{flex-direction:row;align-items:center;gap:1vw}
+.journey-page.learning-lesson .learning-actions .gbtn{min-width:0}
+.journey-meter{width:100%;height:2vh;border:0;border-radius:10px;overflow:hidden;background:#dedfcf;color:#51815c}
+.journey-meter::-webkit-progress-bar{background:#dedfcf}
+.journey-meter::-webkit-progress-value{background:#51815c}
+.journey-page .learning-message:empty,.question-route .study-feedback:empty{display:none}
+.question-route .study-feedback[data-result=right],#gate .gate-note.ok{background:#e9f1df;border-left:5px solid #588260}
+.question-route .study-feedback[data-result=review],#gate .gate-note.bad{background:#fff0d3;border-left:5px solid #b37c31}
+.question-route .study-feedback[data-result=recorded]{background:#eaf0ec;border-left:5px solid #658474}
+.learning-screen.question-route #studyActions .question-help:not([hidden]){background:#eee9d9;border-radius:12px;padding:1vh .9vw;box-sizing:border-box}
+.journey-finish .reward-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;margin-top:2vh}
+.journey-finish .auto-return{color:#38594b;font-size:1.5vw;text-align:left}
+.hub-web .rank-badge,.hub-web .reward-emblem{display:inline-flex;align-items:center;justify-content:center;background:#ffebae;color:#754b0c;border:2px solid #d5ac53;border-radius:50%;font-weight:700}
+.hub-web .rank-badge{width:2.6vw;height:2.6vw;margin-right:.65vw;font-size:1.55vw}
+.hub-web .reward-emblem{width:5vw;height:5vw;margin:0 auto 1vh;font-size:2.8vw}
+.hub-web .hub-record .request-state{max-width:45%;border-radius:20px;padding:.6vh .8vw;background:#ece9df;color:#48554a;text-align:center}
+.hub-web .hub-record .waiting{background:#ffedc4;color:#724810}
+.hub-web .hub-record .accepted{background:#e6efdc;color:#285d41}

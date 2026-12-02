@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ 的备份/换机规则。
+  口令（kb_app）不要跟着换到别的设备——那是这台设备自己的局域网入口凭证。
+  做题记录（kb_tv）可以带走，换设备后接着用。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="kb_app.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="kb_app.xml" />
+    </device-transfer>
+</data-extraction-rules>

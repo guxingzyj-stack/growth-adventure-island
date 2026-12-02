@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>计时</title>
+<!--
+  真机上的「脑子页」：安卓服务里藏一个看不见的 WebView 加载它。
+  它只做一件事——按 tv-core.js 的规则判断「该不该弹题了」，
+  该弹的时候通知原生，原生再拉起全屏遮罩（gate.html）。
+
+  这一页不放题库，也不显示任何东西。
+-->
+</head>
+<body>
+<script>window.KB_DATA = [];</script>
+<script src="js/kb-bridge.js?v=519"></script>
+<script src="js/tv-core.js?v=553"></script>
+<script src="js/brain.js?v=553"></script>
+</body>
+</html>

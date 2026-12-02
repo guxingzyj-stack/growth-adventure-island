@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">成长冒险岛</string>
+    <string name="accessibility_label">看片识别</string>
+    <string name="accessibility_desc">监听窗口切换并恢复做题闸门；仅在答题窗口尝试接管话筒键，离开后放行给原助手。不读取屏幕内容。</string>
+    <string name="notif_channel">闸门常驻</string>
+    <string name="notif_title">成长冒险岛运行中</string>
+    <string name="notif_text">看片计时中，到点会自动弹出练习</string>
+
+    <!-- 启动器页面 -->
+    <string name="status_stopped">闸门未启动</string>
+    <string name="status_running">闸门运行中</string>
+
+    <!-- 三步流程（顺序 = 使用顺序，别打乱）
+         注：以前每一步上面都有一个「第 1 步 · 开启悬浮窗权限」这样的大标题，
+         2026-11 改版把设置页排紧成两列以后，那些标题就并进页面里了，
+         这里只留下按钮本身和必要的说明。 -->
+    <string name="btn_test_gate">试一次弹题</string>
+    <string name="btn_more">全部设置 ▾</string>
+    <string name="btn_less">收起设置 ▴</string>
+
+    <!-- 孩子用的大按钮区 -->
+    <string name="btn_start_tv">返回电视桌面</string>
+    <string name="btn_pick_watch_app_short">换一个</string>
+    <string name="watch_app_none">看片 App：还没选</string>
+    <string name="watch_app_set">看片 App：%1$s</string>
+    <string name="pick_watch_app_title">看动画片用哪个应用？</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- 开机先做题（主循环的入场券） -->
+    <string name="boot_quiz_on">开机先做题：开</string>
+    <string name="boot_quiz_off">开机先做题：关</string>
+    <string name="toast_boot_quiz_on">已开启：电视开机第一件事就是出题</string>
+    <string name="toast_boot_quiz_off">已关闭：开机直接开始计时</string>
+    <string name="boot_warn_off">「开机先做题」现在是关的 —— 电视开机后不会出题。</string>
+    <!-- 开机自启诊断 -->
+    <string name="btn_boot_test">试开机自启</string>
+    <string name="btn_autostart_settings">系统自启动</string>
+    <string name="boot_never_tried">开机自启：从来没收到过开机广播 —— 请点「系统自启动」把本应用放出来，不然每次开机都没人计时。</string>
+    <string name="boot_ok">开机自启：成功（%1$s 开机时自己起来了）</string>
+    <string name="boot_failed">开机自启：没起来（%1$s 那次开机）—— </string>
+    <!-- 看门狗心跳：让家长一眼看出闸门是被系统清掉了，还是拉起被拒了 -->
+    <string name="watchdog_waiting">看门狗：已挂上，2 分钟内会第一次检查</string>
+    <string name="watchdog_ok">看门狗：正常（%1$s 检查过，闸门被清掉也能自己回来）</string>
+    <string name="watchdog_never">看门狗：一次都没响过 —— 系统多半已经把本应用清掉了。请点「系统自启动」，在系统里允许本应用后台运行 / 自启动，否则闸门会悄悄失效。</string>
+    <string name="watchdog_dead">看门狗心跳停了（最后一次 %1$s）—— 系统多半已经把本应用清掉了。请点「系统自启动」，在系统里允许本应用后台运行 / 自启动，否则闸门会悄悄失效。</string>
+    <string name="watchdog_fail">看门狗上次没能把闸门拉起来：%1$s</string>
+    <string name="boot_svc_line">闸门最近一次启动：%1$s（%2$s）</string>
+    <string name="toast_boot_test_sent">正在按开机的方式启动，稍等一下…</string>
+    <string name="toast_boot_test_fail">启动失败：%1$s</string>
+    <string name="toast_autostart_jump">正在打开系统设置…如果本应用自己退出了，回桌面点图标再打开就行。</string>
+    <string name="toast_autostart_manual">这台电视打不开自启动设置页。请到系统设置里找「应用管理 / 权限管理 / 自启动」，把「成长冒险岛」的自启动打开。</string>
+    <string name="toast_battery_jump">正在打开「电池优化 / 省电」设置…请把「成长冒险岛」设成「不受限制 / 允许后台运行」，不然它退到后台就会被系统清掉。</string>
+    <string name="toast_battery_manual">这台电视打不开电池优化设置页。请到系统设置里找「省电 / 电池 / 后台管理」，把「成长冒险岛」设成「不受限制」。</string>
+
+    <!-- 弹层方式（电视不给悬浮窗权限时的备用路） -->
+    <string name="mode_overlay">弹层：悬浮窗</string>
+    <string name="mode_fs">弹层：全屏通知</string>
+    <string name="mode_activity">弹层：全屏页</string>
+    <string name="mode_dream">弹层：系统屏保</string>
+    <string name="mode_pick_title">选一种弹题方式</string>
+    <string name="mode_desc_overlay">首选：悬浮窗 —— 答题页盖在画面上，视频照常播。不行会自动换下一条。</string>
+    <string name="mode_desc_fs">首选：全屏通知 —— 不用权限，由系统把答题页弹出来。不行会自动换下一条。</string>
+    <string name="mode_desc_activity">首选：全屏页 —— 不用权限，但弹的时候视频会暂停一下。不行会自动换下一条。</string>
+    <string name="mode_desc_dream_warn">⚠️ 系统屏保：实测在这台电视上它一触发就把应用弄停了，已经不再用于自动弹题。自动弹题会改用「全屏页」。要改回去请点上面的按钮。</string>
+    <string name="btn_dream_settings">屏保设置</string>
+    <string name="btn_direct_gate">直接答题页</string>
+    <string name="last_result_ok">上次尝试：没报错。</string>
+    <string name="last_result_fail">上次尝试没弹出来：%1$s</string>
+    <string name="overlay_path">找不到开关就手动去：设置 → 应用 → 特殊应用权限（或「权限管理」）→ 显示在其他应用上层 → 找到「成长冒险岛」打开。\n有些电视这一项被删了，或者开了也不弹——那是国产 ROM 的另一道坎：设置里搜「后台弹出界面」，或到「开发者选项」把它打开。\n这两条都不行，就用下面的「备用全屏页」。</string>
+
+    <!-- 家长端 -->
+    <string name="btn_copy_addr">复制家长端</string>
+
+    <!-- 连接与诊断（这台电视没有 USB 口，只能靠局域网连进来查） -->
+    <string name="diag_addr_token_line">%1$s　　口令 %2$s</string>
+    <string name="diag_open_on">免口令诊断：开</string>
+    <string name="diag_open_off">免口令诊断：关</string>
+    <string name="btn_copy_token">复制口令</string>
+    <string name="btn_copy_diag">复制诊断报告</string>
+    <string name="toast_token_copied">口令已复制</string>
+    <string name="toast_diag_copied">诊断报告已复制，粘出来发过去就行</string>
+    <string name="toast_diag_open_on">已打开：同一个 Wi-Fi 下不用口令就能读诊断</string>
+    <string name="toast_diag_open_off">已关闭：读诊断需要口令</string>
+
+    <!-- 按钮 -->
+    <string name="btn_start">启动闸门</string>
+    <string name="btn_stop">停止闸门</string>
+    <string name="btn_overlay">悬浮窗权限</string>
+    <string name="btn_notif">权限设置</string>
+    <string name="btn_a11y">无障碍 / 开机恢复</string>
+    <string name="btn_battery">电池优化</string>
+    <string name="btn_app_details">应用设置</string>
+
+    <!-- 电视自带的儿童锁：外层硬边界，跳到系统设置里那几个页面 -->
+    <string name="btn_child_lock">电视的儿童锁</string>
+    <string name="btn_child_lock_apps">锁定哪些 App</string>
+    <string name="btn_child_lock_time">单次时长</string>
+    <string name="toast_child_lock_jump">正在打开电视自带的儿童锁设置…这是系统里的硬边界，就算本应用被关掉它照样管用。</string>
+    <string name="toast_child_lock_manual">这台电视打不开儿童锁设置页。请到系统设置里找「家长控制 / 儿童锁」。</string>
+
+    <!-- 屏幕截取：让电脑这边直接看到电视画面 -->
+    <string name="btn_screen">让电脑看看电视屏幕</string>
+    <string name="toast_screen_jump">正在打开系统的屏幕共享授权框…点「开始录制」或「立即开始」，电脑那边就能直接看到电视画面，不用再靠描述。</string>
+    <string name="toast_screen_ok">好了，电脑那边现在能直接看到电视画面了。</string>
+    <string name="toast_screen_fail">没能开截屏，请再点一次，并在系统弹出的框里同意。</string>
+    <string name="app_version">v%1$s（%2$d）</string>
+    <string name="label_port">端口</string>
+    <string name="hint_port">端口号</string>
+    <string name="tip_port">小提示：改完端口要重新点一次「启动闸门」才生效。</string>
+    <string name="warn_no_webview">这台电视没有 WebView 组件，弹出来的答题页会用不了。先确认电视系统里能装「Android System WebView」。</string>
+
+    <!-- 权限状态 -->
+    <string name="perm_overlay_ok">悬浮窗权限：已开</string>
+    <string name="perm_overlay_no">悬浮窗权限：未开（弹层需要）</string>
+    <string name="perm_notif_ok">通知权限：已开</string>
+    <string name="perm_notif_no">通知权限：未开（服务需要）</string>
+    <string name="perm_a11y_ok">无障碍：已开（辅助开机恢复）</string>
+    <string name="perm_a11y_no">无障碍：未开（部分盒子开机恢复可能延迟）</string>
+    <string name="perm_battery_ok">电池优化：已豁免</string>
+    <string name="perm_battery_no">电池优化：未豁免（与盒子后台许可分开判断）</string>
+    <string name="perm_box_background_ok">盒子后台运行许可：已允许</string>
+    <string name="perm_box_background_no">盒子后台运行许可：未允许，退到桌面后会被系统停止；需配置本应用的后台许可</string>
+    <string name="perm_fs_ok">全屏通知：已开</string>
+    <string name="perm_fs_no">全屏通知：未开（弹题最稳的一条路，去「权限设置」里打开）</string>
+    <string name="crash_line">上次崩溃：%1$s %2$s</string>
+    <string name="perm_selfcheck">系统已授予 %1$d / %2$d 项权限，其中悬浮窗：%3$s</string>
+    <string name="perm_overlay_ok_short">已开</string>
+    <string name="perm_overlay_no_short">未开</string>
+
+    <!-- 提示 -->
+    <string name="toast_started">已启动</string>
+    <string name="toast_start_failed">启动失败：%1$s</string>
+    <string name="toast_copied">地址已复制，粘到手机浏览器就能打开</string>
+    <string name="toast_copy_failed">复制失败，请手动记下来</string>
+    <string name="toast_perm_details">在「权限」里把能开的都打开：全屏通知、悬浮窗、后台弹出界面（这台电视上弹题最稳的一条是全屏通知）。</string>
+    <string name="toast_perm_manual">这台电视打不开应用详情页，请到「设置 → 应用管理 → 成长冒险岛」里手动开权限。</string>
+    <string name="toast_overlay_manual">这台电视打不开权限设置页。请到「设置 → 应用 → 特殊应用权限 → 显示在其他应用上层」里找到「成长冒险岛」并打开。</string>
+    <string name="toast_need_overlay">先开悬浮窗权限（第 1 步），不然弹层弹不出来</string>
+    <string name="toast_jump_settings">正在打开系统设置…如果本应用自己退出了，回桌面点图标再打开就行，权限不会丢。</string>
+    <string name="toast_mode_overlay">已切回悬浮窗方式</string>
+    <string name="toast_mode_fs">已切到全屏通知：不要权限，由系统把答题页弹出来</string>
+    <string name="toast_mode_activity">已切到全屏页：弹题时电视上的视频会暂停一下</string>
+    <string name="toast_mode_dream">已切到系统屏保：电视要能选应用才行</string>
+    <string name="toast_dream_settings">在列表里选「成长冒险岛」，之后电视空闲就显示我们的页面</string>
+    <string name="toast_dream_settings_fail">这台电视打不开屏保设置页，去「设置 → 显示 → 屏幕保护程序」里手动找</string>
+    <string name="notif_fs_channel">弹题</string>
+    <string name="notif_fs_title">该做练习了</string>
+    <string name="notif_fs_text">做完这批题就放你回去看电视</string>
+    <string name="main_broken">启动页面出错了：%1$s\n\n请把电视上的这个应用关掉重开一次。</string>
+    <string name="gate_resume_tip">可以接着看了。若画面暂停，用遥控器继续播放。</string>
+    <string name="toast_test_gate">正在弹题，稍等一下…</string>
+    <string name="toast_test_gate_failed">弹层拉不起来，请先确认悬浮窗权限已开</string>
+    <string name="toast_no_apps">这台电视上没有找到可以打开的应用</string>
+    <string name="toast_watch_app_picked">看片 App 选了：%1$s</string>
+    <string name="toast_pick_watch_app_first">先选一个看片 App 吧，不然做完题不知道送他去哪儿</string>
+    <string name="toast_watch_app_fail">没能打开看片 App，请重新选一个</string>
+</resources>

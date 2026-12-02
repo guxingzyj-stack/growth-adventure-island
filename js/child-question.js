@@ -1,0 +1,29 @@
+/* Shared child question presentation. Judgement and persistence stay with each task owner. */
+(function(){'use strict';
+ var C=window.KBTVCore;
+ function values(v){return Array.isArray(v)?v:typeof v==='string'?v.split(''):[];}
+ function options(q,picked,answer,attribute,diagnostic,reveal){
+  var chosen=values(picked),correct=values(q.answer),done=!!answer;
+  return (q.options||[]).map(function(text,i){var k=String.fromCharCode(65+i),selected=chosen.indexOf(k)>=0,yes=done&&!diagnostic&&reveal!==false&&correct.indexOf(k)>=0;
+   var label=yes?'正确':selected?'已选':'';
+   return '<button class="gopt'+(selected?' on':'')+(yes?' option-right':'')+(done&&selected&&correct.indexOf(k)<0&&!diagnostic?' option-wrong':'')+'" '+attribute+'="'+k+'" data-focus aria-pressed="'+selected+'"'+(done?' disabled':'')+'><span class="gletter">'+k+'</span><span class="gtext">'+C.esc(text)+'</span>'+(label?'<span class="option-state">'+label+'</span>':'')+'</button>';
+  }).join('');
+ }
+ function fit(holder,q){if(holder)holder.classList.toggle('long-options',(q.options||[]).some(function(s){return s.length>30;})||q.stem.length>150);}
+ function details(text){return text?'<p class="answer-explanation">'+C.esc(text)+'</p>':'';}
+ function visual(q){var v=q&&q.visual;if(!v||typeof v!=='object')return '';var html='',i,j;
+  function n(x,max){return Number.isInteger(x)&&x>=0&&x<=max;}
+  function cell(x){return C.esc(String(x).slice(0,40));}
+  function dots(count){return new Array(count+1).join('<i class="qdot"></i>');}
+  if(v.kind==='array'&&n(v.rows,9)&&n(v.cols,9)&&v.rows&&v.cols){for(i=0;i<v.rows;i++)html+='<div class="qdot-row">'+dots(v.cols)+'</div>';html='<div class="qarray" role="img" aria-label="'+v.rows+'行，每行'+v.cols+'个">'+html+'</div>';}
+  else if(v.kind==='groups'&&n(v.count,9)&&n(v.each,9)&&v.count&&v.each){for(i=0;i<v.count;i++)html+='<span class="qgroup">'+dots(v.each)+'</span>';html='<div class="qgroups" role="img" aria-label="'+v.count+'组，每组'+v.each+'个">'+html+'</div>';}
+  else if(v.kind==='table'&&Array.isArray(v.headers)&&v.headers.length<=4&&Array.isArray(v.rows)&&v.rows.length<=6){html='<table class="qtable"><thead><tr>'+v.headers.map(function(x){return '<th scope="col">'+cell(x)+'</th>';}).join('')+'</tr></thead><tbody>'+v.rows.map(function(row){return '<tr>'+(Array.isArray(row)?row:[]).slice(0,v.headers.length).map(function(x){return '<td>'+cell(x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+  else if(v.kind==='map'&&Array.isArray(v.cells)&&v.cells.length===9){html='<div class="qmap" role="img" aria-label="方位图：上北下南左西右东"><b>北 ↑</b><div>'+v.cells.map(function(x){return '<span>'+cell(x)+'</span>';}).join('')+'</div></div>';}
+  else if(v.kind==='ruler'&&n(v.total,20)&&v.total>0&&n(v.start,v.total)&&n(v.end,v.total)&&v.end>v.start){var w=520/v.total;html='<svg class="qruler" viewBox="0 0 560 66" role="img" aria-label="物体从刻度'+v.start+'到'+v.end+'"><rect x="'+(20+v.start*w)+'" y="1" width="'+((v.end-v.start)*w)+'" height="14" rx="3" fill="#eeb84c"/><path d="M20 34H540" stroke="#315950"/>';for(i=0;i<=v.total;i++)html+='<path d="M'+(20+i*w)+' 22v12" stroke="#315950"/><text x="'+(20+i*w)+'" y="51" text-anchor="middle" font-size="13" fill="#183b38">'+i+'</text>';html+='</svg><small>示意刻度，请按标数读，不按屏幕实际大小测量</small>';}
+  else if(v.kind==='clock'&&n(v.hour,12)&&v.hour>0&&n(v.minute,59)){html='<svg class="qclock" viewBox="0 0 160 160" role="img" aria-label="钟面'+v.hour+'时'+v.minute+'分"><circle cx="80" cy="80" r="75" fill="#fffdf6" stroke="#7a8f6f" stroke-width="3"/>';for(i=1;i<=12;i++){var angle=i*Math.PI/6;html+='<text x="'+(80+61*Math.sin(angle))+'" y="'+(85-61*Math.cos(angle))+'" text-anchor="middle" font-size="16" fill="#183b38">'+i+'</text>';}var ha=(v.hour%12+v.minute/60)*Math.PI/6,ma=v.minute*Math.PI/30;html+='<path d="M80 80L'+(80+35*Math.sin(ha))+' '+(80-35*Math.cos(ha))+'" stroke="#244e44" stroke-width="6" stroke-linecap="round"/><path d="M80 80L'+(80+51*Math.sin(ma))+' '+(80-51*Math.cos(ma))+'" stroke="#ba6c24" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="80" r="4" fill="#244e44"/></svg>';}
+  else if(v.kind==='division'&&n(v.dividend,99)&&n(v.divisor,9)&&v.divisor>0&&(v.hideResult===true||(n(v.quotient,9)&&n(v.remainder,8)&&v.remainder<v.divisor&&v.dividend===v.divisor*v.quotient+v.remainder))){html='<div class="qdivision" role="img" aria-label="'+(v.hideResult?'除法竖式，请计算商和余数':'除法竖式示意')+'"><div class="qdivision-top">'+(v.hideResult?'？':v.quotient)+'</div><div><span class="qdivision-divisor">'+v.divisor+'</span><span class="qdivision-dividend">'+v.dividend+'</span></div>'+(v.hideResult?'<div class="qdivision-tail">商、余数待填写</div>':'<div class="qdivision-product">'+(v.divisor*v.quotient)+'</div><div class="qdivision-remainder">'+v.remainder+'</div>')+'</div>';}
+  else if(v.kind==='abacus'&&Array.isArray(v.digits)&&v.digits.length===4&&v.digits.every(function(d){return n(d,9);})){html='<svg class="qabacus" viewBox="0 0 300 150" role="img" aria-label="算盘示意，靠梁的深色珠计数，数位从左到右为千百十个"><rect x="8" y="4" width="284" height="121" fill="#f8f0d6" stroke="#a18a59" stroke-width="3"/><path d="M8 49H292" stroke="#a18a59" stroke-width="5"/>';for(i=0;i<4;i++){var x=45+i*70,d=v.digits[i];html+='<path d="M'+x+' 8v112" stroke="#b9a879" stroke-width="2"/>';html+='<ellipse cx="'+x+'" cy="'+(d>=5?38:18)+'" rx="17" ry="6" fill="'+(d>=5?'#356e5a':'#d0c5a9')+'"/>';for(j=0;j<4;j++){var active=j<d%5,y=active?61+j*13:110-(3-j)*13;html+='<ellipse cx="'+x+'" cy="'+y+'" rx="17" ry="6" fill="'+(active?'#356e5a':'#d0c5a9')+'"/>';}html+='<text x="'+x+'" y="144" text-anchor="middle" font-size="19" fill="#183b38">'+['千','百','十','个'][i]+'</text>';}html+='</svg><small>深色珠靠梁计数；上珠当五，下珠当一</small>';}
+  return html?'<figure class="question-visual">'+html+'</figure>':'';
+ }
+ window.KBChildQuestion={options:options,fit:fit,details:details,visual:visual};
+})();
