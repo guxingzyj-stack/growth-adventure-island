@@ -44,7 +44,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         CrashCatcher.install(this); HttpHost.ensure(this)
         if (!Prefs.app(this).getBoolean("simple_home_migrated", false)) Prefs.app(this).edit()
-            .putBoolean(Prefs.P_DIAG_OPEN, false).putBoolean(Prefs.P_MORE_OPEN, false).putBoolean("simple_home_migrated", true).apply()
+            .putBoolean(Prefs.P_DIAG_OPEN, BuildConfig.DEBUG).putBoolean(Prefs.P_MORE_OPEN, false).putBoolean("simple_home_migrated", true).apply()
         val root = android.widget.FrameLayout(this)
         adventure = AdventureHomeView(this); root.addView(adventure, android.widget.FrameLayout.LayoutParams(-1,-1))
         val frames = listOf(intArrayOf(890,570,820,155),intArrayOf(800,785,320,82),intArrayOf(1150,785,320,82),intArrayOf(1500,785,320,82),intArrayOf(85,940,300,82),intArrayOf(1535,940,300,82))
