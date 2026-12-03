@@ -1,22 +1,50 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>题库管理 · 成长冒险岛</title><link rel="stylesheet" href="css/tv.css?v=tv8"><link rel="stylesheet" href="css/parent-mobile.css?v=tv8"><link rel="stylesheet" href="css/bank.css?v=tv8"><link rel="stylesheet" href="css/parent-theme.css?v=531"><link rel="stylesheet" href="css/parent-flow.css?v=541"></head>
+<title>星芽与题库 · 成长冒险岛</title><link rel="stylesheet" href="css/tv.css?v=tv8"><link rel="stylesheet" href="css/parent-mobile.css?v=tv8"><link rel="stylesheet" href="css/bank.css?v=tv8"><link rel="stylesheet" href="css/parent-theme.css?v=531"><link rel="stylesheet" href="css/parent-flow.css?v=5630"></head>
 <body class="parentbody" data-page="bank" data-ready="false">
-<header class="phead"><p class="eyebrow">成长冒险岛 · 家长中心</p><h1 id="parentPageTitle">题库与学习资料</h1><p id="bankConnection">正在读取连接…</p>
+<header class="phead"><p class="eyebrow">成长冒险岛 · 家长中心</p><h1 id="parentPageTitle">星芽与题库</h1><p id="bankConnection">正在读取连接…</p>
 <p id="bankMessage" class="parent-message" role="status" aria-live="polite" hidden=""></p>
 </header>
 <main class="pwrap">
 <div id="parentAuthMount"></div>
 <div id="familyMount" class="connected-only"></div>
-<div class="bank-shortcuts connected-only parent-shortcuts"><a class="pchip" href="courses.html">学习资料</a><a class="pchip" href="#draftSection">待审核草稿</a><a class="pchip" href="#aiSection">智能补题</a><a class="pchip" href="#aiConnectionSettings" data-smart-entry>智能服务设置</a></div>
-<section class="pcard connected-only"><h2>已发布题库 <span id="publishedVersion"></span></h2><p class="pnote">题目与教材按范围管理，先核对再发布。</p>
-<p class="pdesc">改题、补题和停用先保存为草稿，确认发布后用于下一批练习。当前正在做的题目保持原样。</p>
+<section class="pcard connected-only ai-hero-card" id="aiHeroCard"><h2>星芽 AI 与语音密钥</h2>
+<p class="pdesc">配置 DeepSeek 官方或火山引擎后，电视上的「问星芽」「读题」与语音提问即可联网使用。</p>
+<details class="pdetails" id="aiConnectionSettings" open=""><summary>智能服务设置（主管理员）</summary>
+<p class="pnote">服务密钥加密保存在本台电视，不会回显。留空表示保留原密钥；主管理员可修改，共同家长可使用，只读家长仅查看结果。</p>
+
+<label class="pfield"><span>当前智能服务</span><select id="aiProvider"><option value="volcengine">火山引擎（豆包）</option><option value="deepseek">DeepSeek 官方</option></select></label>
+<p class="pnote">两套配置分别保存，点击“保存连接设置”后切换。讲题、识别和朗读使用当前服务；不会自动切换到另一家。</p>
+<p class="pnote" id="aiProviderSaved" role="status"></p>
+<div id="aiVolcFields"><details class="pdetails setup-guide"><summary>首次连接怎么填写</summary><ol class="ai-setup-steps"><li>在<a href="https://console.volcengine.com/ark/region:cn-beijing/apikey" target="_blank" rel="noopener noreferrer">火山方舟</a>开通豆包文字模型，领取适用的试用额度并创建 API Key。</li><li>在<a href="https://console.volcengine.com/speech" target="_blank" rel="noopener noreferrer">豆包语音新版控制台</a>开通“语音合成模型2.0”和“流式语音识别2.0”，领取适用试用额度，创建有这两项权限的 API Key。</li><li>填写下方连接，保存后分别验证；再到“规则”按孩子开启语音问答。</li></ol><p class="pnote">选择火山时，火山方舟负责讲题、选题、审题和补题，豆包语音负责收音识别与回答自动朗读。同一火山账号下，两项服务分别开通、分别填写密钥。</p></details>
+<label class="pfield"><span>火山方舟 API Key（文字模型）</span><input id="aiModelKey" type="password" autocomplete="new-password" maxlength="512" placeholder="留空保留已保存的方舟密钥"></label>
+<label class="pfield"><span>方舟模型 ID / 推理接入点 ID</span><input id="aiModel" type="text" value="doubao-seed-2-0-mini-260428" maxlength="80" autocapitalize="none" spellcheck="false"></label>
+<p class="pnote">默认填写豆包 Seed 2.0 Mini；请核对控制台已开通该模型且试用包适用，也可填支持 JSON 输出和关闭深度思考的豆包模型 ID 或 ep- 开头的接入点。</p>
+<label class="pfield"><span>豆包语音 API Key（新版控制台）</span><input id="aiSpeechKey" type="password" autocomplete="new-password" maxlength="512" placeholder="语音密钥，与方舟密钥分别填写"></label>
+<label class="pfield"><span>精灵声音</span><select id="aiVoice"><option value="zh_female_xiaohe_uranus_bigtts">小何 2.0</option><option value="zh_female_xiaoxue_uranus_bigtts">儿童绘本 2.0</option><option value="zh_male_taocheng_uranus_bigtts">小天 2.0</option></select></label></div>
+<div id="aiDeepSeekFields" hidden>
+<p class="pnote">使用 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 官方平台</a>创建的 API Key；一把密钥用于讲题、识别和朗读。火山平台的 DeepSeek 模型密钥不能填在这里。</p>
+<label class="pfield"><span>DeepSeek 官方 API Key</span><input id="aiDeepseekKey" type="password" autocomplete="new-password" maxlength="512" placeholder="留空保留已保存的官方密钥"></label>
+<details class="pdetails"><summary>高级：文字模型</summary><label class="pfield"><span>DeepSeek 文字模型</span><input id="aiDeepseekModel" value="deepseek-flash" maxlength="80" autocapitalize="none" spellcheck="false"></label><p class="pnote">通常使用默认模型即可。</p></details>
+<label class="pfield"><span>精灵声音</span><select id="aiDeepseekVoice"><option value="stella">海星 · 女声</option><option value="tide">暗潮 · 男声</option></select></label>
+<p class="pnote">按住确认键说话，松手后发送整段录音识别；回答后自动朗读，声音边接收边播放。首次连接请分别验证文字和语音。</p>
+<label class="pchip pchip-check"><input id="clearDeepseekKey" type="checkbox">移除 DeepSeek 官方密钥</label>
+</div>
+<details class="pdetails"><summary>语音使用与费用说明</summary><p class="pnote">主动录音直接发送到当前服务识别，讲解文字发送到当前服务合成声音。电视不保存录音，服务商的数据政策适用。回答后自动朗读，可停止或重听。“验证语音接口”使用一小句合成声音回送识别，不开麦克风、不播放，会消耗少量额度；实际收音和听感需在电视上验证。</p><p class="pnote">文字、识别和朗读分别计量，免费额度与到期时间以服务商控制台为准。超额可能产生费用，本页无法读取云账户余额；请在当前服务控制台设置费用提醒。</p></details>
+
+<div class="prow"><button class="pbtn primary" id="saveAIConnection">保存连接设置</button><button class="pbtn" id="testAIConnection">验证文字连接</button><button class="pbtn" id="testSpeechConnection">验证语音接口</button></div>
+<p class="pnote" id="aiCheckResult" role="status" aria-live="polite"></p>
+<details class="pdetails" id="aiVolcRemove"><summary>移除已保存密钥</summary><p class="pnote">移除后对应智能功能停止，已有题库和家庭记录保留。</p><label class="pchip pchip-check"><input id="clearAIKey" type="checkbox">移除方舟密钥</label><label class="pchip pchip-check"><input id="clearSpeechKey" type="checkbox">移除语音密钥</label><p class="pnote">勾选后点击上方“保存连接设置”生效。</p></details>
+</details>
+<p id="workerState" class="pnote">正在读取电视智能连接…</p>
+</section>
+<section class="pcard connected-only bank-main-card"><h2>浏览题库 <span id="publishedVersion"></span></h2><p class="pnote">按年级、科目查看电视正在使用的题目。</p>
 <label class="pfield"><span>搜索题目</span><input id="bankSearch" type="search" placeholder="搜索题目或知识点"></label>
 <details class="pdetails"><summary>筛选范围</summary><div class="prow">
 <label class="pfield"><span>年级</span><select id="filterGrade"><option value="0">全部年级</option></select></label>
 <label class="pfield"><span>科目</span><select id="filterSubject"><option value="">全部科目</option><option>语文</option><option>数学</option><option>英语</option></select></label>
 <label class="pfield"><span>状态</span><select id="filterStatus"><option value="active">启用中</option><option value="all">全部</option><option value="disabled">已停用</option></select></label>
-</div></details><div class="draft-actions"><button class="pbtn" id="newQuestion">手工新增</button><button class="pbtn" id="refreshBank">刷新题库</button></div>
+</div></details><div class="draft-actions"><button class="pbtn" id="newQuestion">手工新增</button><button class="pbtn" id="refreshBank">刷新题库</button><a class="pchip" href="courses.html">查看学习资料</a></div>
 <div class="ptable-wrap"><table class="ptable bank-question-table"><thead><tr><th>选取</th><th>题号与位置</th><th>题干</th><th>题型 / 状态</th><th>操作</th></tr></thead><tbody id="questionRows"></tbody></table></div>
 <div class="prow bank-pagination"><button class="pbtn" id="prevPage">上一页</button><span id="pageInfo"></span><button class="pbtn" id="nextPage">下一页</button></div>
 </section>
@@ -46,52 +74,24 @@
 <button class="pbtn warn" id="editorDisable" type="button" hidden="">保存停用草稿</button>
 </form></section>
 
-<section class="pcard connected-only" id="draftSection"><h2>待审核与发布</h2><p class="pdesc">逐题展开，核对原题、答案、解析和变式后再发布。</p>
-<div id="draftRows"></div>
-<label class="pchip pchip-check"><input type="checkbox" id="publishApproved"> 我已核对选中的题目、答案和解析，确认发布</label>
-<div class="prow"><button class="pbtn primary" id="publishDrafts">发布选中的草稿</button></div>
-</section>
-
-<section class="pcard connected-only" id="aiSection"><h2>智能审核与补题</h2>
+<details class="pcard pdetails connected-only advanced-section" id="aiSection"><summary>高级工具：AI 审题与智能补题（不常用）</summary>
 <p class="pdesc">按孩子的范围审题、补题，确认发布后用于后续练习。</p>
-<details class="pdetails" id="aiConnectionSettings"><summary>智能服务设置（主管理员）</summary>
-<p class="pnote">服务密钥加密保存在本台电视，不会回显。留空表示保留原密钥；主管理员可修改，共同家长可使用，只读家长仅查看结果。</p>
-
-<label class="pfield"><span>当前智能服务</span><select id="aiProvider"><option value="volcengine">火山引擎（豆包）</option><option value="deepseek">DeepSeek 官方</option></select></label>
-<p class="pnote">两套配置分别保存，点击“保存连接设置”后切换。讲题、识别和朗读使用当前服务；不会自动切换到另一家。</p>
-<p class="pnote" id="aiProviderSaved" role="status"></p>
-<div id="aiVolcFields"><details class="pdetails setup-guide"><summary>首次连接怎么填写</summary><ol class="ai-setup-steps"><li>在<a href="https://console.volcengine.com/ark/region:cn-beijing/apikey" target="_blank" rel="noopener noreferrer">火山方舟</a>开通豆包文字模型，领取适用的试用额度并创建 API Key。</li><li>在<a href="https://console.volcengine.com/speech" target="_blank" rel="noopener noreferrer">豆包语音新版控制台</a>开通“语音合成模型2.0”和“流式语音识别2.0”，领取适用试用额度，创建有这两项权限的 API Key。</li><li>填写下方连接，保存后分别验证；再到“规则”按孩子开启语音问答。</li></ol><p class="pnote">选择火山时，火山方舟负责讲题、选题、审题和补题，豆包语音负责收音识别与回答自动朗读。同一火山账号下，两项服务分别开通、分别填写密钥。</p></details>
-<label class="pfield"><span>火山方舟 API Key（文字模型）</span><input id="aiModelKey" type="password" autocomplete="new-password" maxlength="512" placeholder="留空保留已保存的方舟密钥"></label>
-<label class="pfield"><span>方舟模型 ID / 推理接入点 ID</span><input id="aiModel" type="text" value="doubao-seed-2-0-mini-260428" maxlength="80" autocapitalize="none" spellcheck="false"></label>
-<p class="pnote">默认填写豆包 Seed 2.0 Mini；请核对控制台已开通该模型且试用包适用，也可填支持 JSON 输出和关闭深度思考的豆包模型 ID 或 ep- 开头的接入点。</p>
-<label class="pfield"><span>豆包语音 API Key（新版控制台）</span><input id="aiSpeechKey" type="password" autocomplete="new-password" maxlength="512" placeholder="语音密钥，与方舟密钥分别填写"></label>
-<label class="pfield"><span>精灵声音</span><select id="aiVoice"><option value="zh_female_xiaohe_uranus_bigtts">小何 2.0</option><option value="zh_female_xiaoxue_uranus_bigtts">儿童绘本 2.0</option><option value="zh_male_taocheng_uranus_bigtts">小天 2.0</option></select></label></div>
-<div id="aiDeepSeekFields" hidden>
-<p class="pnote">使用 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 官方平台</a>创建的 API Key；一把密钥用于讲题、识别和朗读。火山平台的 DeepSeek 模型密钥不能填在这里。</p>
-<label class="pfield"><span>DeepSeek 官方 API Key</span><input id="aiDeepseekKey" type="password" autocomplete="new-password" maxlength="512" placeholder="留空保留已保存的官方密钥"></label>
-<details class="pdetails"><summary>高级：文字模型</summary><label class="pfield"><span>DeepSeek 文字模型</span><input id="aiDeepseekModel" value="deepseek-flash" maxlength="80" autocapitalize="none" spellcheck="false"></label><p class="pnote">通常使用默认模型即可。</p></details>
-<label class="pfield"><span>精灵声音</span><select id="aiDeepseekVoice"><option value="stella">海星 · 女声</option><option value="tide">暗潮 · 男声</option></select></label>
-<p class="pnote">按住确认键说话，松手后发送整段录音识别；回答后自动朗读，声音边接收边播放。首次连接请分别验证文字和语音。</p>
-<label class="pchip pchip-check"><input id="clearDeepseekKey" type="checkbox">移除 DeepSeek 官方密钥</label>
-</div>
-<details class="pdetails"><summary>语音使用与费用说明</summary><p class="pnote">主动录音直接发送到当前服务识别，讲解文字发送到当前服务合成声音。电视不保存录音，服务商的数据政策适用。回答后自动朗读，可停止或重听。“验证语音接口”使用一小句合成声音回送识别，不开麦克风、不播放，会消耗少量额度；实际收音和听感需在电视上验证。</p><p class="pnote">文字、识别和朗读分别计量，免费额度与到期时间以服务商控制台为准。超额可能产生费用，本页无法读取云账户余额；请在当前服务控制台设置费用提醒。</p></details>
-
-<div class="prow"><button class="pbtn primary" id="saveAIConnection">保存连接设置</button><button class="pbtn" id="testAIConnection">验证文字连接</button><button class="pbtn" id="testSpeechConnection">验证语音接口</button></div>
-<p class="pnote" id="aiCheckResult" role="status" aria-live="polite"></p>
-<details class="pdetails" id="aiVolcRemove"><summary>移除已保存密钥</summary><p class="pnote">移除后对应智能功能停止，已有题库和家庭记录保留。</p><label class="pchip pchip-check"><input id="clearAIKey" type="checkbox">移除方舟密钥</label><label class="pchip pchip-check"><input id="clearSpeechKey" type="checkbox">移除语音密钥</label><p class="pnote">勾选后点击上方“保存连接设置”生效。</p></details>
-</details>
-<p id="workerState" class="pnote">正在读取电视智能连接…</p>
 <p class="pnote" id="supplementContext" role="status"></p><label class="pfield"><span>教材版本与学习范围</span><input id="aiCurriculum" type="text" placeholder="填写实际使用的教材、年级、已学单元"></label>
 <label class="pfield"><span>本次参考内容 / 课内要求</span><textarea id="aiReference" rows="3" placeholder="填写已经学过的内容、课文要点或参考资料，供审核和补题核对。"></textarea></label>
 <div class="prow"><button class="pbtn" id="ruleAuditSelected">规则检查已选题</button><button class="pbtn primary" id="deepAuditSelected">智能审核已选题</button><button class="pbtn" id="createPlan">按盒子薄弱点生成补题计划</button></div>
 <div id="auditOutput"></div><div id="planOutput"></div>
 <div class="prow"><label class="pfield pgrow"><span>补题单元</span><select id="generateUnit"></select></label><label class="pfield"><span>知识点</span><input id="generateKp" type="text"></label><label class="pfield"><span>题数 1–6</span><input id="generateCount" type="number" min="1" max="6" value="3"></label><button class="pbtn primary" id="generateQuestions">生成并审核补题草稿</button></div>
 <div id="jobOutput" aria-live="polite"></div>
-</section>
-<details class="pcard pdetails connected-only"><summary>发布历史与回退</summary><div id="historyRows"></div>
+</details>
+<details class="pcard pdetails connected-only advanced-section" id="draftSection"><summary>高级工具：待审核草稿与发布（不常用）</summary><p class="pdesc">逐题展开，核对原题、答案、解析和变式后再发布。</p>
+<div id="draftRows"></div>
+<label class="pchip pchip-check"><input type="checkbox" id="publishApproved"> 我已核对选中的题目、答案和解析，确认发布</label>
+<div class="prow"><button class="pbtn primary" id="publishDrafts">发布选中的草稿</button></div>
+</details>
+<details class="pcard pdetails connected-only advanced-section"><summary>高级工具：发布历史与回退（不常用）</summary><div id="historyRows"></div>
 <label class="pfield"><span>回退到历史内容（生成新的发布版本）</span><select id="rollbackTarget"></select></label>
 <label class="pchip pchip-check"><input type="checkbox" id="rollbackApproved"> 我确认回退，当前正在作答的题目保持不变</label><button class="pbtn warn" id="rollbackBank">确认回退</button></details>
-</main><nav class="ptabs bottom-nav" aria-label="家长管理"><a class="ptab" href="parent.html?view=board">概况</a><a class="ptab" href="parent.html?view=setup">规则</a><span class="ptab on" aria-current="page">题库</span></nav>
+</main><nav class="ptabs bottom-nav" aria-label="家长管理"><a class="ptab" href="parent.html?view=board">首页</a><a class="ptab" href="parent.html?view=setup">规则</a><span class="ptab on" aria-current="page">星芽与题库</span><a class="ptab" href="parent.html?view=device">设备</a></nav>
 <script src="js/kb-bridge.js?v=tv8"></script><script src="js/tv-core.js?v=538"></script><script src="js/bank-domain.js?v=536"></script><script src="js/parent-domain.js?v=540"></script><script src="js/parent-auth.js?v=541"></script><script src="js/family-ui.js?v=541"></script><script src="js/audit-view.js?v=tv8"></script><script src="js/bank-console.js?v=5613"></script>
-<script src="js/parent-shell.js?v=531"></script>
+<script src="js/parent-shell.js?v=5630"></script>
 </body></html>

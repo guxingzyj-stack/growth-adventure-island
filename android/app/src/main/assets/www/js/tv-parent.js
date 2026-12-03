@@ -560,7 +560,7 @@
     var remembered;
     remembered = Auth && Auth.connection();
     var view = params.get('view') || sessionStorage.getItem('kb_parent_page') || 'board';
-    if (view === 'setup' || view === 'board') { document.body.dataset.page = view; $$('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.page === view); }); }
+    if (view === 'setup' || view === 'board' || view === 'device') { document.body.dataset.page = view; $$('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.page === view); }); }
     var api = params.get('api'), supplied = params.get('t') || new URLSearchParams(location.hash.slice(1)).get('pair');
     $('#boxAddress').value = api || (supplied || params.get('remote') === '1' ? location.origin :
       remembered && remembered.base || (/^https?:$/.test(location.protocol) ? location.origin : ''));
