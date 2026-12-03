@@ -58,7 +58,23 @@ object Diag {
         out.put("backgroundPolicy", safe("backgroundPolicy") { BoxBackground.snapshot(ctx) })
         out.put("homeMode", safe("homeMode") { HomeLauncherMode.snapshot(ctx) })
         out.put("updater", safe("updater") { AppUpdater.status(ctx) })
+        out.put("ai", safe("ai") { aiState(ctx) })
         return out
+    }
+
+    private fun aiState(ctx: Context): JSONObject {
+        val status = AIConnection.status(ctx)
+        return JSONObject()
+            .put("modelProvider", status.optString("modelProvider"))
+            .put("configured", status.optBoolean("configured"))
+            .put("speechConfigured", status.optBoolean("speechConfigured"))
+            .put("voiceReady", status.optBoolean("voiceReady"))
+            .put("verified", status.optBoolean("verified"))
+            .put("ttsVerified", status.optBoolean("ttsVerified"))
+            .put("asrVerified", status.optBoolean("asrVerified"))
+            .put("tutorEnabled", Tutor.enabled(ctx))
+            .put("voiceEnabled", VoiceInput.enabled(ctx))
+            .put("softwareWebView", useSoftwareWebView)
     }
 
     /**

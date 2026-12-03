@@ -127,6 +127,17 @@ class GateActivity : Activity(), WebHost {
         runCatching{old.stopLoading();old.removeJavascriptInterface("KBAndroid");(old.parent as? ViewGroup)?.removeView(old);old.removeAllViews();old.destroy()}
     }
 
+    fun onRendererLost(dead: WebView) {
+        if (web === dead) {
+            web = null
+            pageEpoch++
+        }
+        HoldKeyRouter.suspend(dead)
+        QuizRemote.detach(dead)
+        runCatching { (dead.parent as? ViewGroup)?.removeView(dead); dead.destroy() }
+        if (!isFinishing && !isDestroyed) recreate()
+    }
+
     /** 焦点回到窗口时系统栏可能又冒出来，再藏一次 */
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

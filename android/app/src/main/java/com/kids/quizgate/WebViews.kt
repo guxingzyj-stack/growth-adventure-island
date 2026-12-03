@@ -11,6 +11,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.RenderProcessGoneDetail
 
+@Volatile var useSoftwareWebView = false
+private var lastRendererCrashAt = 0L
+
 /**
  * 造一个「能读 assets 里的网页」的 WebView。
  *
@@ -69,20 +72,32 @@ fun makeAppWebView(ctx: Context, onLoadFailed: (String) -> Unit = {}): WebView {
     s.loadWithOverviewMode = true
 
     w.setBackgroundColor(Color.parseColor("#F3EFE8"))
+    if (useSoftwareWebView && ctx is GateActivity) {
+        w.setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
+    }
     w.addJavascriptInterface(WebBridge(hostFor(ctx)), "KBAndroid")
 
     w.webViewClient = object : WebViewClient() {
         override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
             if (android.os.Build.VERSION.SDK_INT < 26) return false
-            val event = org.json.JSONObject().put("at", System.currentTimeMillis())
+            val now = System.currentTimeMillis()
+            if (detail.didCrash()) {
+                if (now - lastRendererCrashAt in 1..20_000L) {
+                    useSoftwareWebView = true
+                }
+                lastRendererCrashAt = now
+            }
+            val event = org.json.JSONObject().put("at", now)
                 .put("pid", android.os.Process.myPid()).put("crashed", detail.didCrash())
                 .put("priority", detail.rendererPriorityAtExit()).put("page", view.url ?: "")
+                .put("softwareFallback", useSoftwareWebView)
             Prefs.app(ctx).edit().putString("last_renderer_exit", event.toString()).commit()
             android.util.Log.e("KBWebView", "渲染进程退出：$event")
             QuizRemote.detach(view)
             // 必须处理每个受影响 WebView，否则框架会终止整个宿主进程。
             when (ctx) {
                 is GateService -> ctx.onRendererLost(view)
+                is GateActivity -> ctx.onRendererLost(view)
                 is android.app.Activity -> {
                     (view.parent as? ViewGroup)?.removeView(view)
                     view.destroy()
