@@ -123,20 +123,48 @@
   }
   async function uploadApkToTv() {
     var input = $('#apkUploadFile'), file = input && input.files && input.files[0];
+    var stateEl = $('#tvUpdateState');
     if (!ready || busy || demo) return;
-    if (!file) { message('请先选一个 .apk 安装包文件。', true); return; }
+    if (!file) {
+      var pickMsg = '请先点击上面的「选择文件」，选一个 .apk 安装包。';
+      if (stateEl) stateEl.textContent = pickMsg;
+      message(pickMsg, true);
+      return;
+    }
     busyText = '正在把安装包传到电视…'; busy = true; updateControls();
-    if ($('#tvUpdateState')) $('#tvUpdateState').textContent = '正在上传安装包到电视，请保持手机和电视在同一 Wi-Fi…';
+    if (stateEl) stateEl.textContent = '准备上传安装包到电视，请保持手机和电视在同一 Wi-Fi…';
     try {
-      var headers = Object.assign({ 'X-KB-Token': token, 'Content-Type': 'application/octet-stream' }, Auth ? Auth.headers(base) : {});
-      var resp = await fetch(base + '/api/update/upload', { method: 'POST', headers: headers, body: file });
-      var data = await resp.json().catch(function () { return {}; });
-      if (!resp.ok || data.ok === false) throw new Error(data.error || ('上传失败 HTTP ' + resp.status));
+      var data = await new Promise(function (resolve, reject) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', base + '/api/update/upload', true);
+        xhr.timeout = 90000;
+        xhr.setRequestHeader('X-KB-Token', token);
+        xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+        var authHeaders = Auth ? Auth.headers(base) : {};
+        Object.keys(authHeaders).forEach(function (k) { xhr.setRequestHeader(k, authHeaders[k]); });
+        xhr.upload.onprogress = function (ev) {
+          if (ev.lengthComputable && ev.total > 0 && stateEl) {
+            var pct = Math.min(99, Math.round((ev.loaded * 100) / ev.total));
+            stateEl.textContent = '正在上传安装包到电视 ' + pct + '%…';
+          }
+        };
+        xhr.onload = function () {
+          var parsed = {};
+          try { parsed = JSON.parse(xhr.responseText || '{}'); } catch (_) {}
+          if (xhr.status >= 200 && xhr.status < 300 && parsed.ok !== false) resolve(parsed);
+          else reject(new Error(parsed.error || ('上传失败 HTTP ' + xhr.status)));
+        };
+        xhr.onerror = function () { reject(new Error('网络连接中断，请检查手机和电视是否在同一 Wi-Fi。')); };
+        xhr.ontimeout = function () { reject(new Error('上传超时，请重试。')); };
+        xhr.send(file);
+      });
       renderUpdateStatus(data);
       message(data.message || '安装包已传到电视，请在电视用遥控器确认安装。');
       if (input) input.value = '';
     } catch (e) {
-      message(e.message || '上传失败', true);
+      var err = e.message || '上传失败';
+      if (stateEl) stateEl.textContent = err;
+      message(err, true);
     } finally {
       busy = false; updateControls();
     }

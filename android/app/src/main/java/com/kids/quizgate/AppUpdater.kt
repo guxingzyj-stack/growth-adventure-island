@@ -208,30 +208,18 @@ object AppUpdater {
         val digest = MessageDigest.getInstance("SHA-256")
         val header = ByteArray(4)
         var headerLen = 0
-        var written = 0L
-        val buf = ByteArray(32 * 1024)
 
         FileOutputStream(part).use { out ->
-            while (true) {
-                val read = input.read(buf)
-                if (read <= 0) break
-                written += read
-                if (written > MAX_APK_BYTES) {
-                    throw IllegalStateException("安装包超过 64 MB 上限")
-                }
+            copyExact(input, out, totalBytes, MAX_APK_BYTES) { chunk, read, written ->
                 if (headerLen < header.size) {
                     val copy = minOf(read, header.size - headerLen)
-                    System.arraycopy(buf, 0, header, headerLen, copy)
+                    System.arraycopy(chunk, 0, header, headerLen, copy)
                     headerLen += copy
                 }
-                digest.update(buf, 0, read)
-                out.write(buf, 0, read)
+                digest.update(chunk, 0, read)
                 if (totalBytes > 0L) {
                     progress = ((written * 100L) / totalBytes).toInt().coerceIn(0, 99)
                 }
-            }
-            if (totalBytes > 0L && written < totalBytes) {
-                throw IllegalStateException("安装包传输中断（仅收到 $written / $totalBytes 字节）")
             }
         }
 
@@ -295,6 +283,36 @@ object AppUpdater {
 
     internal fun isApkMagic(bytes: ByteArray): Boolean =
         bytes.size >= 2 && bytes[0] == 0x50.toByte() && bytes[1] == 0x4B.toByte()
+
+    internal fun copyExact(
+        input: InputStream,
+        out: java.io.OutputStream,
+        totalBytes: Long,
+        maxBytes: Long,
+        onChunk: (ByteArray, Int, Long) -> Unit = { _, _, _ -> }
+    ): Long {
+        val buf = ByteArray(32 * 1024)
+        var written = 0L
+        while (totalBytes <= 0L || written < totalBytes) {
+            val toRead = if (totalBytes > 0L) {
+                minOf(buf.size.toLong(), totalBytes - written).toInt()
+            } else {
+                buf.size
+            }
+            val read = input.read(buf, 0, toRead)
+            if (read <= 0) break
+            written += read
+            if (written > maxBytes) {
+                throw IllegalStateException("安装包超过 ${maxBytes / (1024 * 1024)} MB 上限")
+            }
+            out.write(buf, 0, read)
+            onChunk(buf, read, written)
+        }
+        if (totalBytes > 0L && written < totalBytes) {
+            throw IllegalStateException("安装包传输中断（仅收到 $written / $totalBytes 字节）")
+        }
+        return written
+    }
 
     internal fun parseManifest(raw: String, currentCode: Int): ManifestDecision {
         val obj = try {

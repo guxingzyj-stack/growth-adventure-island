@@ -53,4 +53,28 @@ class AppUpdaterTest {
         assertFalse(AppUpdater.isApkMagic(byteArrayOf(0x7B, 0x22)))
         assertFalse(AppUpdater.isApkMagic(byteArrayOf(0x50)))
     }
+
+    @Test
+    fun `copyExact stops at contentLength without waiting for EOF`() {
+        val payload = byteArrayOf(0x50, 0x4B, 0x03, 0x04, 0x05, 0x06)
+        var pos = 0
+        val keepAliveStream = object : java.io.InputStream() {
+            override fun read(): Int {
+                if (pos >= payload.size) throw AssertionError("Must not read past contentLength")
+                return payload[pos++].toInt() and 0xFF
+            }
+
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (pos >= payload.size) throw AssertionError("Must not block/read past contentLength")
+                val n = minOf(len, payload.size - pos)
+                System.arraycopy(payload, pos, b, off, n)
+                pos += n
+                return n
+            }
+        }
+        val out = java.io.ByteArrayOutputStream()
+        val copied = AppUpdater.copyExact(keepAliveStream, out, payload.size.toLong(), 1024L)
+        assertEquals(payload.size.toLong(), copied)
+        assertEquals(payload.toList(), out.toByteArray().toList())
+    }
 }
