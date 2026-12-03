@@ -478,33 +478,10 @@ class MaintenanceActivity : android.app.Activity() {
      * 都不行就退回系统设置首页，让用户自己找。
      */
     private fun openAutoStartSettings() {
-        val pkg = "package:$packageName"
-        val candidates = listOf(
-            Intent().setClassName("com.skyworth.tv.settings", "com.skyworth.tv.settings.ui.AutoStartActivity"),
-            Intent().setClassName("com.skyworth.tv.settings", "com.skyworth.tv.settings.ui.AutoStartManageActivity"),
-            Intent().setClassName("com.skyworth.tv.launcher", "com.skyworth.tv.launcher.autostart.AutoStartActivity"),
-            Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"),
-            Intent().setClassName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"),
-            Intent().setClassName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"),
-            Intent().setClassName("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"),
-            Intent().setClassName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"),
-            Intent().setClassName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"),
-            Intent().setClassName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity"),
-            Intent().setClassName("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
-            /* 国产 ROM 的大部分把「自启动」开关放在应用详情页里，
-               所以详情页是最靠谱的兜底 */
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(pkg)),
-            Intent(Settings.ACTION_SETTINGS)
-        )
         toast(getString(R.string.toast_autostart_jump))
-        for (i in candidates) {
-            try {
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(i)
-                return
-            } catch (e: Exception) { /* 这个入口这台机器没有，换下一个 */ }
+        if (!PermissionNavigator.openAutoStart(this)) {
+            toast(getString(R.string.toast_autostart_manual))
         }
-        toast(getString(R.string.toast_autostart_manual))
     }
 
     /**
@@ -524,25 +501,10 @@ class MaintenanceActivity : android.app.Activity() {
      *   再不行就跳应用详情页（很多 ROM 把开关都放在那儿）。
      */
     private fun openBatteryOptimization() {
-        val pkg = "package:$packageName"
-        val candidates = listOf(
-            /* 直接弹「允许 XX 保持后台运行吗？」的系统对话框
-               （minSdk 24 本来就高于 M，不用再判断版本） */
-            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse(pkg)),
-            /* 省电优化（电池优化）列表页 */
-            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
-            /* 应用详情页：不少 ROM 把「允许后台运行」放在这儿 */
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(pkg))
-        )
         toast(getString(R.string.toast_battery_jump))
-        for (i in candidates) {
-            try {
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(i)
-                return
-            } catch (e: Exception) { /* 这台机器没有这个入口，换下一个 */ }
+        if (!PermissionNavigator.openBatteryOptimization(this)) {
+            toast(getString(R.string.toast_battery_manual))
         }
-        toast(getString(R.string.toast_battery_manual))
     }
 
     /** 应用详情页：自启动、后台运行、权限，一般都在这一页里 */
@@ -663,37 +625,10 @@ class MaintenanceActivity : android.app.Activity() {
     }
 
     private fun openOverlaySettings() {
-        /* 悬浮窗权限的设置页，不同电视给的入口不一样，一个一个试：
-         *   ① 「显示在其他应用上层」那一页（最理想）
-         *   ② 同上但不带包名（有些 ROM 的页面一次列所有 App，带包名反而打不开）
-         *   ③ 本应用的详情页（有的电视把权限入口放在这页里）
-         *   ④ 系统设置首页，让用户自己找
-         * 都不通就明确告诉用户去哪儿点，别让按钮「按了没反应」。
-         *
-         * ⚠️ 先说一句「App 可能自己退出」：
-         *   不少电视在跳系统设置页的时候会把我们的进程杀掉（后台管控），
-         *   现象是「一按就退出」。那不是闪退，回桌面点图标再打开就行，权限也不会丢。
-         *   不提前说清楚，用户只会觉得这个应用一碰就崩。
-         *
-         * ⚠️ 实测过的情况：有的 ROM 会把我们带到一个叫「应用权限」的列表页
-         *   （里面是所有 App 的一行一个），那里根本没有悬浮窗的开关——
-         *   悬浮窗属于「特殊权限」，不在普通权限列表里，得在应用详情或特殊权限里找。 */
-        val pkg = "package:$packageName"
-        val candidates = listOf(
-            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse(pkg)),
-            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION),
-            Intent("android.settings.MANAGE_OVERLAY_PERMISSION"),
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(pkg)),
-            Intent(Settings.ACTION_SETTINGS)
-        )
         toast(getString(R.string.toast_jump_settings))
-        for (i in candidates) {
-            try {
-                startActivity(i)
-                return
-            } catch (e: Exception) { /* 这个入口这台机器没有，换下一个 */ }
+        if (!PermissionNavigator.openOverlay(this)) {
+            toast(getString(R.string.toast_overlay_manual))
         }
-        toast(getString(R.string.toast_overlay_manual))
     }
 
     /**
@@ -1081,7 +1016,8 @@ class MaintenanceActivity : android.app.Activity() {
         /* 这台电视有没有 WebView —— 没有的话弹层根本出不来，必须提前说清楚 */
         val warn = findViewById<TextView>(R.id.webWarn)
         if (warn != null) warn.visibility = if (hasWebView()) android.view.View.GONE else android.view.View.VISIBLE
-        listOf(btnChildLock, btnChildLockApps, btnChildLockTime, btnWatchApp, btnDream, btnDirect, btnBootTest, btnDiagOpen).forEach { it.visibility = android.view.View.GONE }
+        listOf(btnChildLock, btnChildLockApps, btnChildLockTime, btnWatchApp, btnDream, btnDirect, btnBootTest).forEach { it.visibility = android.view.View.GONE }
+        btnDiagOpen.visibility = android.view.View.VISIBLE
     }
 
     /**

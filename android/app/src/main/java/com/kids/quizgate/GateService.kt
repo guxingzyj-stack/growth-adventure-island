@@ -157,6 +157,39 @@ class GateService : Service(), WebHost {
         @Volatile
         var activityAlive: Boolean = false
 
+        @Volatile
+        var activityVisible: Boolean = false
+
+        fun watchStatusSnapshot(ctx: Context): JSONObject =
+            live?.status?.snapshot() ?: WatchStatus.defaultSnapshot(ctx)
+
+        internal fun buildGatePathOrder(
+            hasOverlay: Boolean,
+            returningToActivity: Boolean,
+            preferOverlay: Boolean,
+            mode: String,
+            last: String
+        ): List<String> {
+            val order = LinkedHashSet<String>()
+            if (returningToActivity) order.add(Prefs.MODE_ACTIVITY)
+            if (hasOverlay) {
+                if (preferOverlay) order.add(Prefs.MODE_OVERLAY)
+                if (mode != Prefs.MODE_DREAM) order.add(mode)
+                if (last.isNotEmpty() && last != Prefs.MODE_DREAM) order.add(last)
+                order.add(Prefs.MODE_FS)
+                order.add(Prefs.MODE_OVERLAY)
+                order.add(Prefs.MODE_ACTIVITY)
+            } else {
+                // 部分电视（如海信 VIDAA）重启后清空悬浮窗开关，此时先走全屏通道避免无谓失败留错。
+                if (last.isNotEmpty() && last != Prefs.MODE_DREAM && last != Prefs.MODE_OVERLAY) order.add(last)
+                if (mode != Prefs.MODE_DREAM && mode != Prefs.MODE_OVERLAY) order.add(mode)
+                order.add(Prefs.MODE_FS)
+                order.add(Prefs.MODE_ACTIVITY)
+                order.add(Prefs.MODE_OVERLAY)
+            }
+            return order.toList()
+        }
+
         /**
          * 悬浮窗遮罩是不是开着（诊断报告要看）。
          */
@@ -260,7 +293,7 @@ class GateService : Service(), WebHost {
                         "练习倒计时 " + String.format(java.util.Locale.ROOT, "%02d:%02d", left / 60, left % 60)
                     }
                 }
-                status?.update(text,appInForeground||gateOpen||activityAlive||LearningVideoActivity.visible,screenOn)
+                status?.update(text, appInForeground || gateOpen || activityVisible || LearningVideoActivity.visible, screenOn)
                 if(++pulseCount%5==0)Prefs.app(this@GateService).edit().putLong("service_heartbeat_at",System.currentTimeMillis()).apply()
             }catch(e:Exception){Log.w(TAG,"计时驱动失败",e)}
             handler.postDelayed(this,1000)
@@ -1009,23 +1042,11 @@ class GateService : Service(), WebHost {
          *
          * ⚠️ 兜底链里**没有屏保**（真机实测的原因，见下面 order 的注释）。
          */
-        val order = LinkedHashSet<String>()
-        // If the existing fullscreen fallback was sent behind by Home, bring back that task.
-        if (returningToActivity) order.add(Prefs.MODE_ACTIVITY)
-        // A fullscreen Activity backgrounds the player. Some TV firmware then kills it.
-        // An overlay keeps the original activity foregrounded during a viewing break.
-        if (!bootQuizPending && screenOn && !appInForeground && Settings.canDrawOverlays(this)) {
-            order.add(Prefs.MODE_OVERLAY)
-        }
+        val hasOverlay = Settings.canDrawOverlays(this)
+        val preferOverlay = !bootQuizPending && screenOn && !appInForeground && hasOverlay
         val last = Prefs.lastGatePath(this)
         val mode = Prefs.gateMode(this)
-        /* 家长选的也可能是「系统屏保」——那一条更不能进自动链，
-           不然闸门一触发就把 App 弄死（见下面注释）。 */
-        if (mode != Prefs.MODE_DREAM) order.add(mode)
-        if (last.isNotEmpty() && last != Prefs.MODE_DREAM) order.add(last)
-        order.add(Prefs.MODE_FS)
-        order.add(Prefs.MODE_OVERLAY)
-        order.add(Prefs.MODE_ACTIVITY)
+        val order = buildGatePathOrder(hasOverlay, returningToActivity, preferOverlay, mode, last)
 
         /* ⚠️ 为什么兜底链里没有「系统屏保」：
          *   真机实测（创维 A4101，Android 9）：触发 ACTION_DREAM 之后，
@@ -1036,7 +1057,7 @@ class GateService : Service(), WebHost {
          *   屏保这条路现在只保留**手动**测试（/api/gate-test dream），
          *   家长想要它的话，得自己在电视上先试通了再说。 */
         pausePlaybackForGate()
-        tryGatePaths(order.toList(), 0)
+        tryGatePaths(order, 0)
     }
 
     /** 每条路失败的原因，攒起来最后一起说（不然只剩一句「都不行」） */

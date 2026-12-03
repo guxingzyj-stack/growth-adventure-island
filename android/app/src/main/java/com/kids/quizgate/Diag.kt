@@ -184,7 +184,9 @@ object Diag {
         if (renderer.isNotEmpty()) o.put("lastRendererExit", JSONObject(renderer))
         o.put("lastError", lastError(ctx))
         o.put("activityAlive", GateService.activityAlive)
+        o.put("activityVisible", GateService.activityVisible)
         o.put("overlayShowing", GateService.overlayShowing)
+        o.put("watchStatus", GateService.watchStatusSnapshot(ctx))
         /* 距离上次作答进展过了多久（弹层防呆：太久没人答就放行） */
         o.put("gateIdleSec", GateService.gateIdleSec)
         /* 弹层收到过几个按键：遥控器到底进没进到弹层里 */

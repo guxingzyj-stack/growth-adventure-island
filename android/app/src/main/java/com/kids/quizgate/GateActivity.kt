@@ -111,6 +111,7 @@ class GateActivity : Activity(), WebHost {
         QuizRemote.attach(w)
 
         GateService.activityAlive = true
+        GateService.activityVisible = true
         /* 备用模式下这一页就是我们的 App 在前台 → 暂停看片计时 */
         GateService.appInForeground = true
 
@@ -140,6 +141,7 @@ class GateActivity : Activity(), WebHost {
         refreshTask()
         if (!isFinishing) {
             GateService.activityAlive = true
+            GateService.activityVisible = true
             GateService.live?.setOurAppForeground(true)
             web?.post { web?.requestFocus() }
         }
@@ -151,6 +153,8 @@ class GateActivity : Activity(), WebHost {
         LearningTasks.pauseReading()
         learningWindowFocused = false
         SpeechPlayback.stop()
+        GateService.activityVisible = false
+        GateService.appInForeground = false
         super.onPause()
         GateService.live?.setOurAppForeground(false)
     }
@@ -274,6 +278,7 @@ class GateActivity : Activity(), WebHost {
         if (serviceReleased) return
         serviceReleased = true
         GateService.activityAlive = false
+        GateService.activityVisible = false
         GateService.appInForeground = false
         GateService.live?.onQuizActivityDestroyed()
     }

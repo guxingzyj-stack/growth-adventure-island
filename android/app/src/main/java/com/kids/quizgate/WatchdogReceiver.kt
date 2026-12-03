@@ -51,7 +51,19 @@ class WatchdogReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val app = context.applicationContext
         if (intent?.action == ACTION_BOOT_RETRY) {
-            if (!GateService.running) BootReceiver().handleBoot(app, retry = false)
+            if (!GateService.running) {
+                try {
+                    BootReceiver().handleBoot(app, retry = false)
+                } catch (e: Exception) {
+                    val reason = e.message ?: e.javaClass.name
+                    Log.e(TAG, "开机兜底重试失败", e)
+                    Prefs.app(app).edit()
+                        .putLong(Prefs.P_BOOT_TRY_AT, System.currentTimeMillis())
+                        .putString(Prefs.P_BOOT_RESULT, "开机兜底重试失败：$reason")
+                        .putString(Prefs.P_WATCHDOG_FAIL, reason)
+                        .apply()
+                }
+            }
             return
         }
         if (!Prefs.app(app).getBoolean(Prefs.P_ENABLED, false)) { cancel(app); return }

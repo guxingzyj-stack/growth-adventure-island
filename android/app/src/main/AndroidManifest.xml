@@ -121,10 +121,6 @@
                      或者在用户「解锁之前」就已经发完了 —— 多接一个，多一分机会。 -->
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SCREEN_ON" />
-                <action android:name="android.intent.action.USER_PRESENT" />
-            </intent-filter>
             <!-- 刚更新完 App：顺手把闸门拉起来。
                  不然每次升级之后都要家长手动点一次「启动闸门」，
                  而那一步一忘，电视开机后就没人管了。 -->

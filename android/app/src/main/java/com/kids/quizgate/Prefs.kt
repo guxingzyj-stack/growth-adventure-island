@@ -153,9 +153,9 @@ object Prefs {
         app(ctx).edit().putBoolean(P_BOOT_QUIZ, on).apply()
     }
 
-    /** 免口令诊断：开了以后，同一 Wi-Fi 下不用口令也能读诊断信息 */
+    /** 免口令诊断：开了以后，同一 Wi-Fi 下不用口令也能读诊断信息（测试版默认开启） */
     fun diagOpen(ctx: Context): Boolean =
-        app(ctx).getBoolean(P_DIAG_OPEN, false)
+        app(ctx).getBoolean(P_DIAG_OPEN, BuildConfig.DEBUG)
 
     fun setDiagOpen(ctx: Context, on: Boolean) {
         app(ctx).edit().putBoolean(P_DIAG_OPEN, on).apply()

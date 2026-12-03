@@ -38,6 +38,8 @@ class SetupActivity : Activity() {
     private val controls=linkedMapOf<String,Button>()
     private lateinit var guardOverview: TextView
     private var guardStartingUntil = 0L
+    private var deviceDialog: AlertDialog? = null
+    private var reopenDeviceOnResume = false
     private val handler = Handler(Looper.getMainLooper())
     private val guardRefresh = object : Runnable {
         override fun run() {
@@ -47,9 +49,10 @@ class SetupActivity : Activity() {
     }
     private fun dp(n:Int)=NativeUI.dp(this,n)
     override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);applyFullscreen()}
-    override fun onResume(){super.onResume();if(!ParentGuard.nativeManager()){finish();return};GateService.managementVisible=true;GateService.appInForeground=true;GateService.live?.setOurAppForeground(true);render();handler.postDelayed(guardRefresh,1500L)}
+    override fun onResume(){super.onResume();if(!ParentGuard.nativeManager()){finish();return};GateService.managementVisible=true;GateService.appInForeground=true;GateService.live?.setOurAppForeground(true);render();handler.postDelayed(guardRefresh,1500L);if(reopenDeviceOnResume){reopenDeviceOnResume=false;showDevice()}}
     override fun onPause(){handler.removeCallbacks(guardRefresh);super.onPause();GateService.managementVisible=false;GateService.appInForeground=false;GateService.live?.setOurAppForeground(false);GateService.live?.ensurePendingActivityVisible()}
-    override fun onDestroy(){if(isFinishing)ParentGuard.clearNative();super.onDestroy()}
+    override fun onDestroy(){deviceDialog?.dismiss();deviceDialog=null;if(isFinishing)ParentGuard.clearNative();super.onDestroy()}
+    override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){super.onRequestPermissionsResult(requestCode,permissions,grantResults);if(requestCode==51&&reopenDeviceOnResume){reopenDeviceOnResume=false;showDevice()}}
     override fun onWindowFocusChanged(hasFocus:Boolean){super.onWindowFocusChanged(hasFocus);if(hasFocus)applyFullscreen()}
     private fun allowed(action:()->Unit){if(ParentGuard.nativeManager())action()else{android.widget.Toast.makeText(this,"家长验证已过期，请重新进入",android.widget.Toast.LENGTH_LONG).show();finish()}}
     private fun shape(color:Int,stroke:Int=Color.rgb(218,225,207),width:Int=1)=GradientDrawable().apply{setColor(color);cornerRadius=dp(14).toFloat();setStroke(dp(width),stroke)}
@@ -148,20 +151,61 @@ class SetupActivity : Activity() {
                 refreshGuardOverview()
             } }.show()
     }
+    private fun showUnsupportedHint() {
+        AlertDialog.Builder(this)
+            .setTitle("请在系统设置中查看")
+            .setMessage("这台电视没有提供此快捷入口。请在系统的应用管理中查看权限、后台运行或自启动设置。")
+            .setPositiveButton("知道了", null)
+            .show()
+    }
+
     private fun showDevice(){
-        val root=NativeUI.column(this,18);val health=DeviceHealth.snapshot(this);val owner=ParentGuard.nativeOwner();val policy=BoxBackground.snapshot(this);val power=getSystemService(POWER_SERVICE)as PowerManager
-        fun item(title:String,state:String,action:(()->Unit)?=null){root.addView(text("$title  ·  $state",17));if(owner&&action!=null)root.addView(button("device-"+title,"去设置$title"){action()}.apply{textSize=15f},LinearLayout.LayoutParams(-1,dp(48)).apply{bottomMargin=dp(8)})}
-        val countdownAllowed = WatchStatus.canShow(this)
-        item("悬浮窗权限",if(countdownAllowed)"可显示看片倒计时" else "看片倒计时需要允许显示在其他应用上层",if(!countdownAllowed){{open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:$packageName")))}}else null)
-        val notifications=Build.VERSION.SDK_INT<33||checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED
-        item("守护通知",if(notifications)"可用" else "未允许",if(!notifications){{requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),51)}}else null)
-        item("后台运行",if(policy.optBoolean("backgroundAllowed")||power.isIgnoringBatteryOptimizations(packageName))"系统已允许" else "请核对电视系统",if(!policy.optBoolean("backgroundAllowed")&&!power.isIgnoringBatteryOptimizations(packageName)){{open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:$packageName")))}}else null)
-        item("开机恢复辅助",if(WatchAccessibilityService.running)"已开启" else "未开启（可选）",if(!WatchAccessibilityService.running){{WatchAccessibilityService.openSettings(this)}}else null)
+        deviceDialog?.dismiss()
+        val root=NativeUI.column(this,18);val health=DeviceHealth.snapshot(this);val owner=ParentGuard.nativeOwner();val policy=BoxBackground.snapshot(this)
+        val missing = PermissionNavigator.missingItems(this)
+        fun runQuickStep(action:()->Boolean){
+            reopenDeviceOnResume = true
+            deviceDialog?.dismiss()
+            if (!action()) {
+                reopenDeviceOnResume = false
+                showUnsupportedHint()
+            }
+        }
+        if (owner && missing.isNotEmpty()) {
+            val next = missing.first()
+            root.addView(text("还差 ${missing.size} 项关键权限：${missing.joinToString("、") { it.title }}", 16))
+            root.addView(button("device-fix-next", "一键补齐：${next.actionLabel}") {
+                runQuickStep { PermissionNavigator.openNextMissing(this, 51) }
+            }.apply { textSize = 16f }, LinearLayout.LayoutParams(-1, dp(52)).apply { bottomMargin = dp(10) })
+        }
+        fun item(title:String,state:String,btnLabel:String="去设置$title",action:(()->Unit)?=null){root.addView(text("$title  ·  $state",17));if(owner&&action!=null)root.addView(button("device-"+title,btnLabel){action()}.apply{textSize=15f},LinearLayout.LayoutParams(-1,dp(48)).apply{bottomMargin=dp(8)})}
+        val countdownAllowed = PermissionNavigator.hasOverlay(this)
+        val watchSnap = GateService.watchStatusSnapshot(this)
+        val watchErr = watchSnap.optString("lastError", "")
+        val overlayState = when {
+            !countdownAllowed -> "未授权（看片倒计时需要允许显示在其他应用上层）"
+            watchErr.isNotBlank() -> "已授权，但倒计时显示异常：$watchErr"
+            else -> "已允许（可显示看片倒计时）"
+        }
+        item("悬浮窗权限", overlayState, if (!countdownAllowed) "一键开启悬浮窗" else "去检查悬浮窗") {
+            runQuickStep { PermissionNavigator.openOverlay(this) }
+        }
+        val notifications = PermissionNavigator.hasNotifications(this)
+        item("守护通知",if(notifications)"可用" else "未允许", "去允许通知", if(!notifications){{runQuickStep { requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),51); true }}}else null)
+        val batteryIgnored = PermissionNavigator.isBatteryIgnored(this)
+        val backgroundOk = policy.optBoolean("backgroundAllowed") || batteryIgnored
+        item("后台运行与电池白名单",if(backgroundOk)"系统已允许" else "未加入白名单（电视易在后台强杀服务）", "一键允许后台运行", if(!backgroundOk){{runQuickStep { PermissionNavigator.openBatteryOptimization(this) }}}else null)
+        item("系统自启动管理", "部分电视需在自启动列表放行才能重启自启", "去打开系统自启动") {
+            runQuickStep { PermissionNavigator.openAutoStart(this) }
+        }
+        item("开机恢复辅助",if(WatchAccessibilityService.running)"已开启" else "未开启（建议开启以便开机后自动恢复）", "去开启开机恢复辅助", if(!WatchAccessibilityService.running){{runQuickStep { PermissionNavigator.openAccessibility(this); true }}}else null)
         val bootResult = Prefs.app(this).getString(Prefs.P_BOOT_RESULT, "").orEmpty()
         if (bootResult.isNotBlank()) item("上次开机恢复", bootResult)
+        val watchdogFail = Prefs.app(this).getString(Prefs.P_WATCHDOG_FAIL, "").orEmpty()
+        if (watchdogFail.isNotBlank()) item("看门狗恢复异常", watchdogFail)
         item("课程与题目组件",if(health.optBoolean("webViewAvailable"))"可用" else "需要更新系统组件")
-        root.addView(text("系统授权返回后会重新检查；首次安装到新电视，请实测到时出题和重启恢复。",14))
+        root.addView(text("系统授权返回后会自动复检；完成授权后，建议重启电视并播放视频验证倒计时和到点出题。",14))
         if(owner)root.addView(button("maintenance","高级维护工具"){startActivity(Intent(this,MaintenanceActivity::class.java))}.apply{textSize=15f})
-        AlertDialog.Builder(this).setTitle("设备检查").setView(ScrollView(this).apply{addView(root)}).setPositiveButton("完成",null).show()
+        deviceDialog = AlertDialog.Builder(this).setTitle("设备检查").setView(ScrollView(this).apply{addView(root)}).setPositiveButton("完成"){_,_->deviceDialog=null}.show()
     }
 }

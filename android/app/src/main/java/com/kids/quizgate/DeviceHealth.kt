@@ -16,7 +16,9 @@ object DeviceHealth {
     fun snapshot(ctx: Context): JSONObject {
         val app = Prefs.app(ctx)
         val policy = try { BoxBackground.snapshot(ctx) } catch (_: Exception) { JSONObject() }
-        val display = Build.VERSION.SDK_INT < 29 || Settings.canDrawOverlays(ctx)
+        val lastPath = Prefs.lastGatePath(ctx)
+        val display = Build.VERSION.SDK_INT < 29 || Settings.canDrawOverlays(ctx) ||
+            lastPath == Prefs.MODE_FS || lastPath == Prefs.MODE_ACTIVITY
         val enabled = app.getBoolean(Prefs.P_ENABLED, false)
         val webView = try { if (Build.VERSION.SDK_INT >= 26) android.webkit.WebView.getCurrentWebViewPackage() != null
             else android.webkit.WebViewDatabase.getInstance(ctx) != null } catch (_: Throwable) { false }
