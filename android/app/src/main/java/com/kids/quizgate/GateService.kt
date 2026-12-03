@@ -567,8 +567,17 @@ class GateService : Service(), WebHost {
              而它最需要存在的时候，恰恰是闸门服务没跑起来的时候。
              （以前这里一停，端口就关，外面连都连不上，故障反而没法查。）
              端口跟着进程走，进程死了自然就没了。 */
-        brain?.destroy()
+        val oldBrain = brain
         brain = null
+        oldBrain?.let { w ->
+            runCatching {
+                w.stopLoading()
+                w.removeJavascriptInterface("KBAndroid")
+                w.loadUrl("about:blank")
+                w.removeAllViews()
+                w.destroy()
+            }
+        }
         Log.i(TAG, "服务已停止")
         super.onDestroy()
     }

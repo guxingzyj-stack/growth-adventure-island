@@ -13,7 +13,10 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
-import java.util.concurrent.Executors
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -53,7 +56,12 @@ class LocalHttpServer(
     }
 
     private var serverSocket: ServerSocket? = null
-    private val pool = Executors.newCachedThreadPool()
+    private val pool = ThreadPoolExecutor(
+        4, 16, 60L, TimeUnit.SECONDS,
+        ArrayBlockingQueue(64),
+        ThreadPoolExecutor.AbortPolicy()
+    )
+    private var acceptThread: Thread? = null
     @Volatile
     private var running = false
 
@@ -67,7 +75,10 @@ class LocalHttpServer(
         if (running) return
         serverSocket = ServerSocket(port, 16, InetAddress.getByName("0.0.0.0"))
         running = true
-        pool.submit(Runnable { acceptLoop() })
+        acceptThread = Thread({ acceptLoop() }, "kb-http-accept").apply {
+            isDaemon = true
+            start()
+        }
     }
 
     private fun acceptLoop() {
@@ -79,7 +90,11 @@ class LocalHttpServer(
                 if (running) Log.w(TAG, "accept 出错", e)
             }
             val s = sock ?: continue
-            pool.submit(Runnable { handle(s) })
+            try {
+                pool.execute { handle(s) }
+            } catch (_: RejectedExecutionException) {
+                try { s.close() } catch (_: Exception) { }
+            }
         }
     }
 
@@ -87,6 +102,8 @@ class LocalHttpServer(
         running = false
         try { serverSocket?.close() } catch (e: Exception) { /* 忽略 */ }
         serverSocket = null
+        acceptThread?.interrupt()
+        acceptThread = null
         pool.shutdownNow()
     }
 

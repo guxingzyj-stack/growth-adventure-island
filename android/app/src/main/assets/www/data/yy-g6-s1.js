@@ -1135,9 +1135,9 @@ KB_DATA.push({
       kp: ["一般将来时 be going to"],
       type: "fill",
       difficulty: 2,
-      stem: "— Where are you going this afternoon? — I'm going to the ____.（我打算去书店。）",
-      answer: ["bookstore"],
-      analysis: "答语结构是「I'm going to + 地点」，bookstore 是书店。注意前面要有 the。",
+      stem: "— Where is Mike going tomorrow morning? — He is going to the ____.（他打算去科学博物馆。）",
+      answer: ["science museum"],
+      analysis: "「科学博物馆」是 science museum，答语结构是「主语 + be going to + the + 地点」。",
       tip: "I'm going to the bookstore.",
       variant: {
         stem: "— What are you going to do tonight? — I'm going to ____ a film.（我打算去看一场电影。）",

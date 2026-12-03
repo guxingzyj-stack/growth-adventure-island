@@ -873,9 +873,9 @@ KB_DATA.push({
       type: "choice",
       difficulty: 2,
       stem: "「我会做中国功夫。」的英文是（ ）。",
-      options: ["I can do kung fu.", "I can does kung fu.", "I can do kungfu.", "I do can kung fu."],
+      options: ["I can do kung fu.", "I can does kung fu.", "I can doing kung fu.", "I do can kung fu."],
       answer: "A",
-      analysis: "can 后面跟动词原形 do，kung fu 是固定的两个词，中间有空格，所以是 do kung fu。B 的动词用错，C 把 kung fu 连写了，D 语序错误。",
+      analysis: "can 后面跟动词原形 do，kung fu 是固定的两个词，中间有空格，所以是 do kung fu。B 的动词用错，C 在情态动词 can 后误用了动名词 doing，D 语序错误。",
       tip: "do kung fu 是固定搭配，kung 和 fu 之间有空格。",
       variant: {
         stem: "「我会说英语。」的英文是（ ）。",
