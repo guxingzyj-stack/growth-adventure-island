@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var current=null, panel=null, launch=null, serial=0, timer=null, session='', turns=[], busy=false, lastFocus=null;
+  var current=null, panel=null, launch=null, serial=0, timer=null, session='', turns=[], busy=false, lastFocus=null, openedAt=0;
   var A=window.KBAndroid, C=window.KBTVCore;
   var latestText='',voiceReview=false,voiceStatus='',voiceListening=false,speaking=false,speechTimer=null;
   function voiceEnabled(){try{return native()&&enabled()&&A.tutorVoiceEnabled&&A.tutorVoiceEnabled();}catch(_){return false;}}
@@ -23,10 +23,10 @@
     if(panel)return;
     launch=document.createElement('button');launch.id='tutorLaunch';launch.className='gbtn tutor-launch';launch.setAttribute('data-focus','');
     launch.innerHTML='<img class="tutor-mascot" src="assets/adventure/guide-spirit-xingya-v1.png" alt="" aria-hidden="true"> 问星芽';
-    launch.onclick=function(){if(!enabled())return;if(window.KBQuestionReading)KBQuestionReading.stop();lastFocus=document.activeElement;panel.hidden=false;document.body.classList.add('tutor-open');render();focusFirst();var learning=$('learningScreen');if(learning&&!learning.hidden)learning.scrollTop=0;};
+    launch.onclick=function(){if(!enabled())return;if(window.KBQuestionReading)KBQuestionReading.stop();openedAt=Date.now();lastFocus=document.activeElement;panel.hidden=false;render();focusFirst();document.body.classList.add('tutor-open');var learning=$('learningScreen');if(learning&&!learning.hidden)learning.scrollTop=0;};
     panel=document.createElement('aside');panel.id='tutorPanel';panel.className='tutor-panel';panel.hidden=true;panel.setAttribute('aria-label','讲题精灵');
     panel.innerHTML='<header><img class="tutor-mascot" src="assets/adventure/guide-spirit-xingya-v1.png" alt="" aria-hidden="true"><div><h2>星芽 · 你的讲题精灵</h2><p>一步一步，一起想明白</p></div></header>'+
-      '<div id="tutorModes" class="tutor-modes"></div><button id="tutorClose" class="gbtn" data-focus>返回题目</button>'+
+      '<div class="tutor-topbar"><div id="tutorModes" class="tutor-modes"></div><button id="tutorClose" class="gbtn" data-focus>返回题目</button></div>'+
       '<div id="tutorVoiceBar" class="tutor-voice-bar" hidden><p id="tutorVoice" class="tutor-note">按住确认/OK键说话 · 松手发送</p><button id="tutorRead" class="gbtn" data-focus hidden>再听一遍</button></div>'+
       '<div id="tutorChat" class="tutor-chat" aria-live="polite"></div><div id="tutorFollow" class="tutor-follow"></div>'+
       '<button id="tutorTextToggle" class="gbtn" data-focus aria-expanded="false">文字提问</button><label class="tutor-input-label" for="tutorInput" hidden>还想问什么？</label><div class="tutor-compose" hidden><input id="tutorInput" data-focus maxlength="160" autocomplete="off" placeholder="也可以输入你的问题"><button id="tutorSend" class="gbtn" data-focus>追问</button></div>'+
@@ -79,7 +79,7 @@
   }
   function fallback(mode){var q=current.q;if(q.type==='learning')return '请描述《'+q.lesson.courseTitle+'》中不明白的内容。';return current.answered&&(mode==='explain'||mode==='followup')?(q.analysis||'先对照题目里的条件，逐步检查自己的做法。'):mode==='meaning'?'先读一遍：'+q.stem+'\n题目告诉了你什么？最后要找什么？':'先圈出已知条件和关键词，再想第一步可以用什么方法。注意单位是否一致。';}
   function ask(mode,text){
-    if(busy||!enabled())return;
+    if(busy||!enabled()||Date.now()-openedAt<350)return;
     stopSpeaking();voiceReview=false;voiceStatus='';
     turns.push({role:'child',text:text});turns=turns.slice(-12);busy=true;$('tutorInput').value='';render();$('tutorClose').focus();
     var request=++serial;

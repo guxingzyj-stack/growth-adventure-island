@@ -72,7 +72,8 @@ fun makeAppWebView(ctx: Context, onLoadFailed: (String) -> Unit = {}): WebView {
     s.loadWithOverviewMode = true
 
     w.setBackgroundColor(Color.parseColor("#F3EFE8"))
-    if (useSoftwareWebView && ctx is GateActivity) {
+    if (ctx is GateActivity && (useSoftwareWebView || Prefs.app(ctx).getInt("webview_software_ver", 0) == BuildConfig.VERSION_CODE)) {
+        useSoftwareWebView = true
         w.setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null)
     }
     w.addJavascriptInterface(WebBridge(hostFor(ctx)), "KBAndroid")
@@ -82,9 +83,8 @@ fun makeAppWebView(ctx: Context, onLoadFailed: (String) -> Unit = {}): WebView {
             if (android.os.Build.VERSION.SDK_INT < 26) return false
             val now = System.currentTimeMillis()
             if (detail.didCrash()) {
-                if (now - lastRendererCrashAt in 1..20_000L) {
-                    useSoftwareWebView = true
-                }
+                useSoftwareWebView = true
+                Prefs.app(ctx).edit().putInt("webview_software_ver", BuildConfig.VERSION_CODE).apply()
                 lastRendererCrashAt = now
             }
             val event = org.json.JSONObject().put("at", now)

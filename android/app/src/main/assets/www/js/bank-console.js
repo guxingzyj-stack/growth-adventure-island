@@ -195,7 +195,7 @@
   }
   function renderJobs() {
     var activeProvider=connectionStatus&&connectionStatus.modelProvider||'volcengine';
-    var check=jobs.find(function(j){return (j.type==='test'||j.type==='speech-test')&&(j.modelProvider||'volcengine')===activeProvider;});
+    var check=jobs.find(function(j){return (j.type==='test'||j.type==='speech-test')&&(!j.modelProvider||j.modelProvider===activeProvider);});
     $('#aiCheckResult').textContent=check?'最近一次'+(check.type==='test'?'文字':'语音')+'验证：'+({queued:'等待电视处理',running:'正在验证，请稍候',succeeded:check.message||'已完成',failed:check.error||'未通过'}[check.status]||''):'';
     $('#jobOutput').innerHTML = jobs.map(function (j) { return '<div class="job-item"><b>' + esc({audit:'智能审核',generate:'智能补题',test:'文字连接验证','speech-test':'语音接口验证'}[j.type]||'智能任务') +
       ' · ' + esc({queued:'排队中',running:'处理中',succeeded:'已完成',failed:'失败'}[j.status] || j.status) + '</b><p>' + esc(j.status === 'failed' ? j.error || j.message || '' : j.message || '') +
@@ -214,7 +214,7 @@
         var index = jobs.findIndex(function (x) { return x.id === j.id; }); jobs[index] = updated; renderJobs();
         if (['succeeded','failed'].indexOf(updated.status) >= 0 && updated.status !== j.status) Promise.all([refreshDrafts(),checkWorker()]).catch(function (e) { msg(e.message,true); });
       }).catch(function (e) { $('#workerState').textContent = '暂时无法读取任务：' + e.message; }); });
-    }, 3000);
+    }, 1200);
   }
   var connectionStatus=null, connectionDirty=false;
   function providerFields() {
@@ -315,8 +315,17 @@
       });
     });};
     function requireSavedConnection(){if(connectionDirty)throw new Error('请先保存连接设置，再验证当前服务。');}
-    $('#testAIConnection').onclick=function(){run(function(){requireSavedConnection();return api('/api/ai/test',{}).then(watchJob);});};
-    $('#testSpeechConnection').onclick=function(){run(function(){requireSavedConnection();return api('/api/ai/speech-test',{}).then(watchJob);});};
+    function runCheck(route, pendingText){
+      $('#aiCheckResult').textContent=pendingText;
+      run(function(){
+        return Promise.resolve().then(function(){requireSavedConnection();return api(route,{});}).then(watchJob,function(e){
+          $('#aiCheckResult').textContent='验证未开始：'+(e&&e.message?e.message:'请先保存连接设置');
+          throw e;
+        });
+      });
+    }
+    $('#testAIConnection').onclick=function(){runCheck('/api/ai/test','正在验证文字连接，请稍候…');};
+    $('#testSpeechConnection').onclick=function(){runCheck('/api/ai/speech-test','正在验证语音接口，请稍候…');};
 
   }
   function boot() {

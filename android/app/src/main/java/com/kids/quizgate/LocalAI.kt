@@ -162,6 +162,7 @@ object LocalAI {
         val list = loadJobs(ctx)
         require((0 until list.length()).count { list.getJSONObject(it).optString("status") in listOf("queued", "running") } < 5) { "待处理任务已达 5 个，请等候完成" }
         val job = JSONObject().put("id", UUID.randomUUID().toString()).put("type", type).put("input", JSONObject(input.toString()))
+            .put("modelProvider", AIConnection.status(ctx).optString("modelProvider"))
             .put("status", "queued").put("createdAt", System.currentTimeMillis()).put("message", "等待电视处理").put("results", JSONArray())
         list.put(job)
         if(list.length() > 30) list.remove(0)
@@ -187,9 +188,24 @@ object LocalAI {
             }
             next(ctx)
         }
-        if(job.optString("type") == "speech-test") network.execute {
-            val reply = try { SpeechClient.test(ctx) } catch(e: Exception) { JSONObject().put("error", e.message ?: "语音接口验证失败") }
-            main.post { complete(reply) }
-        } else invoke(ctx, if(job.optString("type") == "test") "test" else "bank", JSONObject(job.toString()), complete)
+        when (job.optString("type")) {
+            "speech-test" -> network.execute {
+                val reply = try { SpeechClient.test(ctx) } catch(e: Exception) { JSONObject().put("error", e.message ?: "语音接口验证失败") }
+                main.post { complete(reply) }
+            }
+            "test" -> network.execute {
+                val reply = try {
+                    val res = AIConnection.model(ctx, "输出JSON {\"ok\":true}。", JSONObject().put("task", "connectivity"), 450, 35000)
+                    require(res.getJSONObject("value").optBoolean("ok")) { "模型返回未通过验证" }
+                    JSONObject().put("message", "电视已直接连接文字模型，无需电脑")
+                        .put("model", res.optString("model"))
+                        .put("results", JSONArray())
+                } catch (e: Exception) {
+                    JSONObject().put("error", e.message ?: "文字连接验证失败")
+                }
+                main.post { complete(reply) }
+            }
+            else -> invoke(ctx, "bank", JSONObject(job.toString()), complete)
+        }
     }
 }
