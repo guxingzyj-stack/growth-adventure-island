@@ -212,7 +212,7 @@ KB_DATA.push({
       analysis: "「名词 + 形容词」的结构中，形容词放在名词后面：a big face、long hair、a small nose。hair 不加 s，冠词 a 要放在名词和形容词的最前面。",
       tip: "「a / an + 形容词 + 名词」是固定顺序。",
       variant: {
-        stem: "下面哪一组搭配全部是正确的？",
+        stem: "描写人物五官和头发的下列英文短语中，名词单复数全部正确的是（ ）。",
         options: ["two big eye, a short nose, thin hair", "two big eyes, a short nose, thin hairs", "big two eyes, a short nose, thin hair", "two big eyes, a short nose, thin hair"],
         answer: "D",
         analysis: "eyes 是复数，nose 单数配 a，hair 不加 s；形容词必须紧挨在名词前面，不能被 two 隔开。"
@@ -430,7 +430,7 @@ KB_DATA.push({
       analysis: "两组问答都是 Do 开头，所以答语都要用 do / don't。A 项的 doesn't 不能和 I 连用，B 项的 am 用错了，C 项把答语说成了「我有」的陈述句，答非所问。",
       tip: "问句用什么助动词，答语就用同一个助动词。",
       variant: {
-        stem: "下面哪一组问答全部正确？",
+        stem: "下列两组关于文具的英文问答中，问句和答语都匹配正确的是（ ）。",
         options: [
           "— What do you have? — I have a book. — Do you have an eraser? — No, I don't.",
           "— What do you have? — Yes, I do. — Do you have an eraser? — No, I don't.",
@@ -757,7 +757,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "twelve（12）、fifteen（15）、nineteen（19）都是 -teen 结尾的十几；fifty（50）是整十数，超过 19，所以选 ABC。",
       variant: {
-        stem: "下面哪些单词表示的数量在 11～19 之间？（多选）",
+        stem: "在下列英文数词中，表示 11 到 19 之间的数字有哪些？（多选）",
         options: ["eleven", "fourteen", "seventeen", "seventy"],
         answer: "ABC",
         analysis: "eleven（11）、fourteen（14）、seventeen（17）都在 11～19 之间；seventy（70）是 -ty 结尾的整十数，不符合。"
@@ -863,7 +863,7 @@ KB_DATA.push({
       analysis: "twelve（12）、sixteen（16）、nineteen（19）都在 11～19 之间；twenty（20）、thirty（30）、ninety（90）都超出了范围。",
       tip: "11～19 都是 -teen 结尾，20 以上是 -ty 结尾。",
       variant: {
-        stem: "下面哪一组数字全部在 11～19 之间？",
+        stem: "下列各组英文数字词中，全部属于 11～19 范围的是（ ）。",
         options: ["eleven, fourteen, seventeen", "eleven, forty, seventeen", "eleven, fourteen, seventy", "eleven, fourteen, seventeen teen"],
         answer: "A",
         analysis: "eleven（11）、fourteen（14）、seventeen（17）都在范围内；forty（40）、seventy（70）超出了范围。"
@@ -1235,7 +1235,7 @@ KB_DATA.push({
       analysis: "冠词 a 要放在形容词前面，hair 表示「头发」时通常不加 s，nose 是单数要配 a，所以只有 D 全对。",
       tip: "「a + 形容词 + 名词」，冠词永远在最前面。",
       variant: {
-        stem: "下面哪一组搭配全部正确？",
+        stem: "复习外貌特征表达时，下列哪一组英文短语全部准确无误？",
         options: ["two big eye, a short nose, thin hair", "two big eyes, a short nose, thin hairs", "two big eyes, a short nose, thin hair", "big two eyes, a short nose, thin hair"],
         answer: "C",
         analysis: "eyes 用复数，nose 用单数配 a，hair 不加 s，形容词要紧挨名词。"

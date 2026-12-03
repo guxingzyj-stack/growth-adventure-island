@@ -85,7 +85,7 @@ KB_DATA.push({
       analysis: "Mr Jones 是单个人，be 动词用 is；strict 是形容词原形，不能变成 strictness；He 后面必须有 is，所以只有 D 正确。",
       tip: "第三人称单数：He/She is + 形容词原形。",
       variant: {
-        stem: "下面哪一句英语说得完全正确？",
+        stem: "介绍老师和她的性格时，下列哪个英语句子表达最准确？",
         options: ["Miss White are our English teacher. She's very kind.", "Miss White is our English teacher. She's very kind.", "Miss White is our English teacher. She very kind.", "Miss White is our English teacher. She's very kindly."],
         answer: "B",
         analysis: "单个人用 is，kind 是形容词原形，kindly 是副词不能放在 is 后面作表语。"
@@ -332,7 +332,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "always（总是）、often（经常）、sometimes（有时候）都是频率副词；yesterday 是「昨天」，是时间词不是频率副词，所以选 ABC。",
       variant: {
-        stem: "下面哪些词是表示频率的副词？（多选）",
+        stem: "在下列英文单词中，哪些属于表示做某事频率的副词？（多选）",
         options: ["always", "usually", "never", "often"],
         answer: "ABCD",
         analysis: "always（总是）、usually（通常）、never（从不）、often（经常）都表示做某事的频率程度。"
@@ -814,7 +814,7 @@ KB_DATA.push({
       analysis: "can 后面必须跟动词原形 sing；English songs 是复数；draw cartoons 里的 cartoons 也要用复数，四项中只有 A 完全正确。",
       tip: "can + 动词原形 + 名词复数。",
       variant: {
-        stem: "下面哪一句话说得完全正确？",
+        stem: "用 can 介绍他会做的才艺时，下列哪个句子语法和搭配都正确？",
         options: ["He can do kungs fu, and he can play the pipa, too.", "He can do kung fu, and he can play the pipa, too.", "He can do kung fu, and he can play the pipas, too.", "He can do kung fu, and he can play pipa, too."],
         answer: "B",
         analysis: "kung fu 是固定的两个词，the pipa 前面要有 the、pipa 用单数，只有 B 的说法完全正确。"
@@ -1156,7 +1156,7 @@ KB_DATA.push({
       analysis: "can 后面必须跟动词原形 sing，English songs 是复数，所以只有 D 正确。",
       tip: "can + 动词原形 + 名词。",
       variant: {
-        stem: "下面哪一句英语说得完全正确？",
+        stem: "用 Can you ...? 询问能否做某事并作肯定回答时，下列哪句正确？",
         options: ["Can you draw cartoons? Yes, I do.", "Can you draw cartoons? Yes, I am.", "Can you draw cartoons? Yes, I can.", "Can you draws cartoons? Yes, I can."],
         answer: "C",
         analysis: "Can 问句用 can 回答，can 后面是动词原形 draw，所以 C 正确。"
@@ -1245,7 +1245,7 @@ KB_DATA.push({
       analysis: "There be 句型看紧跟 be 后面的名词：a desk 是单数所以用 is；后面的 a bed 也是单数。A 项把单数和 are 搭配，B、D 项名词单复数错误。",
       tip: "There be 就近原则：先看 be 后面的第一个名词。",
       variant: {
-        stem: "下面哪一句英语说得完全正确？",
+        stem: "用 There is / There are 介绍墙上的物品时，下列哪句话语法正确？",
         options: [
           "There are two photos and a clock on the wall.",
           "There is two photos and a clock on the wall.",
@@ -1312,7 +1312,7 @@ KB_DATA.push({
       analysis: "答语要用 He's + 形容词，所以是 He's tall and strong.。A 项缺 is，B 项多了 body，C 项的 strongly 是副词，不能跟在 and 后面并列。",
       tip: "He's/She's + 形容词（并列用 and 连接）。",
       variant: {
-        stem: "下面哪一句英语说得完全正确？",
+        stem: "针对“Is she strict?”作简洁的否定回答，下列哪组对话最标准？",
         options: [
           "Is she strict? No, she isn't.",
           "Is she strict? No, she don't.",

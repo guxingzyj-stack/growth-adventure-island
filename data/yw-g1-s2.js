@@ -264,7 +264,7 @@ KB_DATA.push({
     { id: "yw-g1-s2-059", subject: "语文", grade: 1, semester: 2, unitId: "yw-g1-s2-u7", unitName: "第七单元·课文（文具的家）", kp: ["量词使用"], type: "multi", difficulty: 3,
       stem: "下面哪些量词搭配正确？（多选）", options: ["一封通知", "一场大雨", "一只狐狸", "一张大树"], answer: "ABC",
       analysis: "通知用“封”，雨用“场”，狐狸用“只”都对；树要用“棵”或“张”，不能说“一张大树”。",
-      variant: { stem: "下面哪些量词搭配正确？（多选）", options: ["一颗石子", "一条小河", "一片树叶", "一只书包"], answer: "ABC", analysis: "石子用“颗”，小河用“条”，树叶用“片”都对；书包要用“个”。" } },
+      variant: { stem: "下列生活常见事物的量词搭配中，说法正确的有（多选）。", options: ["一颗石子", "一条小河", "一片树叶", "一只书包"], answer: "ABC", analysis: "石子用“颗”，小河用“条”，树叶用“片”都对；书包要用“个”。" } },
     { id: "yw-g1-s2-060", subject: "语文", grade: 1, semester: 2, unitId: "yw-g1-s2-u7", unitName: "第七单元·课文（文具的家）", kp: ["课文内容理解"], type: "fill", difficulty: 4,
       stem: "《动物王国开大会》中，动物们没有收到通知，是因为通知被____淋湿了。", answer: ["雨", "大雨"],
       analysis: "狐狸把通知贴在树下，一场大雨把通知淋湿了，大家没有看到，所以没能开会。",

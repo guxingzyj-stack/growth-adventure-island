@@ -339,7 +339,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "by bus、by bike、by subway 都是交通方式；bus stop 是「公交车站」，是地点不是方式，所以选 ABC。",
       variant: {
-        stem: "下面哪些词可以表示交通方式？（多选）",
+        stem: "下列英文短语中，哪些表示出行的交通方式？（多选）",
         options: ["by train", "on foot", "by taxi", "crossing"],
         answer: "ABC",
         analysis: "by train、on foot、by taxi 都是交通方式；crossing 是「十字路口」，是地点，所以选 ABC。"
@@ -423,7 +423,7 @@ KB_DATA.push({
       analysis: "乘公共汽车用 by bus；步行是 on foot，bus 前面不加 a，其他交通方式前面也不加冠词，所以只有 B 正确。",
       tip: "by + 交通工具（不加冠词）；步行是 on foot。",
       variant: {
-        stem: "下面哪一组搭配是正确的？",
+        stem: "表示“步行去上学”时，下列哪一个介词短语表达正确？",
         options: ["go to school on the foot", "go to school by the foot", "go to school in foot", "go to school on foot"],
         answer: "D",
         analysis: "步行的固定说法是 on foot，中间不加 the，也不加 by。"
@@ -551,7 +551,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "看电影、去旅行、看望祖父母都是课文里写的周末计划；do the dishes 是洗碗，本单元没有出现，也不属于周末计划，所以选 ABC。",
       variant: {
-        stem: "下面哪些是课文里出现过的周末计划？（多选）",
+        stem: "结合课文《My weekend plan》，下列哪些属于周末出行或购物计划？（多选）",
         options: ["go to the supermarket", "read a comic book", "buy a postcard", "wash my clothes"],
         answer: "ABC",
         analysis: "去超市、读漫画书、买明信片都是课文里的周末计划；wash my clothes 是五年级学的家务活，所以选 ABC。"
@@ -635,7 +635,7 @@ KB_DATA.push({
       analysis: "be going to 不能丢掉 be 动词，所以 B 项的 I'm go 和 D 项的 sister going 都不对；A 项的 I am going 本身没错，但要和后半句的时态一致，句群里用 I'm going 更自然，只有 C 完全正确。",
       tip: "be going to 中 be 动词不能丢：I'm / He is / They are going to ...。",
       variant: {
-        stem: "下面哪一组句子全部正确？",
+        stem: "用 be going to 询问和回答周末去向时，下列哪组句子完全正确？",
         options: ["Where are you going? I going to the bookstore.", "Where are you going? I'm go to the bookstore.", "Where you going? I'm going to the bookstore.", "Where are you going? I'm going to the bookstore."],
         answer: "D",
         analysis: "问句是特殊疑问句，必须有疑问词 where 和助动词 are；答语要完整地是 I'm going to ...。"
@@ -762,7 +762,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "骑自行车、做风筝、收集邮票都是课文里 pen pal 的爱好；do the dishes（洗碗）不是课文里的爱好，所以选 ABC。",
       variant: {
-        stem: "下面哪些是课文里出现过的爱好？（多选）",
+        stem: "围绕笔友的兴趣话题，下列哪些英文短语属于课余爱好？（多选）",
         options: ["dive", "play the violin", "go hiking", "go to school"],
         answer: "ABC",
         analysis: "潜水、弹小提琴、远足都是课文里的爱好；go to school 是上学，是每天要做的事。"
@@ -965,7 +965,7 @@ KB_DATA.push({
       analysis: "factory worker 是「工厂工人」，是一种职业；factory 是工厂，airport 是机场，office 是办公室，都是地点或机构。",
       tip: "职业名词常常由「工作场所 + worker」或「行业 + 员」构成。",
       variant: {
-        stem: "下面哪一个词表示职业？",
+        stem: "在下列表示工作相关的英文词汇中，哪一个指代人的职业？",
         options: ["businessman", "business", "company", "office"],
         answer: "A",
         analysis: "businessman 是「商人」，是一种职业；business 是生意，company 是公司，office 是办公室。"
@@ -1006,7 +1006,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "邮递员、飞行员、警察都是职业；desk 是书桌，是办公用品，所以选 ABC。",
       variant: {
-        stem: "下面哪些词表示职业？（多选）",
+        stem: "下列英文单词中，哪些表示具体的工作职业？（多选）",
         options: ["scientist", "fisherman", "accountant", "school"],
         answer: "ABC",
         analysis: "科学家、渔民、会计师都是职业；school 是学校，是机构不是职业。"
@@ -1075,7 +1075,7 @@ KB_DATA.push({
       analysis: "答语要用 He is + 职业，B 项缺 is，C 项把职业当成了动作，D 项问句缺助动词 does，所以只有 A 正确。",
       tip: "What does he do? — He's/She's a + 职业。",
       variant: {
-        stem: "下面哪一组问答全部正确？",
+        stem: "用 Where does she work? 询问工作地点并回答时，下列哪组对话正确？",
         options: ["— Where does she work? — She work in a school.", "— Where does she work? — She in a school.", "— Where does she work? — She works in a school.", "— Where she work? — She works in a school."],
         answer: "C",
         analysis: "第三人称单数动词要加 s：works；工作地点要用 in + 地点，问句必须有助动词 does。"
@@ -1312,7 +1312,7 @@ KB_DATA.push({
       analysis: "by bus 和 on foot 是交通方式，go straight 是指路用语，三者都正确；usually 是频率副词，hobby 是爱好，factory 是工厂，都不能和前两项并列。",
       tip: "搭配题先看词性：交通方式、指路用语、频率副词、场所各自分类。",
       variant: {
-        stem: "下面哪一组搭配全部正确？",
+        stem: "综合检查一般将来时与第三人称单数搭配，下列哪一组短语全部正确？",
         options: ["be going to sees a film, likes making kites, works in a school", "be going to see a film, likes make kites, works in a school", "be going to see a film, likes making kites, works in a school", "be going to see a film, likes making kites, work in a school"],
         answer: "C",
         analysis: "be going to 后用原形 see，like 后用动名词 making，work 在第三人称单数后要加 s，所以只有 C 全部正确。"

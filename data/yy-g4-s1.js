@@ -572,7 +572,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "thin（瘦的）、strong（强壮的）、quiet（文静的）都能描述人物；fat（胖的）是相反方向的评价，课文里没有这个词，所以选 ABC。",
       variant: {
-        stem: "下面哪些词可以用来描述人物的外貌和特点？（多选）",
+        stem: "下列英文形容词中，哪些常用来形容人的性格或外貌特征？（多选）",
         options: ["friendly", "clever", "polite", "hungry"],
         answer: "ABC",
         analysis: "friendly（友好的）、clever（聪明的）、polite（有礼貌的）都是人物特点词；hungry（饥饿的）说的是身体的感觉，不是人物特点，所以选 ABC。"
@@ -594,7 +594,7 @@ KB_DATA.push({
       analysis: "hair 表示头发时通常是不可数名词，不加 s；strong 和 friendly 都是形容词，原形直接使用，不加 s 或 -ly。",
       tip: "hair 作「头发」讲时一般不加 s。",
       variant: {
-        stem: "下面哪一组搭配是正确的？",
+        stem: "关于描述朋友的外貌特征，下列英文词组拼写与搭配完全正确的是（ ）。",
         options: ["short hairs, thin, quiet", "short hair, thins, quiets", "short hair, thin, quiet", "short hair, thin, quiets"],
         answer: "C",
         analysis: "hair 不加 s；thin 和 quiet 是形容词，要用原形，不能加 -s。"
@@ -867,7 +867,7 @@ KB_DATA.push({
       analysis: "身体部位名词在祈使句中用单数：nose、ear；A 项 ears 复数、C 项 noses 复数都不合适，D 项把 your 写成 you，语法错误。",
       tip: "祈使句里指身体的一个部位时用单数形式。",
       variant: {
-        stem: "下面哪一组句子全部是正确的英语句子？",
+        stem: "下列英文对话或祈使句中，单复数与动词形式完全正确的是（ ）。",
         options: ["Let's make a puppets. Touch your faces.", "Let's make a puppet. Touch your face.", "Let's makes a puppet. Touch your face.", "Let's make a puppet. Touch you face."],
         answer: "B",
         analysis: "Let's 后接动词原形 make，a puppet 是单数；A 项名词复数错误，C 项 makes 形式错误，D 项缺 your。"
@@ -1021,7 +1021,7 @@ KB_DATA.push({
       analysis: "Do 开头的问句，主语是 I 时答语用 do 或 don't，所以 A 正确。B、C 用 am / am not 回答是 be 动词问句的答法，D 的 does 只能用于第三人称单数。",
       tip: "Do 问句 → I do / I don't；Are 问句 → I am / I'm not。",
       variant: {
-        stem: "下面哪一组问答搭配是正确的？",
+        stem: "用 Do you have ...? 提问并回答时，下列哪一组问答完全规范？",
         options: [
           "— Do you have a ruler? — No, I don't.",
           "— Do you have a ruler? — No, I am not.",
@@ -1232,7 +1232,7 @@ KB_DATA.push({
       analysis: "Do 开头的问句答语必须是 I do / I don't，B 错；Where 问句不能用 Yes / No 回答，C 错；D 明明说「有书」却答 No，前后矛盾。",
       tip: "答题时先看问句的关键词，再选对应的答语，别让前后句子打架。",
       variant: {
-        stem: "下面哪一组问答意思和句型都正确？",
+        stem: "就书包在哪里或有没有书包进行问答时，下列哪一组表达最地道准确？",
         options: [
           "— Where is your schoolbag? — It's near the door.",
           "— Where is your schoolbag? — Yes, it is.",

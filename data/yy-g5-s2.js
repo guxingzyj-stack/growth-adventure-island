@@ -126,7 +126,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "森林、河流、湖都是自然公园里的景物；bed 是床，是室内的家具，所以选 ABC。",
       variant: {
-        stem: "下面哪些东西可以在自然公园里找到？（多选）",
+        stem: "下列英文词汇中，哪些景物常见于自然公园（nature park）？（多选）",
         options: ["hill", "bridge", "village", "ruler"],
         answer: "ABC",
         analysis: "小山、桥、村庄都可以在自然公园里看到；ruler 是尺子，是文具，所以选 ABC。"
@@ -322,7 +322,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "went、saw、visited 都是过去式；go 是动词原形，所以选 ABC。做这类题要先判断每个词的时态。",
       variant: {
-        stem: "下面哪些词是动词的过去式？（多选）",
+        stem: "下列英文动词形式中，哪些属于动词的过去式？（多选）",
         options: ["read", "watched", "did", "play"],
         answer: "ABC",
         analysis: "read（读，过去式读作 /red/）、watched、did 都是过去式；play 是动词原形，所以选 ABC。"
@@ -628,7 +628,7 @@ KB_DATA.push({
       analysis: "can 后面用动词原形 see，many 后面用复数 animals，they 是复数所以用 elephants，四项中只有 C 完全正确。",
       tip: "can + 原形；many + 复数；they + 复数。",
       variant: {
-        stem: "下面哪一句话说得完全正确？",
+        stem: "用 There is / There are 描写动物园里的动物时，下列哪句完全正确？",
         options: ["There are two monkey and a tiger in the zoo.", "There is two monkeys and a tiger in the zoo.", "There are two monkeys and a tigers in the zoo.", "There are two monkeys and a tiger in the zoo."],
         answer: "D",
         analysis: "two monkeys 用复数，a tiger 用单数，There are 与复数 monkeys 相匹配，所以 D 正确。"
@@ -755,7 +755,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "happy、sad、angry 都表示心情或感受；chair 是椅子，是物品，所以选 ABC。",
       variant: {
-        stem: "下面哪些词可以表示心情或感受？（多选）",
+        stem: "在下列英文单词中，哪些用来表达人的情绪或心情？（多选）",
         options: ["excited", "worried", "happy", "ruler"],
         answer: "ABC",
         analysis: "excited（兴奋的）、worried（担心的）、happy（高兴的）都是心情词；ruler 是尺子。"
@@ -999,7 +999,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "做运动、读书、看电视都是课余爱好；go to school 是去上学，是学习活动不是爱好，所以选 ABC。",
       variant: {
-        stem: "下面哪些是课余爱好？（多选）",
+        stem: "下列英文短语中，哪些属于常见的课余兴趣爱好？（多选）",
         options: ["dancing", "singing songs", "playing sports", "doing homework"],
         answer: "ABC",
         analysis: "跳舞、唱歌、做运动都是业余爱好；doing homework 是做作业，属于学习任务，所以选 ABC。"
@@ -1221,7 +1221,7 @@ KB_DATA.push({
       analysis: "Are you ...? 用 I am 回答，Are they ...? 用 they are 回答，其余三组都把单复数弄错了。",
       tip: "问句的主语是 I 就用 am，是 they 就用 are。",
       variant: {
-        stem: "下面哪一组问答搭配是正确的？",
+        stem: "围绕人物心情用一般疑问句问答时，下列哪组对话人称和助动词都正确？",
         options: ["— Is he tired? — Yes, they are. — Is she tired? — No, she isn't.", "— Is he tired? — Yes, he does. — Is she tired? — No, she doesn't.", "— Is he tired? — Yes, he is. — Is she tired? — No, she isn't.", "— Is he tired? — No, he isn't. — Is she tired? — No, she is."],
         answer: "C",
         analysis: "Is he ...? 用 he is / he isn't 回答，Is she ...? 用 she is / she isn't 回答，其余选项助动词不匹配。"

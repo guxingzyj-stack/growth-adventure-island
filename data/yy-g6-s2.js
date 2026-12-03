@@ -132,7 +132,7 @@ KB_DATA.push({
       analysis: "比较级本身已经表示「更」，不能再加 more；比较对象是两个人时不能用最高级 tallest；than 前面必须用比较级，不能用原形 tall。",
       tip: "两者比较用「比较级 + than」，三者以上才用 the tallest。",
       variant: {
-        stem: "下面哪一句英语说得完全正确？",
+        stem: "用比较级比较鞋子大小时，下列哪个英语句子表达准确无误？",
         options: [
           "My shoes are bigger than yours.",
           "My shoes are more bigger than yours.",
@@ -158,7 +158,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "taller、stronger、older 都是形容词加 -er 构成的比较级；young 是形容词原形，所以选 ABC。",
       variant: {
-        stem: "下面哪些词是比较级？（多选）",
+        stem: "在下列形容词形式中，哪些属于形容词比较级？（多选）",
         options: ["heavier", "shorter", "smaller", "big"],
         answer: "ABC",
         analysis: "heavier、shorter、smaller 都是比较级；big 是原形，所以选 ABC。"
@@ -249,7 +249,7 @@ KB_DATA.push({
       analysis: "英语说身高是「主语 + be + 身高 + tall」，数词放在 be 后面、tall 放在最后，所以只有 D 语序正确。",
       tip: "He is 1.70 metres tall. 我身高 1.70 米。",
       variant: {
-        stem: "下面哪一句正确地表示身高？",
+        stem: "用英文介绍姐姐身高 1.60 米时，下列哪一句语序完全正确？",
         options: ["My sister is tall 1.60 metres.", "My sister tall is 1.60 metres.", "My sister is 1.60 metres tall.", "My sister 1.60 metres is tall."],
         answer: "C",
         analysis: "同样是说身高的固定语序：主语 + is + 身高 + tall。"
@@ -397,7 +397,7 @@ KB_DATA.push({
       analysis: "last weekend 说明整句是过去时，两个动词都要用过去式：washed 和 watched，所以只有 C 正确。",
       tip: "句中出现 last weekend，两个并列动词都要变过去式。",
       variant: {
-        stem: "下面哪一组句子全部正确？",
+        stem: "用一般过去时询问上周末是否划船并回答时，下列哪组对话正确？",
         options: ["Did you went boating? Yes, I did.", "Did you go boating? Yes, I do.", "Did you go boating? Yes, I did.", "Do you go boating? Yes, I did."],
         answer: "C",
         analysis: "Did 后面用动词原形 go，答语用 did；D 项问的是平时的事，答语不能用 did。"
@@ -418,7 +418,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "washed、stayed 是规则动词加 -ed，drank 是 drink 的不规则过去式；drink 是原形，所以选 ABC。",
       variant: {
-        stem: "下面哪些词是动词的过去式？（多选）",
+        stem: "在下列英文单词中，哪些是动词的过去式形式？（多选）",
         options: ["visited", "went", "cleaned", "visit"],
         answer: "ABC",
         analysis: "visited、cleaned 是规则过去式，went 是 go 的过去式；visit 是原形，所以选 ABC。"
@@ -663,7 +663,7 @@ KB_DATA.push({
       analysis: "并列的两个动作都用过去式：went 和 took；pictures 是复数，指多张照片。B、C 混用了原形，D 的名词单复数错误。",
       tip: "两个并列的过去动作，动词都要用过去式。",
       variant: {
-        stem: "下面哪一组句子全部正确？",
+        stem: "用一般过去时描述过去吃食物、喝饮料的经历时，下列哪句正确？",
         options: ["We ate fresh food and drink some water.", "We eat fresh food and drank some water.", "We ate fresh food and drank some waters.", "We ate fresh food and drank some water."],
         answer: "D",
         analysis: "两个动作都用过去式 ate 和 drank；water 是不可数名词，不加 s。"
@@ -684,7 +684,7 @@ KB_DATA.push({
       answer: "ABC",
       analysis: "去露营、骑自行车、看足球比赛都是课文里的周末活动；go to school 是上学，是平时的活动，所以选 ABC。",
       variant: {
-        stem: "下面哪些是课文里出现过的周末活动？（多选）",
+        stem: "结合过去周末经历话题，下列哪些英文短语属于课外休闲活动？（多选）",
         options: ["went fishing", "had a concert", "ate fresh food", "did my homework"],
         answer: "ABC",
         analysis: "去钓鱼、举办音乐会、吃新鲜的食物都是课文里的周末活动；do my homework 是写作业，是平时的学习任务。"
@@ -852,7 +852,7 @@ KB_DATA.push({
       analysis: "before 前面用过去式 there was，now 前面用现在式 there is。A 项把两个时态弄反了，C 项的 no library 是单数不能用 were，D 项 there have/has 搭配错误。",
       tip: "before 用过去式，now 用现在式，千万别说反。",
       variant: {
-        stem: "下面哪一句说得完全正确？",
+        stem: "对比学校操场过去与现在的变化时，下列哪句时态搭配完全正确？",
         options: [
           "The playground was small then. Now it is big.",
           "The playground is small then. Now it was big.",
@@ -947,7 +947,7 @@ KB_DATA.push({
       answer: "AB",
       analysis: "was 是 be 动词的过去式，所以 A、B 两句是过去时；C、D 用的是现在时 is / are，所以选 AB。",
       variant: {
-        stem: "下面哪些句子使用了过去时？（多选）",
+        stem: "下列英语句子中，哪些描述的是过去发生过的事情？（多选）",
         options: [
           "I rode a bike last weekend.",
           "I was very tired then.",
@@ -1038,7 +1038,7 @@ KB_DATA.push({
       analysis: "主语单数用 was / is；ago 表示「以前」，after 表示「以后」，所以只有 B 全部正确。",
       tip: "was / is 跟着单数主语；ago 过去，after 将来。",
       variant: {
-        stem: "下面哪一组词全部使用正确？",
+        stem: "运用 there be 句型与时间短语表达“过去与现在”时，下列哪组全部正确？",
         options: ["there were, there is, long ago", "there was, there are, long ago", "there was, there is, long after", "there was, there is, long ago"],
         answer: "D",
         analysis: "单数用 was / is，ago 表示过去，只有 D 全部正确。"
@@ -1123,7 +1123,7 @@ KB_DATA.push({
       analysis: "Did 后面用动词原形 go，答语用 did；B 项的 do 用于一般现在时，C 项问的是平时的习惯，答语不能用 did。",
       tip: "Did + 动词原形；答语用 did / didn't。",
       variant: {
-        stem: "下面哪一组问答全部正确？",
+        stem: "用 What did you do last weekend? 问答上周末活动时，下列哪组正确？",
         options: [
           "— What did you do last weekend? — I visited my grandparents.",
           "— What did you do last weekend? — I visit my grandparents.",
@@ -1228,7 +1228,7 @@ KB_DATA.push({
       answer: "ABD",
       analysis: "A 用比较级 taller，B 用过去式 went，D 用比较级 bigger，都正确；C 错了，因为 no library 是单数名词，过去式应该用 was 而不是 were，所以选 ABD。",
       variant: {
-        stem: "下面哪些句子说得完全正确？（多选）",
+        stem: "小学英语毕业复习中，下列哪些句子的语法和时态都正确？（多选）",
         options: [
           "My ruler is longer than yours.",
           "I took pictures last weekend.",
@@ -1297,7 +1297,7 @@ KB_DATA.push({
       analysis: "bigger 是 big 的比较级，than 前只能用比较级，不能加 more，也不能用最高级或原形。",
       tip: "big → bigger → biggest，比较级后面接 than。",
       variant: {
-        stem: "下面哪个句子中的比较级使用正确？",
+        stem: "在下列比较头发长短的英语句子中，哪一句的比较级写法完全规范？",
         options: ["My hair is more shorter than my sister's.", "My hair is shortest than my sister's.", "My hair is shorter than my sister's.", "My hair is short than my sister's."],
         answer: "C",
         analysis: "shorter 是 short 的比较级，比较级不能加 more，也不能用最高级。"
