@@ -99,12 +99,28 @@
     if ($('#btnUpdateInstall')) $('#btnUpdateInstall').disabled = !ready || busy || !ownerOnly;
     if(Family&&Family.selected()&&Family.selected().enabled===false)$('#btnForce').disabled=true;
   }
+  function setUpdateState(text, tone, pct) {
+    var box = $('#tvUpdateState'), wrap = $('#tvUpdateBarWrap'), bar = $('#tvUpdateBar');
+    if (box) {
+      box.textContent = text || '';
+      box.classList.toggle('is-ok', tone === 'ok');
+      box.classList.toggle('is-err', tone === 'err');
+      box.classList.toggle('is-busy', tone === 'busy');
+    }
+    if (wrap && bar) {
+      var showBar = typeof pct === 'number' && pct >= 0;
+      wrap.hidden = !showBar;
+      if (showBar) bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+  }
   function renderUpdateStatus(u) {
-    var box = $('#tvUpdateState'), installBtn = $('#btnUpdateInstall'), urlInput = $('#updateUrlInput');
-    if (!box || !u) return;
+    var installBtn = $('#btnUpdateInstall'), urlInput = $('#updateUrlInput');
+    if (!u) return;
     var ver = u.currentVersion ? ('当前版本 ' + u.currentVersion + '（' + u.currentCode + '）') : '';
     var detail = u.message || (u.state === 'downloading' ? ('正在接收更新 ' + (u.progress || 0) + '%') : u.hasReadyApk ? '新安装包已就绪，点击下方按钮在电视确认安装' : '可以直接选手机里的 .apk 传给电视，不用再插 U 盘。');
-    box.textContent = [ver, detail].filter(Boolean).join(' · ');
+    var tone = u.state === 'error' ? 'err' : (u.state === 'ready' || u.state === 'installing') ? 'ok' : (u.busy || u.state === 'checking' || u.state === 'downloading') ? 'busy' : '';
+    var pct = (u.busy || u.state === 'downloading') ? (u.progress || 0) : -1;
+    setUpdateState([ver, detail].filter(Boolean).join(' · '), tone, pct);
     if (urlInput && !urlInput.value && u.savedUrl) urlInput.value = u.savedUrl;
     if (installBtn) installBtn.hidden = !u.hasReadyApk;
   }
@@ -123,16 +139,15 @@
   }
   async function uploadApkToTv() {
     var input = $('#apkUploadFile'), file = input && input.files && input.files[0];
-    var stateEl = $('#tvUpdateState');
     if (!ready || busy || demo) return;
     if (!file) {
       var pickMsg = '请先点击上面的「选择文件」，选一个 .apk 安装包。';
-      if (stateEl) stateEl.textContent = pickMsg;
+      setUpdateState(pickMsg, 'err', -1);
       message(pickMsg, true);
       return;
     }
     busyText = '正在把安装包传到电视…'; busy = true; updateControls();
-    if (stateEl) stateEl.textContent = '准备上传安装包到电视，请保持手机和电视在同一 Wi-Fi…';
+    setUpdateState('准备上传安装包到电视，请保持手机和电视在同一 Wi-Fi…', 'busy', 0);
     try {
       var data = await new Promise(function (resolve, reject) {
         var xhr = new XMLHttpRequest();
@@ -143,9 +158,9 @@
         var authHeaders = Auth ? Auth.headers(base) : {};
         Object.keys(authHeaders).forEach(function (k) { xhr.setRequestHeader(k, authHeaders[k]); });
         xhr.upload.onprogress = function (ev) {
-          if (ev.lengthComputable && ev.total > 0 && stateEl) {
+          if (ev.lengthComputable && ev.total > 0) {
             var pct = Math.min(99, Math.round((ev.loaded * 100) / ev.total));
-            stateEl.textContent = '正在上传安装包到电视 ' + pct + '%…';
+            setUpdateState('正在上传安装包到电视 ' + pct + '%…', 'busy', pct);
           }
         };
         xhr.onload = function () {
@@ -163,7 +178,7 @@
       if (input) input.value = '';
     } catch (e) {
       var err = e.message || '上传失败';
-      if (stateEl) stateEl.textContent = err;
+      setUpdateState(err, 'err', -1);
       message(err, true);
     } finally {
       busy = false; updateControls();

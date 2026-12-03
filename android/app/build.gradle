@@ -13,8 +13,8 @@ android {
         applicationId project.hasProperty('kbAuthTest') ? "com.kids.quizgate.logintest" : "com.kids.quizgate"
         minSdk 24            // Android 7.0，电视盒子基本都够
         targetSdk 34
-        versionCode 144
-        versionName "5.60.1"
+        versionCode 145
+        versionName "5.60.2"
     }
 
     buildTypes {

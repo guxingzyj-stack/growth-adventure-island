@@ -46,3 +46,15 @@
 .guard-control #guardStatusNote,.guard-control #guardFeedback{margin:6px 0 0}
 .guard-control #guardStatusNote:empty,.guard-control #guardFeedback:empty{display:none}
 .guard-control #guardFeedback.error{color:#932d29}
+.update-card{margin-top:14px;padding:14px;border:1px solid #d5e0d1;border-radius:14px;background:#f7faf4}
+.update-card h3{margin:0 0 8px;font-size:16px;color:#243f36}
+#tvUpdateState{margin:0 0 10px;line-height:1.5;overflow-wrap:anywhere}
+#tvUpdateState.is-ok{color:#236744;font-weight:600}
+#tvUpdateState.is-err{color:#9b2c2c;font-weight:600}
+#tvUpdateState.is-busy{color:#285e61;font-weight:600}
+.update-progress{margin:0 0 12px}
+.update-progress>i{transition:width .2s ease}
+.update-row{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.update-row .pfield{margin:0;min-width:0}
+.update-row input[type="file"],.update-row input[type="url"]{width:100%;max-width:100%;box-sizing:border-box}
+.update-row .pbtn{width:100%}

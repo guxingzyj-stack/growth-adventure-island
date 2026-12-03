@@ -39,6 +39,12 @@
     var s = state();
     if (!s) return;
     var st = C.taskStats(s, task);
+    var totalCount = task.questionIds.length || 1;
+    var doneCount = phase === 'result' && !(lastResult && lastResult.needRetry)
+      ? Math.min(totalCount, task.idx + 1)
+      : Math.min(totalCount, task.idx);
+    var progressBar = $('#gateProgressFill');
+    if (progressBar) progressBar.style.width = Math.round((doneCount * 100) / totalCount) + '%';
     $('#gateProg').textContent = (state().childName ? state().childName + ' · ' : '') + '第 ' + (task.idx + 1) + ' 题 / 共 ' + task.questionIds.length + ' 题';
     var qid = task.questionIds[task.idx];
     var q = question(qid);
@@ -66,7 +72,7 @@
         html += '<div class="gn-title">答对了一部分</div>';
         html += '<div>记住正确做法，下次就能全对啦。</div>';
       } else if (lastResult.ok) {
-        html += '<div class="gn-title">答对了，真棒！</div>';
+        html += '<div class="gn-title">答对了，真棒！已完成 ' + Math.min(task.questionIds.length, task.idx + 1) + ' / ' + task.questionIds.length + ' 题</div>';
       } else {
         html += '<div class="gn-title">' + (lastResult.explained ? '这部分再巩固一下' : '再想一想') + '</div>';
         html += '<div>' + C.esc(q.tip||'先读清题目中的条件，再检查你的选择。') + '</div>';
@@ -99,6 +105,14 @@
       }
     }
     if(phase==='answer')actEl.innerHTML+='<button class="gbtn" data-focus id="gateUnknown">给一点提示</button>';
+    var footEl = $('#gateFoot');
+    if (footEl) {
+      footEl.textContent = phase === 'result'
+        ? (lastResult && lastResult.needRetry ? '按确认键再试一次' : (task.idx >= task.questionIds.length - 1 ? '按确认键完成本轮' : '按确认键继续下一题'))
+        : q.type === 'multi'
+          ? '方向键勾选多个选项 · 移到底部确认提交'
+          : (q.type === 'choice' ? '方向键选择答案 · 确认键作答' : '对照答案后 · 方向键选择完成情况');
+    }
     bindGate();
     if (window.KBTutor) window.KBTutor.update(q, s, phase === 'result');else if(window.KBQuestionReading)KBQuestionReading.update(q,s,document.getElementById('gateActions'),phase==='result');
     focusFirst();
