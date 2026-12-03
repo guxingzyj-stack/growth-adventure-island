@@ -20,7 +20,11 @@ class WatchStatus(private val ctx: Context) {
         private set
 
     fun update(text: String, answering: Boolean, screenOn: Boolean) {
-        if (!Settings.canDrawOverlays(ctx)) { close(); return }
+        if (answering || !screenOn) {
+            label?.visibility = View.INVISIBLE
+            return
+        }
+        if (!canShow(ctx)) { close(); return }
         if (label == null) {
             val density = ctx.resources.displayMetrics.density
             val view = TextView(ctx).apply {
@@ -50,12 +54,16 @@ class WatchStatus(private val ctx: Context) {
             catch (e: Exception) { lastError = e.toString(); return }
         }
         if(label?.text?.toString()!=text)label?.text = text
-        label?.visibility = if (answering || !screenOn) View.INVISIBLE else View.VISIBLE
+        label?.visibility = View.VISIBLE
     }
 
     fun close() {
         val view = label ?: return
         label = null
         try { manager.removeView(view) } catch (_: Exception) { }
+    }
+
+    companion object {
+        fun canShow(ctx: Context): Boolean = Settings.canDrawOverlays(ctx)
     }
 }

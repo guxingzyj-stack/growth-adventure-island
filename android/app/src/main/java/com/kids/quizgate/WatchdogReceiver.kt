@@ -50,6 +50,10 @@ class WatchdogReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         val app = context.applicationContext
+        if (intent?.action == ACTION_BOOT_RETRY) {
+            if (!GateService.running) BootReceiver().handleBoot(app, retry = false)
+            return
+        }
         if (!Prefs.app(app).getBoolean(Prefs.P_ENABLED, false)) { cancel(app); return }
         try {
             /* 心跳：告诉诊断接口「看门狗还活着」。 */
@@ -87,6 +91,7 @@ class WatchdogReceiver : BroadcastReceiver() {
 
         /** 闹钟的动作名（自己定义的，系统和别的 App 不会碰它） */
         const val ACTION = "com.kids.quizgate.action.WATCHDOG"
+        internal const val ACTION_BOOT_RETRY = "com.kids.quizgate.action.BOOT_RETRY"
 
         /**
          * 隔多久检查一次（毫秒）。2 分钟。

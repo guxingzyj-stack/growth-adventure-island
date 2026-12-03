@@ -88,7 +88,7 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     /** 完整开机（系统真的重启了）：启动服务 + 安排开机第一道题 */
-    internal fun handleBoot(ctx: Context) {
+    internal fun handleBoot(ctx: Context, retry: Boolean = true) {
         if (!PolicyBootReceiver.isUnlocked(ctx)) {
             PolicyBootReceiver.deferUntilUnlocked(ctx)
             return
@@ -120,13 +120,13 @@ class BootReceiver : BroadcastReceiver() {
             WatchdogReceiver.schedule(app)
             /* 兜底：开机那一瞬间系统往往还没准备好，后台启动容易被拒。
                再设个 20 秒后的闹钟，那会儿再试一次。 */
-            scheduleFallback(app)
+            if (retry) scheduleFallback(app)
         } catch (e: Exception) {
             /* 国产 ROM 有可能在开机阶段禁掉后台启动，失败就失败，
                下次家长手动开一次就行，别把开机搞崩了。 */
             Log.e(TAG, "开机自启失败", e)
             record(app, "启动失败：" + (e.message ?: e.javaClass.simpleName))
-            scheduleFallback(app)
+            if (retry) scheduleFallback(app)
         }
     }
 
@@ -144,12 +144,13 @@ class BootReceiver : BroadcastReceiver() {
     private fun scheduleFallback(ctx: Context) {
         try {
             val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            val pi = PendingIntent.getService(
+            val pi = PendingIntent.getBroadcast(
                 ctx, 9001,
-                Intent(ctx, GateService::class.java).setAction(GateService.ACTION_BOOT),
+                Intent(ctx, WatchdogReceiver::class.java).setAction(WatchdogReceiver.ACTION_BOOT_RETRY),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            am.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + FALLBACK_DELAY_MS, pi)
+            am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                android.os.SystemClock.elapsedRealtime() + FALLBACK_DELAY_MS, pi)
         } catch (e: Exception) {
             Log.w(TAG, "兜底闹钟设置失败", e)
         }

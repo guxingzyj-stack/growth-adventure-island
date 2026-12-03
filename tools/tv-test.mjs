@@ -188,7 +188,7 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   eq('重做答对判正确', r2.correct, true);
 }
 
-/* ---------- 10. 连续错到上限 → 讲过答案后放行，但算未掌握 ---------- */
+/* ---------- 10. 连续错到上限 → 给出解析并继续重做 ---------- */
 {
   const s = freshState();
   s.gate.requireCorrect = true;
@@ -202,8 +202,13 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
     : [String(q.answer) === 'A' ? 'B' : 'A'];
   Core.submitAnswer(s, bank, task, qid, wrongPick, T0);
   const r2 = Core.submitAnswer(s, bank, task, qid, wrongPick, T0 + 1000);
-  eq('错到上限后放行', r2.passed, true);
+  eq('错到上限后仍未通过', r2.passed, false);
+  eq('查看解析后仍需重做', r2.needRetry, true);
   eq('但标记为已讲解', r2.explained, true);
+  const onlyA = { questionIds: [qid], answers: { [qid]: { picked: ['A'], right: false, explained: true } } };
+  eq('全选 A 且答错，旧任务也不能放行', Core.taskPassed(s, onlyA), false);
+  s.gate.requireCorrect = false;
+  eq('关闭答错重做时仍可按原规则完成', Core.taskPassed(s, onlyA), true);
   const st = Core.qStat(s, qid);
   ok('计入错误次数', st.wrong >= 2, 'wrong=' + st.wrong);
 }
@@ -664,12 +669,12 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
     eq('总数变成 2 道', st.total, 2);
     ok('补题没做完就不算完成', st.done === false);
 
-    /* 连续错两次 → 讲答案放行，也要补一道 */
+    /* 连续错两次 → 讲解析，答对后再补一次 */
     t = mkTask();
     Core.submitAnswer(s, bank, t, choiceQ.id, [wrongL], T0);
     r = Core.submitAnswer(s, bank, t, choiceQ.id, [wrongL], T0);
-    ok('连续错两次会讲答案放行', r.explained === true);
-    eq('讲答案放行也要补一道题', t.questionIds.length, 2);
+    ok('连续错两次会给出解析并继续重做', r.explained === true && !r.passed);
+    eq('连续错误时不会提前补题', t.questionIds.length, 1);
 
     /* 补题有上限：最多补到初始题量的两倍 */
     t = mkTask();

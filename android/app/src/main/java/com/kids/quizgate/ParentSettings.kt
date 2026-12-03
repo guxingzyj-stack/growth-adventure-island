@@ -92,7 +92,11 @@ object ParentSettings {
         return Kv.readTv(sp, id).put("app", sp.getString(FamilyStore.key(id, Prefs.APP_KEY), null)?.let { JSONObject(it) } ?: JSONObject()).put("childId", id)
     }
 
-    fun status(ctx: Context): JSONObject {
+    fun status(ctx: Context): JSONObject = guardStatus(ctx)
+        .put("version", ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName)
+        .put("bankRevision", BankStore.published(ctx).getInt("revision"))
+
+    fun guardStatus(ctx: Context): JSONObject {
         val id = FamilyStore.activeId(Prefs.tv(ctx))
         val cfg = Kv.readCfg(Prefs.tv(ctx), id)
         val gs = Kv.readTv(Prefs.tv(ctx), id).getJSONObject("gateState")
@@ -105,8 +109,7 @@ object ParentSettings {
             .put("taskStage", pending?.optJSONObject("flow")?.optString("stage") ?: "").put("courseTitle", pending?.optJSONObject("flow")?.optJSONObject("course")?.optString("title") ?: "")
             .put("bonusSeconds", RewardStore.bonus(Prefs.tv(ctx), id)).put("accumulatedSec", gs.optInt("accumulatedSec")).put("intervalMinutes", cfg.getJSONObject("gate").optInt("intervalMinutes"))
             .put("pendingCount", pending?.optJSONArray("questionIds")?.length() ?: 0).put("pendingIndex", pending?.optInt("idx") ?: 0)
-            .put("version", ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName)
-            .put("bankRevision", BankStore.published(ctx).getInt("revision"))
+            .put("countdownOverlayAllowed", WatchStatus.canShow(ctx))
     }
     class Conflict(message: String) : Exception(message)
 }

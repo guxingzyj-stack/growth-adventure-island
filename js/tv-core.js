@@ -673,14 +673,14 @@
       done: answered >= total
     };
   }
-  /* 任务是否允许放行：requireCorrect 时每题都得答对（或已讲过答案） */
+  /* 严格模式按作答结果放行；解析可以帮助重做。 */
   function taskPassed(state, task) {
     var st = taskStats(state, task);
     if (!st.done) return false;
     if (!state.gate.requireCorrect) return true;
     return task.questionIds.every(function (id) {
       var a = task.answers[id];
-      return a && (a.right === true || a.right === 'partial' || a.explained);
+      return a && (a.right === true || a.right === 'partial');
     });
   }
 
@@ -730,7 +730,7 @@
    * 记录一次作答。
    * 返回 {right, correct, passed, needRetry, explained, extra}
    *   right   —— 判定结果（true / false / 'partial'）
-   *   passed  —— 这一题是否算「已经过关」（答对，或达到重试上限被讲解）
+   *   passed  —— 这一题是否完成，严格模式必须答对或完成简答自评
    *   extra   —— 因为这题做错过而**补出来的新题 id**（没有则为空）
    */
   function submitAnswer(state, bank, task, qid, picked, ts) {
@@ -754,16 +754,13 @@
       var extra = prev.tries > 1 ? appendExtraQuestion(state, bank, task, ts) : null;
       return { right: right, correct: ok, passed: true, extra: extra };
     } else {
-      /* 答错：先记一次错误，重试次数没超就要求重做 */
+      /* 严格模式到重试阈值后给出解析，题目仍需重做。 */
       recordResult(state, qid, false, ts, q);
-      if (state.gate.requireCorrect && prev.tries < state.gate.maxRetries) {
-        prev.explained = false;
-        task.answers[qid] = prev;
-        return { right: right, correct: false, passed: false, needRetry: true };
-      }
-      prev.explained = true;      /* 连续错太多次 → 讲过答案后放行，但算未掌握 */
+      prev.explained = !state.gate.requireCorrect || prev.tries >= state.gate.maxRetries;
       task.answers[qid] = prev;
-      /* 这题错过了（不管是被讲答案放行，还是错过又做对）→ 补一道新题 */
+      if (state.gate.requireCorrect) {
+        return { right: right, correct: false, passed: false, needRetry: true, explained: prev.explained };
+      }
       var extra2 = appendExtraQuestion(state, bank, task, ts);
       return { right: right, correct: false, passed: true, explained: true, extra: extra2 };
     }

@@ -192,9 +192,10 @@
     var names = { counting: '正在计时', answering: '正在答题', learning:'学习任务中', stopped: '闸门未运行', standby: '屏幕待机', paused: '计时暂停' };
     var phase = known && !s.enabled ? '守护已暂停' : known && !s.running ? '守护待恢复' : names[s.phase] || '状态未知';
     $('#gatePhase').textContent = demo ? '本机演示' : phase + (s.childName && s.phase !== 'stopped' ? ' · ' + s.childName : '');
-    var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前学习任务':s.phase==='answering'?'当前练习进度':'下次任务倒计时';
+    var paused=s.phase==='paused'||s.phase==='standby';
+    var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前学习任务':s.phase==='answering'?'当前练习进度':paused?'剩余观看时间（计时暂停）':'下次任务倒计时';
     $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选择本次任务') : s.phase === 'answering' ? '第 ' + ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + ' 题' :
-      s.phase === 'counting' ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
+      s.phase === 'counting' || paused ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
     $('#verInfo').textContent = '盒子程序 ' + (s.version || '—') + ' · 核心 ' + C.CORE_VER;
     updateControls();
   }

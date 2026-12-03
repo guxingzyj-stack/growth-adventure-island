@@ -69,7 +69,7 @@
       } else {
         html += '<div class="gn-title">' + (lastResult.explained ? '这部分再巩固一下' : '再想一想') + '</div>';
         html += '<div>' + C.esc(q.tip||'先读清题目中的条件，再检查你的选择。') + '</div>';
-        if (!lastResult.explained) html += '<div>这道题还没做对，再试一次吧。</div>';
+        if (lastResult.needRetry) html += '<div>答对这道题后继续。</div>';
       }
       if(lastResult.ok){html+=window.KBChildQuestion?KBChildQuestion.details(q.analysis):C.esc(q.analysis||'');}else{html+='<button class="gbtn" data-focus id="gateExplain" aria-expanded="false">查看解析</button><div id="gateExplanation" hidden>正确答案：'+C.esc(C.answerText(q))+(window.KBChildQuestion?KBChildQuestion.details(q.analysis):'')+'</div>';}
       /* 做错过就要补一道新题——告诉孩子为什么题变多了 */
@@ -191,6 +191,18 @@
   function finishBatch() {
     if(window.KBTutor)window.KBTutor.close();
     var s = state();
+    if (!C.taskPassed(s, task)) {
+      task.idx = task.questionIds.findIndex(function (id) {
+        var answer = task.answers[id];
+        return !answer || (s.gate.requireCorrect && answer.right !== true && answer.right !== 'partial');
+      });
+      phase = 'answer';
+      picked = [];
+      lastResult = null;
+      C.save(s);
+      renderGate();
+      return;
+    }
     C.finishTask(s, C.nowOf(s));
     C.save(s);
     var rec = C.dailyRec(s, C.nowOf(s));
@@ -272,7 +284,7 @@
       phase = 'result';
       picked = (answered.picked || []).slice();
       lastResult = { ok: correct, partial: answered.right === 'partial',
-        needRetry: !correct && !answered.explained, explained: !!answered.explained, extra: false };
+        needRetry: !correct && (s.gate.requireCorrect || !answered.explained), explained: !!answered.explained, extra: false };
     }
     $('#gate').hidden = false;
     hideLoading();
