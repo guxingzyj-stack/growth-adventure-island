@@ -1319,9 +1319,9 @@ class GateService : Service(), WebHost {
                 handler.postDelayed(this, GATE_OPEN_PROBE_MS)
                 return
             }
-            if (!gateOpen) {
+            if (!activityVisible && overlayRoot == null) {
                 noteGateNote("答题窗口未能恢复，保留未完成题目，稍后重试")
-                resumePendingTask(30000L)
+                resumePendingTask(5000L)
             }
         }
     }

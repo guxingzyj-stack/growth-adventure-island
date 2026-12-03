@@ -1031,6 +1031,9 @@ class LocalHttpServer(
                 val signal = Kv.defaultSignal()
                 cfg.put("clock", clock)
                 cfg.put("signal", signal)
+                if (json.optBoolean("resetSetup", false)) {
+                    cfg.optJSONObject("gate")?.remove("setupVersion")
+                }
                 Kv.writeCfg(sp, cfg, childId)
                 Kv.writeTv(sp, Kv.defaultTv(), childId)
                 sendJson(out, 200, JSONObject().apply { put("ok", true) })

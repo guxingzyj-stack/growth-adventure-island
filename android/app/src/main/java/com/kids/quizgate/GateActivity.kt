@@ -171,8 +171,21 @@ class GateActivity : Activity(), WebHost {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_BACK && hasPendingTask()) {
+            web?.let { ChildNavigation.back(it, event.keyCode, event) }
+            return true
+        }
         if (VoiceInput.handleKey(this, web, event.keyCode, event)) return true
         return super.dispatchKeyEvent(event)
+    }
+
+    @Deprecated("Android back")
+    override fun onBackPressed() {
+        if (hasPendingTask()) {
+            web?.evaluateJavascript("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))", null)
+            return
+        }
+        super.onBackPressed()
     }
 
     override fun onStop() {

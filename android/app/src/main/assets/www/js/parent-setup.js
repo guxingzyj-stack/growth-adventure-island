@@ -174,9 +174,32 @@
    finally{onboardingBusy=false;}
   };});
  }
+ function bindResetSetup(){
+  var btn=document.getElementById('btnResetSetup');
+  if(!btn||btn.dataset.bound)return;
+  btn.dataset.bound='1';
+  btn.onclick=async function(){
+   if(!readable())return;
+   if(!window.confirm('确认重置当前孩子的初始设置？会清空计时与练习统计，并重新开启 5 步初始设置流程（家长密码和 AI 密钥保留）。'))return;
+   btn.disabled=true;
+   try{
+    var child=F&&F.id?F.id():'';
+    await api('/api/reset'+(child?'?child='+encodeURIComponent(child):''),{resetSetup:true});
+    prefSet('dismissed',false);prefSet('tested',false);prefSet('skip_ai',false);
+    try{sessionStorage.removeItem(key());}catch(_){}
+    onboardingNote='已重置当前孩子的初始设置，请按这 5 步重新设置。';
+    window.dispatchEvent(new Event('kb-study-changed'));
+    var boardTab=document.querySelector('#pTabs [data-page="board"]');
+    if(boardTab)boardTab.click();
+    await refreshOnboarding();
+    await open();
+   }catch(err){alert(A.errorText?A.errorText(err):err.message);}
+   finally{btn.disabled=false;}
+  };
+ }
  new MutationObserver(function(){refreshOnboarding();}).observe(document.body,{attributes:true,attributeFilter:['data-ready']});
  window.addEventListener('kb-family-updated',function(){syncEntry();refreshOnboarding();});
  window.addEventListener('kb-study-changed',refreshOnboarding);
- syncEntry();refreshOnboarding();
+ syncEntry();refreshOnboarding();bindResetSetup();
  window.KBQuickSetup={open:open};
 })();
