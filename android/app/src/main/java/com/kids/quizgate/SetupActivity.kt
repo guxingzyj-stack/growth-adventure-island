@@ -178,7 +178,7 @@ class SetupActivity : Activity() {
                 runQuickStep { PermissionNavigator.openNextMissing(this, 51) }
             }.apply { textSize = 16f }, LinearLayout.LayoutParams(-1, dp(52)).apply { bottomMargin = dp(10) })
         }
-        fun item(title:String,state:String,btnLabel:String="去设置$title",action:(()->Unit)?=null){root.addView(text("$title  ·  $state",17));if(owner&&action!=null)root.addView(button("device-"+title,btnLabel){action()}.apply{textSize=15f},LinearLayout.LayoutParams(-1,dp(48)).apply{bottomMargin=dp(8)})}
+        fun item(title:String,state:String,btnLabel:String?="去设置$title",action:(()->Unit)?=null){root.addView(text("$title  ·  $state",17));if(owner&&action!=null&&btnLabel!=null)root.addView(button("device-"+title,btnLabel){action()}.apply{textSize=15f},LinearLayout.LayoutParams(-1,dp(48)).apply{bottomMargin=dp(8)})}
         val countdownAllowed = PermissionNavigator.hasOverlay(this)
         val watchSnap = GateService.watchStatusSnapshot(this)
         val watchErr = watchSnap.optString("lastError", "")
@@ -203,6 +203,37 @@ class SetupActivity : Activity() {
         if (bootResult.isNotBlank()) item("上次开机恢复", bootResult)
         val watchdogFail = Prefs.app(this).getString(Prefs.P_WATCHDOG_FAIL, "").orEmpty()
         if (watchdogFail.isNotBlank()) item("看门狗恢复异常", watchdogFail)
+        val homeEnabled = HomeLauncherMode.isEnabled(this)
+        val homeDefault = HomeLauncherMode.isDefaultHome(this)
+        item("开机默认桌面（防绕过）", HomeLauncherMode.stateText(this),
+            if (!homeEnabled) "开启默认桌面模式" else if (!homeDefault) "去设为默认桌面" else "关闭默认桌面模式") {
+            if (!homeEnabled) {
+                HomeLauncherMode.setEnabled(this, true)
+                runQuickStep { HomeLauncherMode.openHomeChooser(this) }
+            } else if (!homeDefault) {
+                runQuickStep { HomeLauncherMode.openHomeChooser(this) }
+            } else {
+                HomeLauncherMode.setEnabled(this, false)
+                showDevice()
+            }
+        }
+        val canInstall = PermissionNavigator.canInstallPackages(this)
+        val updaterStatus = AppUpdater.status(this)
+        val hasReadyApk = updaterStatus.optBoolean("hasReadyApk")
+        val installState = when {
+            hasReadyApk && canInstall -> "已有新版本就绪，可直接在电视安装"
+            canInstall -> "已允许（手机推送更新后可直接在电视确认安装）"
+            else -> "未开启「允许安装未知应用」（在线更新时需要开启）"
+        }
+        item("在线更新安装", installState,
+            if (hasReadyApk && canInstall) "立即安装新版本" else if (!canInstall) "去允许安装更新包" else null) {
+            if (hasReadyApk && canInstall) {
+                deviceDialog?.dismiss()
+                AppUpdater.installReadyApk(this)
+            } else {
+                runQuickStep { PermissionNavigator.openInstallUnknownApps(this) }
+            }
+        }
         item("课程与题目组件",if(health.optBoolean("webViewAvailable"))"可用" else "需要更新系统组件")
         root.addView(text("系统授权返回后会自动复检；完成授权后，建议重启电视并播放视频验证倒计时和到点出题。",14))
         if(owner)root.addView(button("maintenance","高级维护工具"){startActivity(Intent(this,MaintenanceActivity::class.java))}.apply{textSize=15f})

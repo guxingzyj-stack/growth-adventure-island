@@ -21,6 +21,7 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- 电池优化白名单：这台国产电视的后台清理就是「省电优化」在管。
          不加进白名单，应用退到后台一会儿就被清掉——
@@ -73,6 +74,25 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity-alias
+            android:name=".HomeLauncherAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LEANBACK_HOME" />
+            </intent-filter>
+        </activity-alias>
+
+        <provider
+            android:name=".ApkFileProvider"
+            android:authorities="${applicationId}.updateprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <activity android:name=".SetupActivity" android:exported="false" />
         <activity android:name=".ChildHubActivity" android:exported="false" />

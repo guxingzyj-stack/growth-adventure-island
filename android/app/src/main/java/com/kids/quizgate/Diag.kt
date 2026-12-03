@@ -56,6 +56,8 @@ object Diag {
         out.put("crash", safe("crash") { crashState(ctx) })
         out.put("watchdog", safe("watchdog") { watchdogState(ctx) })
         out.put("backgroundPolicy", safe("backgroundPolicy") { BoxBackground.snapshot(ctx) })
+        out.put("homeMode", safe("homeMode") { HomeLauncherMode.snapshot(ctx) })
+        out.put("updater", safe("updater") { AppUpdater.status(ctx) })
         return out
     }
 

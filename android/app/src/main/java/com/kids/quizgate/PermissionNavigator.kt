@@ -127,6 +127,26 @@ object PermissionNavigator {
         WatchAccessibilityService.openSettings(ctx)
     }
 
+    fun canInstallPackages(ctx: Context): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try { ctx.packageManager.canRequestPackageInstalls() } catch (_: Exception) { true }
+        } else {
+            true
+        }
+
+    fun openInstallUnknownApps(ctx: Context): Boolean {
+        val pkg = "package:${ctx.packageName}"
+        val candidates = buildList {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                add(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse(pkg)))
+                add(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES))
+            }
+            add(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse(pkg)))
+            add(Intent(Settings.ACTION_SETTINGS))
+        }
+        return launchFirst(ctx, candidates)
+    }
+
     private fun launchFirst(ctx: Context, candidates: List<Intent>): Boolean {
         for (intent in candidates) {
             try {

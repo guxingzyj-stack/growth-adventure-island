@@ -110,10 +110,6 @@ class LocalHttpServer(
                 if (i > 0) headers[line.substring(0, i).trim().lowercase()] = line.substring(i + 1).trim()
             }
 
-            /* 读正文 */
-            val len = headers["content-length"]?.toIntOrNull() ?: 0
-            val body = if (len > 0 && len <= MAX_BODY) readFully(input, len) else ByteArray(0)
-
             /* 拆出路径和查询串 */
             var query = ""
             val qi = path.indexOf('?')
@@ -128,6 +124,16 @@ class LocalHttpServer(
                 sendBytes(out, 204, "text/plain; charset=utf-8", ByteArray(0))
                 return
             }
+            if (path == "/api/update/upload") {
+                handleUpdateUpload(socket, out, method, query, headers, input)
+                out.flush()
+                return
+            }
+
+            /* 读正文 */
+            val len = headers["content-length"]?.toIntOrNull() ?: 0
+            val body = if (len > 0 && len <= MAX_BODY) readFully(input, len) else ByteArray(0)
+
             if (path.startsWith("/api/")) {
                 handleApi(out, method, path, query, headers, body)
             } else {
@@ -141,6 +147,44 @@ class LocalHttpServer(
         } finally {
             try { socket.close() } catch (e: Exception) { /* 忽略 */ }
         }
+    }
+
+    private fun handleUpdateUpload(
+        socket: Socket,
+        out: OutputStream,
+        method: String,
+        query: String,
+        headers: Map<String, String>,
+        input: InputStream
+    ) {
+        if (method != "POST") {
+            sendJson(out, 405, JSONObject().put("ok", false).put("error", "上传安装包需要 POST"))
+            return
+        }
+        val parentSession = headers["x-kb-parent"]
+        val parentAuthorized = ParentGuard.authorized(parentSession)
+        val hasToken = token.isNotEmpty() && (headers["x-kb-token"] == token || queryParam(query, "t") == token)
+        if (token.isNotEmpty() && !hasToken && !parentAuthorized) {
+            if (!parentSession.isNullOrEmpty()) {
+                sendJson(out, 401, JSONObject().put("error", "家长管理已过期，请重新输入管理密码").put("parentAuthRequired", true))
+            } else {
+                sendJson(out, 403, JSONObject().put("ok", false).put("error", "口令不对"))
+            }
+            return
+        }
+        if (parentAuthorized && !ParentGuard.owner(parentSession)) {
+            sendJson(out, 403, JSONObject().put("ok", false).put("error", "上传安装包需要主管理员账号"))
+            return
+        }
+        val len = headers["content-length"]?.toLongOrNull() ?: -1L
+        if (len <= 0L || len > 64L * 1024 * 1024) {
+            sendJson(out, 400, JSONObject().put("ok", false).put("error", "安装包大小无效或超过 64 MB"))
+            return
+        }
+        socket.soTimeout = 60000
+        val expectedSha = headers["x-kb-sha256"] ?: ""
+        val res = AppUpdater.receiveUpload(ctx, input, len, expectedSha)
+        sendJson(out, if (res.optBoolean("ok", true)) 200 else 400, res)
     }
 
     /**
@@ -239,7 +283,7 @@ class LocalHttpServer(
 
         val readOnly = method == "GET" && (path in setOf("/api/settings", "/api/config", "/api/progress", "/api/learning", "/api/status",
             "/api/bank", "/api/bank/published", "/api/bank/drafts", "/api/bank/history", "/api/ai-worker", "/api/diag", "/api/ping",
-            "/api/device-health", "/api/app-log", "/api/screen.jpg", "/api/rewards", "/api/tasks") || path.startsWith("/api/ai/"))
+            "/api/device-health", "/api/app-log", "/api/screen.jpg", "/api/rewards", "/api/tasks", "/api/update/status", "/api/home-mode") || path.startsWith("/api/ai/"))
         // 智能草稿由电视内部保存；所有外部写入继续验证家长身份。
         val protectedWrite = !readOnly && !path.startsWith("/api/parent-auth")
         if (protectedWrite && !parentAuthorized) {
@@ -424,6 +468,37 @@ class LocalHttpServer(
                 } catch (e: Exception) { sendJson(out, 400, JSONObject().put("error", e.message ?: "验证失败")) }
             }
             "/api/device-health" -> sendJson(out, 200, DeviceHealth.snapshot(ctx))
+            "/api/update/status" -> {
+                if (method == "GET") sendJson(out, 200, AppUpdater.status(ctx))
+                else sendJson(out, 405, JSONObject().put("error", "仅支持 GET"))
+            }
+            "/api/update/check" -> {
+                if (method != "POST") { sendJson(out, 405, JSONObject().put("error", "需要 POST")); return }
+                val url = json.optString("url", "")
+                val autoInstall = json.optBoolean("autoInstall", true)
+                val res = AppUpdater.checkAndDownload(ctx, url, autoInstall)
+                sendJson(out, if (res.optBoolean("ok", true)) 200 else 400, res)
+            }
+            "/api/update/install" -> {
+                if (method != "POST") { sendJson(out, 405, JSONObject().put("error", "需要 POST")); return }
+                val res = AppUpdater.installReadyApk(ctx)
+                sendJson(out, if (res.optBoolean("ok", false)) 200 else 400, res)
+            }
+            "/api/home-mode" -> {
+                if (method == "GET") {
+                    sendJson(out, 200, HomeLauncherMode.snapshot(ctx).put("ok", true))
+                } else if (method == "POST") {
+                    if (json.has("enabled")) {
+                        HomeLauncherMode.setEnabled(ctx, json.optBoolean("enabled", false))
+                    }
+                    if (json.optBoolean("openChooser", false)) {
+                        HomeLauncherMode.openHomeChooser(ctx)
+                    }
+                    sendJson(out, 200, HomeLauncherMode.snapshot(ctx).put("ok", true))
+                } else {
+                    sendJson(out, 405, JSONObject().put("error", "不支持的方法"))
+                }
+            }
             "/api/ai-worker" -> sendJson(out, 410, JSONObject().put("error", "已改为电视直接联网，请更新家长页面后配置智能连接"))
             "/api/bank", "/api/bank/published", "/api/bank/drafts", "/api/bank/publish", "/api/bank/history", "/api/bank/rollback" -> {
                 try {

@@ -92,7 +92,54 @@
     $('#saveStatus').textContent = busy ? busyText : !ready ? '读取电视配置后可编辑。' :
       saveFeedback || (dirty ? '有未保存修改，电视仍使用上次保存的设置。' : demo ? '本机演示设置已保存。' : '已读取电视当前配置。');
     if(readOnly&&ready)$('#saveStatus').textContent='当前家长账号仅可查看，管理权限由主管理员设置。';
+    var ownerOnly = !(Family && Family.actor() && Family.actor().role !== 'owner');
+    if ($('#tvUpdateBox')) $('#tvUpdateBox').hidden = demo || !ownerOnly;
+    if ($('#btnApkUpload')) $('#btnApkUpload').disabled = !ready || busy || !ownerOnly;
+    if ($('#btnUpdateCheck')) $('#btnUpdateCheck').disabled = !ready || busy || !ownerOnly;
+    if ($('#btnUpdateInstall')) $('#btnUpdateInstall').disabled = !ready || busy || !ownerOnly;
     if(Family&&Family.selected()&&Family.selected().enabled===false)$('#btnForce').disabled=true;
+  }
+  function renderUpdateStatus(u) {
+    var box = $('#tvUpdateState'), installBtn = $('#btnUpdateInstall'), urlInput = $('#updateUrlInput');
+    if (!box || !u) return;
+    var ver = u.currentVersion ? ('当前版本 ' + u.currentVersion + '（' + u.currentCode + '）') : '';
+    var detail = u.message || (u.state === 'downloading' ? ('正在接收更新 ' + (u.progress || 0) + '%') : u.hasReadyApk ? '新安装包已就绪，点击下方按钮在电视确认安装' : '可以直接选手机里的 .apk 传给电视，不用再插 U 盘。');
+    box.textContent = [ver, detail].filter(Boolean).join(' · ');
+    if (urlInput && !urlInput.value && u.savedUrl) urlInput.value = u.savedUrl;
+    if (installBtn) installBtn.hidden = !u.hasReadyApk;
+  }
+  function refreshUpdateStatus() {
+    if (demo || !ready) return Promise.resolve();
+    return request('/api/update/status').then(renderUpdateStatus).catch(function () {});
+  }
+  function pollUpdateProgress(tries) {
+    if (tries <= 0 || demo || !ready) return;
+    request('/api/update/status').then(function (u) {
+      renderUpdateStatus(u);
+      if (u.busy || u.state === 'checking' || u.state === 'downloading') {
+        setTimeout(function () { pollUpdateProgress(tries - 1); }, 1000);
+      }
+    }).catch(function () {});
+  }
+  async function uploadApkToTv() {
+    var input = $('#apkUploadFile'), file = input && input.files && input.files[0];
+    if (!ready || busy || demo) return;
+    if (!file) { message('请先选一个 .apk 安装包文件。', true); return; }
+    busyText = '正在把安装包传到电视…'; busy = true; updateControls();
+    if ($('#tvUpdateState')) $('#tvUpdateState').textContent = '正在上传安装包到电视，请保持手机和电视在同一 Wi-Fi…';
+    try {
+      var headers = Object.assign({ 'X-KB-Token': token, 'Content-Type': 'application/octet-stream' }, Auth ? Auth.headers(base) : {});
+      var resp = await fetch(base + '/api/update/upload', { method: 'POST', headers: headers, body: file });
+      var data = await resp.json().catch(function () { return {}; });
+      if (!resp.ok || data.ok === false) throw new Error(data.error || ('上传失败 HTTP ' + resp.status));
+      renderUpdateStatus(data);
+      message(data.message || '安装包已传到电视，请在电视用遥控器确认安装。');
+      if (input) input.value = '';
+    } catch (e) {
+      message(e.message || '上传失败', true);
+    } finally {
+      busy = false; updateControls();
+    }
   }
   function markDirty() { dirty = true; saveFeedback = ''; persistDraft(); updateControls(); renderPool(); }
   function persistDraft() {
@@ -275,7 +322,7 @@
       $('#deviceInfo').textContent = base; $('#connectionStatus').textContent = '已连接电视 · 状态已同步';
       $('#connectionPanel').open = false;
       return Promise.all([request('/api/learning').then(function (r) { records = r; recordsLoaded = true; renderBoard(); }),
-        request('/api/status').then(showStatus), refreshBank()]);
+        request('/api/status').then(showStatus), refreshBank(), refreshUpdateStatus()]);
     }).catch(function (e) {
       if (mine !== epoch) return;
       message(e.message, true); $('#connectionStatus').textContent = ready ? '设置已读取，部分数据暂时不可用' : '尚未连接';
@@ -435,6 +482,24 @@
       if (!armed) { armed = true; this.textContent = '再次点击：重置电视计时与统计';
         setTimeout(function () { armed = false; $('#btnReset').textContent = '重置电视计时与统计'; }, 4000); return; }
       armed = false; action('/api/reset', '盒子已重置电视计时与统计，孩子档案和共享错题记录保留。');
+    });
+    if ($('#btnApkUpload')) $('#btnApkUpload').addEventListener('click', uploadApkToTv);
+    if ($('#btnUpdateCheck')) $('#btnUpdateCheck').addEventListener('click', function () {
+      var url = ($('#updateUrlInput') && $('#updateUrlInput').value || '').trim();
+      if (!url) { message('请先输入更新地址（.apk 或更新清单网址）。', true); return; }
+      if (!ready || busy || demo) return;
+      request('/api/update/check', { url: url, autoInstall: true }).then(function (u) {
+        renderUpdateStatus(u);
+        message(u.message || '电视已开始检查更新。');
+        pollUpdateProgress(30);
+      }).catch(function (e) { message(e.message, true); });
+    });
+    if ($('#btnUpdateInstall')) $('#btnUpdateInstall').addEventListener('click', function () {
+      if (!ready || busy || demo) return;
+      request('/api/update/install', {}).then(function (u) {
+        renderUpdateStatus(u);
+        message(u.message || '已在电视弹出安装界面。');
+      }).catch(function (e) { message(e.message, true); });
     });
     window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   }
