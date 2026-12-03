@@ -1046,7 +1046,7 @@ class LocalHttpServer(
     /* ---------------- 静态文件 ---------------- */
     private fun serveStatic(out: OutputStream, path: String) {
         var rel = path.trimStart('/')
-        if (rel.isEmpty()) rel = "index.html"
+        if (rel.isEmpty()) rel = "parent.html"
         /* 防目录穿越 */
         if (rel.contains("..")) {
             sendText(out, 403, "forbidden")
