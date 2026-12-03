@@ -20,18 +20,23 @@
  function selectedBook(){return books.find(function(b){return b.id===model.bookId;});}
  function stable(v){if(Array.isArray(v))return v.map(stable);if(v&&typeof v==='object')return Object.keys(v).sort().reduce(function(a,k){a[k]=stable(v[k]);return a;},{});return v;}
  function same(a,b){return JSON.stringify(stable(a))===JSON.stringify(stable(b));}
- function ruleCheck(prefix){var course=model.mode!=='practice';return '<dl class="setup-review">'+(prefix||'')+'<dt>观看间隔</dt><dd>'+model.interval+' 分钟</dd>'+(course?'<dt>学练用时</dt><dd>'+model.minutes+' 分钟</dd>':'')+'<dt>每轮题数</dt><dd>'+(course?'每课最多 ':'常规练习 ')+model.questions+' 道题</dd></dl>';}
+ function ruleCheck(prefix){var course=model.mode!=='practice';return '<dl class="setup-review">'+(prefix||'')+'<dt>观看间隔</dt><dd>'+model.interval+' 分钟</dd>'+(course?'<dt>学练用时</dt><dd>'+model.minutes+' 分钟</dd>':'')+'<dt>每轮题数</dt><dd>'+(course?'每课最多 ':'常规练习 ')+model.questions+' 道题</dd><dt>生效时段</dt><dd>'+e(model.activeFrom)+'–'+e(model.activeTo)+(model.bootQuiz?' · 开机先做题':'')+'</dd><dt>星芽与读题</dt><dd>'+(model.tutorEnabled?'已允许问星芽':'已关闭星芽')+(model.tutorVoiceEnabled?' · 已开语音/读题':' · 仅文字')+'</dd></dl>';}
  function focusHeading(){var h=layer.querySelector('h2');if(h)h.focus();}
  function render(){if(!layer||!model)return;var titles=['设置哪个孩子','选择课程','设置时间和题数','确认设置'];layer.innerHTML='<div class="setup-wrap"><header class="setup-head"><button type="button" class="pbtn" id="setupClose">'+(finished?'完成':'稍后设置')+'</button><span>'+(finished?'已保存':(step+1)+' / 4')+'</span></header><h2 tabindex="-1">'+(finished?'设置好了':titles[step])+'</h2><p id="setupMessage" role="status"></p><div id="setupBody"></div><footer id="setupActions" class="setup-actions"></footer></div>';
   var body=layer.querySelector('#setupBody'),actions=layer.querySelector('#setupActions'),l=model.config.gate.learning;
-  if(finished){body.innerHTML='<p>已保存到电视。</p>'+ruleCheck()+'<div id="setupHealth"></div><p class="pnote">请到电视完成一次任务，确认能正常使用。</p>';actions.innerHTML='<button type="button" class="pbtn primary" id="setupDone">完成设置</button>';layer.querySelector('#setupDone').onclick=close;if(F.viewing&&F.viewing().indexOf(model.createdId||model.child)<0){var viewing=document.createElement('button');viewing.type='button';viewing.id='setupViewers';viewing.className='pbtn';viewing.textContent='选择观看成员';viewing.onclick=function(){close();F.open(2);};body.appendChild(viewing);}showHealth();}
+  if(finished){body.innerHTML='<p>已保存到电视。</p>'+ruleCheck()+'<div class="onboarding-actions"><a class="pbtn" href="bank.html#aiConnectionSettings">配置/验证星芽 AI 与读题密钥</a><button type="button" class="pbtn" id="setupTestQuiz">试弹一道题验机</button></div><div id="setupHealth"></div><p class="pnote">请到电视完成一次任务，确认能正常使用。</p>';actions.innerHTML='<button type="button" class="pbtn primary" id="setupDone">完成设置</button>';layer.querySelector('#setupDone').onclick=close;layer.querySelector('#setupTestQuiz').onclick=function(){triggerTestQuiz(function(text){status(text);});};if(F.viewing&&F.viewing().indexOf(model.createdId||model.child)<0){var viewing=document.createElement('button');viewing.type='button';viewing.id='setupViewers';viewing.className='pbtn';viewing.textContent='选择观看成员';viewing.onclick=function(){close();F.open(2);};body.appendChild(viewing);}showHealth();}
   else if(step===0){var children=F.children().filter(function(c){return !c.archived&&c.enabled!==false;});body.innerHTML='<label class="pfield"><span>孩子</span><select id="setupChild">'+children.map(function(c){return '<option value="'+e(c.id)+'"'+(model.child===c.id?' selected':'')+'>'+e(c.name)+'</option>';}).join('')+'<option value="new"'+(model.child==='new'?' selected':'')+'>＋ 添加孩子</option></select></label><label class="pfield" id="setupNameField"'+(model.child==='new'?'':' hidden')+'><span>孩子名字</span><input id="setupName" maxlength="20" value="'+e(model.name)+'"></label><div class="two-fields"><label class="pfield"><span>年级</span><select id="setupGrade">'+[1,2,3,4,5,6].map(function(g){return '<option value="'+g+'"'+(model.grade===g?' selected':'')+'>'+g+'年级</option>';}).join('')+'</select></label><label class="pfield"><span>册次</span><select id="setupSemester"><option value="1">上册</option><option value="2">下册</option><option value="0">全年</option></select></label></div><p class="pnote">按课本选择。只改这个孩子，观看成员不变。</p>';layer.querySelector('#setupSemester').value=model.semester;
    layer.querySelector('#setupChild').onchange=function(){chooseChild(this.value);};layer.querySelector('#setupName').oninput=function(){model.name=this.value;persist();};layer.querySelector('#setupGrade').onchange=function(){model.grade=+this.value;model.bookId='';persist();};layer.querySelector('#setupSemester').onchange=function(){model.semester=+this.value;model.bookId='';persist();};
   }else if(step===1){body.innerHTML='<label class="pfield"><span>任务方式</span><select id="setupMode"><option value="auto">系统安排学练</option><option value="free">孩子自由选课</option><option value="practice">只做练习</option></select></label><div id="setupBooks"'+(model.mode==='practice'?' hidden':'')+'><label class="pfield"><span>学科</span><select id="setupSubject">'+Array.from(new Set(books.map(function(b){return b.subject;}))).sort().map(function(s){return '<option>'+e(s)+'</option>';}).join('')+'</select></label><label class="pchip pchip-check"><input type="checkbox" id="setupPreferred"'+(model.preferred?' checked':'')+'>优先人教／统编</label><label class="pfield"><span>教材</span><select id="setupBook"></select></label><p class="pnote" id="setupBookNote"></p><label class="pchip pchip-check"><input id="setupBookConfirmed" type="checkbox"'+(model.confirmed?' checked':'')+'>和孩子的课本一致</label><details class="pdetails"><summary>如何安排</summary><p class="pnote">系统先做小测试，再安排学习、练习和复习。首次配题需联网，会使用模型额度。缺配套题的课程可先学习。</p></details></div><div id="setupPractice"'+(model.mode==='practice'?'':' hidden')+'><p>到时间做一组练习。</p><label class="pfield"><span>科目</span><select id="setupPracticeSubject">'+(model.child==='new'?'':'<option value="">沿用当前科目 · '+e(model.config.profile.subjects.join('、'))+'</option>')+['语文','数学','英语'].map(function(s){return '<option>'+s+'</option>';}).join('')+'</select></label></div>';
    layer.querySelector('#setupMode').value=model.mode;layer.querySelector('#setupSubject').value=model.subject;layer.querySelector('#setupPracticeSubject').value=practiceSubject();
    function updateBooks(){var rows=options(),select=layer.querySelector('#setupBook');select.innerHTML='<option value="">请选择教材</option>'+(canKeepCourse()?'<option value="__saved__">沿用当前已确认的课程范围</option>':'')+rows.map(function(b){var available=supported(b),disabled=model.mode==='auto'&&!available;return '<option value="'+e(b.id)+'"'+(disabled?' disabled':'')+'>'+e(b.title)+(disabled?' · 暂缺配题':'')+'</option>';}).join('');if(!keepCourse()&&!rows.some(function(b){return b.id===model.bookId&&(model.mode!=='auto'||supported(b));})){model.bookId='';model.confirmed=false;}select.value=model.bookId;layer.querySelector('#setupBookConfirmed').parentNode.hidden=keepCourse();layer.querySelector('#setupBookConfirmed').checked=model.confirmed;layer.querySelector('#setupBookNote').textContent=rows.length?'核对版本和册次。其他已开放教材会保留。':'暂无符合条件的教材，可取消“优先人教／统编”查看备选。';}
    layer.querySelector('#setupMode').onchange=function(){var wasPractice=model.mode==='practice';model.mode=this.value;var willPractice=model.mode==='practice';if(wasPractice!==willPractice){var counts=model.questionChoices||(model.questionChoices={});counts[wasPractice?'practice':'course']=model.questions;var g=model.config.gate;model.questions=counts[willPractice?'practice':'course']||(willPractice?g.batchQuestions:g.learning.questions);}model.confirmed=false;if(model.mode==='practice'&&['语文','数学','英语'].indexOf(model.subject)<0)model.subject='数学';persist();render();};layer.querySelector('#setupSubject').onchange=function(){model.subject=this.value;model.bookId='';model.confirmed=false;updateBooks();persist();};layer.querySelector('#setupPreferred').onchange=function(){model.preferred=this.checked;updateBooks();persist();};layer.querySelector('#setupBook').onchange=function(){model.bookId=this.value;model.confirmed=false;updateBooks();persist();};layer.querySelector('#setupBookConfirmed').onchange=function(){model.confirmed=this.checked;persist();};layer.querySelector('#setupPracticeSubject').onchange=function(){model.practiceSubject=this.value;persist();};updateBooks();
-  }else if(step===2){var courseMode=model.mode!=='practice';body.innerHTML='<section class="rule-quantity"><h3>时间设置</h3>'+field('setupInterval','看多久后出任务',model.interval,'interval',model.config.gate.intervalMinutes,'看娱乐节目累计到这个时间，就安排一次任务。')+(courseMode?field('setupMinutes','每次学练用时',model.minutes,'study',l.minutes,'只学习时是观看目标。'):'')+'</section><section class="rule-quantity rule-questions"><h3>题数设置</h3>'+field('setupQuestions',courseMode?'每课最多练几道':'常规练习每轮几道',model.questions,'questions',courseMode?l.questions:model.config.gate.batchQuestions,courseMode?'选 30 是每课最多 30 道。可用题不足时会少出。':'只控制每轮题数。')+'</section>';['Interval','Minutes','Questions'].forEach(function(n){var input=layer.querySelector('#setup'+n);if(input)input.onchange=function(){model[n.toLowerCase()]=+this.value;persist();};});
+  }else if(step===2){var courseMode=model.mode!=='practice';body.innerHTML='<section class="rule-quantity"><h3>时间设置</h3>'+field('setupInterval','看多久后出任务',model.interval,'interval',model.config.gate.intervalMinutes,'看娱乐节目累计到这个时间，就安排一次任务。')+(courseMode?field('setupMinutes','每次学练用时',model.minutes,'study',l.minutes,'只学习时是观看目标。'):'')+'</section><section class="rule-quantity rule-questions"><h3>题数设置</h3>'+field('setupQuestions',courseMode?'每课最多练几道':'常规练习每轮几道',model.questions,'questions',courseMode?l.questions:model.config.gate.batchQuestions,courseMode?'选 30 是每课最多 30 道。可用题不足时会少出。':'只控制每轮题数。')+'</section><details class="pdetails setup-more"><summary>生效时段、开机先做题与星芽开关（首次推荐确认）</summary><div class="two-fields"><label class="pfield"><span>生效时段开始</span><input type="text" id="setupFrom" value="'+e(model.activeFrom)+'" placeholder="08:00" maxlength="5"></label><label class="pfield"><span>生效时段结束</span><input type="text" id="setupTo" value="'+e(model.activeTo)+'" placeholder="22:00" maxlength="5"></label></div><p><button type="button" class="pbtn" id="setupAllDay">一键设为白天可用（08:00–22:00）</button></p><label class="pchip pchip-check"><input type="checkbox" id="setupBootQuiz"'+(model.bootQuiz?' checked':'')+'>开机先完成一批练习（整台电视）</label><label class="pchip pchip-check"><input type="checkbox" id="setupTutorEnabled"'+(model.tutorEnabled?' checked':'')+'>允许孩子问星芽讲题精灵</label><label class="pchip pchip-check"><input type="checkbox" id="setupTutorVoiceEnabled"'+(model.tutorVoiceEnabled?' checked':'')+'>开启语音问答与读题（需在题库页填密钥）</label></details>';['Interval','Minutes','Questions'].forEach(function(n){var input=layer.querySelector('#setup'+n);if(input)input.onchange=function(){model[n.toLowerCase()]=+this.value;persist();};});
+   layer.querySelector('#setupFrom').oninput=function(){model.activeFrom=this.value.trim();persist();};layer.querySelector('#setupTo').oninput=function(){model.activeTo=this.value.trim();persist();};
+   layer.querySelector('#setupAllDay').onclick=function(){model.activeFrom='08:00';model.activeTo='22:00';layer.querySelector('#setupFrom').value='08:00';layer.querySelector('#setupTo').value='22:00';persist();};
+   layer.querySelector('#setupBootQuiz').onchange=function(){model.bootQuiz=this.checked;model.bootQuizDirty=true;persist();};
+   layer.querySelector('#setupTutorEnabled').onchange=function(){model.tutorEnabled=this.checked;persist();};
+   layer.querySelector('#setupTutorVoiceEnabled').onchange=function(){model.tutorVoiceEnabled=this.checked;persist();};
   }else{var b=selectedBook();body.innerHTML=ruleCheck('<dt>孩子</dt><dd>'+e(model.name)+' · '+model.grade+'年级</dd><dt>任务</dt><dd>'+e(model.mode==='auto'?'系统安排学练':model.mode==='free'?'孩子自由选课':'只做练习')+'</dd>'+(model.mode==='practice'?'<dt>科目</dt><dd>'+e(practiceLabel())+'</dd>':'<dt>教材</dt><dd>'+e(keepCourse()?'沿用当前已确认的课程范围':b&&b.title)+'</dd>'))+'<p id="setupScopeNote" class="pnote"></p><div id="setupHealth"></div><p class="pnote">点击保存后生效，当前任务会保留。</p>';showHealth();var scopeNote=layer.querySelector('#setupScopeNote');if(scopeNote){var changed=model.config.profile.grade!==model.grade||model.config.profile.semester!==model.semester;scopeNote.textContent=changed?'年级或册次改变，将重选范围，记录保留。':model.mode==='auto'&&curated.some(function(c){return c.bookId===model.bookId;})?'常规练习同步开放本学科单选及全部单元。':'';}}
   if(!finished){actions.innerHTML=(step?'<button type="button" class="pbtn" id="setupPrev">上一步</button>':'')+'<button type="button" class="pbtn primary" id="setupNext">'+(step===3?'保存并检查':'下一步')+'</button>';if(step)layer.querySelector('#setupPrev').onclick=function(){if(busy)return;step--;persist();render();focusHeading();};layer.querySelector('#setupNext').onclick=next;}
   layer.querySelector('#setupClose').onclick=close;layer.querySelectorAll('button,input,select').forEach(function(el){el.disabled=busy;});
@@ -59,13 +64,21 @@
    model={child:id,name:child?child.name:'',username:'kid'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     config:D.editable(s.config),revision:s.revision,grade:profile.grade,semester:profile.semester,subject:profile.subjects[0],practiceSubject:id==='new'?profile.subjects[0]:'',
     mode:mode,bookId:id!=='new'&&learning.enabled&&learning.confirmed?'__saved__':(learning.bookIds||[])[0]||'',preferred:true,confirmed:false,
-    interval:gate.intervalMinutes,minutes:learning.minutes,questions:mode==='practice'?gate.batchQuestions:learning.questions};
+    interval:gate.intervalMinutes,minutes:learning.minutes,questions:mode==='practice'?gate.batchQuestions:learning.questions,
+    activeFrom:gate.activeFrom||'19:00',activeTo:gate.activeTo||'21:30',bootQuiz:gate.bootQuiz!==false,bootQuizDirty:false,
+    tutorEnabled:gate.tutorEnabled!==false,tutorVoiceEnabled:!!gate.tutorVoiceEnabled};
    step=0;persist();busy=false;render();focusHeading();
   }catch(err){if(mine===ticket&&!layer.hidden&&readable())readFailure(err,function(){chooseChild(id);});}
   finally{if(mine===ticket)busy=false;}
  }
  async function configuration(){var cfg=clone(model.config),p=cfg.profile,l=cfg.gate.learning,changed=p.grade!==model.grade||p.semester!==model.semester;p.grade=model.grade;p.semester=model.semester;if(changed){p.unitIds=[];l.bookIds=[];l.courseIds=[];l.automaticCourseIds=[];l.confirmed=false;}
   cfg.gate.intervalMinutes=model.interval;cfg.gate.setupVersion=1;
+  var timeRe=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  cfg.gate.activeFrom=timeRe.test(model.activeFrom||'')?model.activeFrom:cfg.gate.activeFrom;
+  cfg.gate.activeTo=timeRe.test(model.activeTo||'')?model.activeTo:cfg.gate.activeTo;
+  if('bootQuiz' in cfg.gate||model.bootQuizDirty)cfg.gate.bootQuiz=!!model.bootQuiz;
+  cfg.gate.tutorEnabled=!!model.tutorEnabled;
+  cfg.gate.tutorVoiceEnabled=!!model.tutorVoiceEnabled;
   if(model.mode==='practice'){
    var subject=practiceSubject();
    if(subject&&(p.subjects.length!==1||p.subjects[0]!==subject)){p.subjects=[subject];p.unitIds=[];}
@@ -97,6 +110,73 @@
  function syncEntry(){if(!entry){var mount=document.getElementById('settingsForm');if(!mount)return;entry=document.createElement('section');entry.className='pcard connected-only setup-entry';entry.dataset.page='setup';entry.innerHTML='<div class="card-heading"><h2>快速设置</h2><button class="pbtn primary" type="button">开始设置</button></div><p class="pnote">选孩子、选课程、定时间，四步完成。</p>';mount.before(entry);entry.querySelector('button').onclick=open;}entry.hidden=!readable();entry.querySelector('button').textContent=sessionStorage.getItem(key())?'继续设置':'开始设置';}
  window.addEventListener('kb-parent-expired',function(){ticket++;if(layer){layer.hidden=true;layer.innerHTML='';}document.body.classList.remove('setup-panel-open');model=null;busy=false;sessionStorage.removeItem('kb_first_setup');});
  new MutationObserver(function(){syncEntry();if(readable()&&sessionStorage.getItem('kb_first_setup')==='1'){sessionStorage.removeItem('kb_first_setup');open();}}).observe(document.body,{attributes:true,attributeFilter:['data-ready']});
- window.addEventListener('kb-family-updated',syncEntry);syncEntry();
+ function onboardingKey(name){return 'kb_onboarding_'+name+':'+((conn()||{}).base||'');}
+ function prefGet(name){try{return localStorage.getItem(onboardingKey(name))==='1';}catch(_){return false;}}
+ function prefSet(name,on){try{if(on)localStorage.setItem(onboardingKey(name),'1');else localStorage.removeItem(onboardingKey(name));}catch(_){}}
+ async function triggerTestQuiz(onMsg){try{await api('/api/force',{});prefSet('tested',true);if(onMsg)onMsg('已向电视发送试弹请求，请看电视屏幕是否弹出题目。');refreshOnboarding();}catch(err){if(onMsg)onMsg(A.errorText?A.errorText(err):err.message);}}
+ var onboardingCard=null,onboardingBusy=false,onboardingNote='';
+ function ensureOnboardingCard(){
+  if(onboardingCard)return onboardingCard;
+  var anchor=document.getElementById('deviceSummary');if(!anchor)return null;
+  onboardingCard=document.createElement('section');onboardingCard.id='onboardingCard';onboardingCard.className='pcard connected-only onboarding-card';onboardingCard.dataset.page='board';
+  anchor.after(onboardingCard);return onboardingCard;
+ }
+ async function refreshOnboarding(){
+  var card=ensureOnboardingCard();if(!card)return;
+  if(!readable()||prefGet('dismissed')){card.hidden=true;return;}
+  card.hidden=false;
+  var child=F&&F.id?F.id():'';
+  var results=await Promise.all([
+   api('/api/settings'+(child?'?child='+encodeURIComponent(child):'')).catch(function(){return null;}),
+   api('/api/device-health').catch(function(){return null;}),
+   api('/api/ai/status').catch(function(){return null;})
+  ]);
+  if(!readable()||prefGet('dismissed')){card.hidden=true;return;}
+  var settings=results[0],dev=results[1],ai=results[2];
+  var cfg=settings&&settings.config||{},gate=cfg.gate||{},prof=cfg.profile||{};
+  var scopeDone=!!(gate.setupVersion>=1||(prof.subjects&&prof.subjects.length&&prof.grade));
+  var timeDone=!!(gate.setupVersion>=1&&gate.intervalMinutes&&gate.activeFrom&&gate.activeTo);
+  var aiSkipped=prefGet('skip_ai');
+  var aiDone=!!(aiSkipped||(ai&&(ai.verified||ai.ttsVerified)));
+  var guardDone=!!(dev&&dev.running&&dev.enabled);
+  var testedDone=prefGet('tested');
+  var items=[
+   {title:'1. 孩子与学习范围',done:scopeDone,note:(prof.grade?prof.grade+'年级 · ':'')+((prof.subjects||[]).join('、')||'待设置'),action:'wizard0',btn:scopeDone?'修改':'去设置'},
+   {title:'2. 观看节奏与生效时段',done:timeDone,note:'每 '+(gate.intervalMinutes||'—')+' 分钟 · '+(gate.activeFrom||'19:00')+'–'+(gate.activeTo||'21:30'),action:'wizard2',btn:timeDone?'调整':'去设置'},
+   {title:'3. 星芽讲题与语音读题',done:aiDone,note:aiSkipped?'已选择暂不用 AI，仅用本地题库':(ai&&ai.configured?(ai.verified?'文字已验证':'密钥已保存，建议验证'):'未填密钥（不填也能做本地题库）'),action:'ai',btn:aiDone?'查看':'去填写'},
+   {title:'4. 电视守护与权限检查',done:guardDone,note:guardDone?(dev.displayAvailable?'守护运行中，可正常弹题':'守护运行中，系统将自动走兼容弹题'):'守护未运行，请点右侧开启',action:'guard',btn:guardDone?'已开启':'立即开启'},
+   {title:'5. 试弹一道题验机',done:testedDone,note:testedDone?'已验证电视能正常弹题':'建议点一下，看电视屏幕能不能正常弹题',action:'test',btn:testedDone?'再试一次':'试弹一题'}
+  ];
+  var doneCount=items.filter(function(x){return x.done;}).length;
+  var pct=Math.round((doneCount*100)/items.length);
+  card.innerHTML='<div class="card-heading"><h2>新装机 5 步初始设置</h2><span class="onboarding-count">'+doneCount+' / '+items.length+'</span></div>'+
+   '<p class="pdesc">首次安装按这 5 步检查一遍，就能稳稳使用；全部完成后可收起清单。</p>'+
+   '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+   '<ul class="onboarding-list">'+items.map(function(x,i){
+    var extra=!x.done&&x.action==='ai'?'<button type="button" class="pbtn" data-onb-skip-ai="1">暂不用 AI</button>':
+      (!x.done&&x.action==='test'?'<button type="button" class="pbtn" data-onb-tested="1">已试过</button>':'');
+    return '<li class="onboarding-item"><div class="onboarding-main"><span class="onboarding-badge '+(x.done?'is-done':'is-todo')+'">'+(x.done?'已完成':'待设置')+'</span><div><b>'+e(x.title)+'</b><small>'+e(x.note)+'</small></div></div><div class="onboarding-row-btns">'+extra+(x.action==='ai'?'<a class="pbtn" href="bank.html#aiConnectionSettings">'+e(x.btn)+'</a>':'<button type="button" class="pbtn" data-onb-act="'+x.action+'" data-idx="'+i+'"'+(onboardingBusy?' disabled':'')+'>'+e(x.btn)+'</button>')+'</div></li>';
+   }).join('')+'</ul>'+
+   (onboardingNote?'<p class="pnote" role="status">'+e(onboardingNote)+'</p>':'')+
+   '<div class="onboarding-actions"><button type="button" class="pbtn primary" id="onbStartWizard">按向导设置</button><button type="button" class="pbtn" id="onbDismiss">'+(doneCount===items.length?'已完成，收起清单':'以后再说，收起清单')+'</button></div>';
+  card.querySelector('#onbStartWizard').onclick=function(){open();};
+  card.querySelector('#onbDismiss').onclick=function(){prefSet('dismissed',true);card.hidden=true;};
+  card.querySelectorAll('[data-onb-skip-ai]').forEach(function(b){b.onclick=function(){prefSet('skip_ai',true);refreshOnboarding();};});
+  card.querySelectorAll('[data-onb-tested]').forEach(function(b){b.onclick=function(){prefSet('tested',true);refreshOnboarding();};});
+  card.querySelectorAll('[data-onb-act]').forEach(function(b){b.onclick=async function(){
+   var act=b.dataset.onbAct;
+   if(act==='wizard0'||act==='wizard2'){await open();if(act==='wizard2'&&model){step=2;render();}return;}
+   if(onboardingBusy)return;onboardingBusy=true;
+   try{
+    if(act==='guard'){await api('/api/service',{action:'start'});onboardingNote='已开启电视守护。';await refreshOnboarding();}
+    else if(act==='test'){await triggerTestQuiz(function(t){onboardingNote=t;});}
+   }catch(err){onboardingNote=A.errorText?A.errorText(err):err.message;await refreshOnboarding();}
+   finally{onboardingBusy=false;}
+  };});
+ }
+ new MutationObserver(function(){refreshOnboarding();}).observe(document.body,{attributes:true,attributeFilter:['data-ready']});
+ window.addEventListener('kb-family-updated',function(){syncEntry();refreshOnboarding();});
+ window.addEventListener('kb-study-changed',refreshOnboarding);
+ syncEntry();refreshOnboarding();
  window.KBQuickSetup={open:open};
 })();

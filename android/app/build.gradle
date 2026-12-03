@@ -13,8 +13,8 @@ android {
         applicationId project.hasProperty('kbAuthTest') ? "com.kids.quizgate.logintest" : "com.kids.quizgate"
         minSdk 24            // Android 7.0，电视盒子基本都够
         targetSdk 34
-        versionCode 150
-        versionName "5.61.3"
+        versionCode 151
+        versionName "5.62.0"
     }
 
     buildTypes {
@@ -59,7 +59,7 @@ dependencies {
 // 可选导出目录未挂载时不影响工程内产物。
 // ---------------------------------------------------------------------------
 def apkCopyDir = project.findProperty('kbApkCopyDir')
-def apkCopyName = project.findProperty('kbApkCopyName') ?: '成长冒险岛-debug.apk'
+def apkCopyName = project.findProperty('kbApkCopyName') ?: "成长冒险岛-v${android.defaultConfig.versionName}.apk"
 
 tasks.register('copyApkOut') {
     dependsOn ':settings-bridge:assembleDebug'
