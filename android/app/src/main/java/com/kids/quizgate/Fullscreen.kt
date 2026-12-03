@@ -27,16 +27,25 @@ import android.view.WindowManager
  */
 fun Activity.applyFullscreen() {
     window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+    val decor = window.decorView
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         window.setDecorFitsSystemWindows(false)
-        window.insetsController?.let {
-            it.hide(WindowInsets.Type.systemBars())
-            it.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        fun hideSystemBars() {
+            decor.windowInsetsController?.let { controller ->
+                controller.hide(WindowInsets.Type.systemBars())
+                controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        }
+        // Activities can request fullscreen from onCreate, before their window is attached.
+        if (decor.isAttachedToWindow) {
+            hideSystemBars()
+        } else {
+            decor.post { hideSystemBars() }
         }
     } else {
         @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility = (
+        decor.systemUiVisibility = (
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
