@@ -190,7 +190,13 @@ object LearningTasks {
                 synchronized(Kv) {
                     val latest = pending(ctx, id); val flow = latest?.optJSONObject("flow")
                     if(flow?.optString("id") == taskId && flow.optString("stage") == "selecting") {
-                        val snapshots = JSONObject(); chosen.forEach { snapshots.put(it.getString("id"), it) }
+                        val snapshots = JSONObject()
+                        val previous = mutableListOf<JSONObject>()
+                        chosen.forEach { question ->
+                            val arranged = StudyOptionOrder.arrange(question, previous)
+                            snapshots.put(question.getString("id"), arranged)
+                            previous.add(arranged)
+                        }
                         val approved=JSONObject();candidates.forEach{approved.put(it.getString("id"),it)};flow.getJSONObject("course").put("questionIds",JSONArray(candidates.map{it.getString("id")})).put("practiceSnapshot",approved)
                         val notice=if(chosen.size in 1 until count)shortBatchNotice(count,chosen.size)else rotation.second
                         latest.put("questionIds", JSONArray(chosen.map { it.getString("id") })).put("questionSnapshot", snapshots).put("answers", JSONObject()).put("idx", 0).put("baseCount", chosen.size).put("selectionNotice",notice).put("rewardKind", "practice").put("startedAt", System.currentTimeMillis())

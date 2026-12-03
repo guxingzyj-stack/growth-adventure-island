@@ -31,6 +31,7 @@
 
   function state() { return env.getState ? env.getState() : null; }
   function bank() { return env.getBank ? env.getBank() : { QUESTIONS: [], BY_ID: {} }; }
+  function question(id) { return task.questionSnapshot && task.questionSnapshot[id] || bank().BY_ID[id]; }
 
   /* ---------------- 渲染 ---------------- */
   function renderGate() {
@@ -40,7 +41,7 @@
     var st = C.taskStats(s, task);
     $('#gateProg').textContent = (state().childName ? state().childName + ' · ' : '') + '第 ' + (task.idx + 1) + ' 题 / 共 ' + task.questionIds.length + ' 题';
     var qid = task.questionIds[task.idx];
-    var q = bank().BY_ID[qid];
+    var q = question(qid);
     if (!q) return;
     /* 右边只留一行「什么题」：科目 · 年级册 · 单元。
        原来这里还有知识点和难度星星——对三年级孩子是纯噪音，
@@ -69,7 +70,7 @@
       } else {
         html += '<div class="gn-title">' + (lastResult.explained ? '这部分再巩固一下' : '再想一想') + '</div>';
         html += '<div>' + C.esc(q.tip||'先读清题目中的条件，再检查你的选择。') + '</div>';
-        if (lastResult.needRetry) html += '<div>答对这道题后继续。</div>';
+        if (!lastResult.explained) html += '<div>这道题还没做对，再试一次吧。</div>';
       }
       if(lastResult.ok){html+=window.KBChildQuestion?KBChildQuestion.details(q.analysis):C.esc(q.analysis||'');}else{html+='<button class="gbtn" data-focus id="gateExplain" aria-expanded="false">查看解析</button><div id="gateExplanation" hidden>正确答案：'+C.esc(C.answerText(q))+(window.KBChildQuestion?KBChildQuestion.details(q.analysis):'')+'</div>';}
       /* 做错过就要补一道新题——告诉孩子为什么题变多了 */
@@ -104,8 +105,8 @@
   }
 
   function bindGate() {
-    var unknown=$('#gateUnknown');if(unknown)unknown.onclick=function(){var n=$('#gateNote');n.className='gate-note show';n.textContent=bank().BY_ID[task.questionIds[task.idx]].tip||'先读清题目，找出已知条件；也可以问星芽。';};
-    var explain=$('#gateExplain');if(explain)explain.onclick=function(){var box=$('#gateExplanation');box.hidden=!box.hidden;explain.setAttribute('aria-expanded',String(!box.hidden));explain.textContent=box.hidden?'查看解析':'收起解析';var q=bank().BY_ID[task.questionIds[task.idx]];$('#gateOpts').innerHTML=KBChildQuestion.options(q,picked,lastResult,'data-opt',false,!box.hidden);box.scrollIntoView({block:'nearest'});};
+    var unknown=$('#gateUnknown');if(unknown)unknown.onclick=function(){var n=$('#gateNote');n.className='gate-note show';n.textContent=question(task.questionIds[task.idx]).tip||'先读清题目，找出已知条件；也可以问星芽。';};
+    var explain=$('#gateExplain');if(explain)explain.onclick=function(){var box=$('#gateExplanation');box.hidden=!box.hidden;explain.setAttribute('aria-expanded',String(!box.hidden));explain.textContent=box.hidden?'查看解析':'收起解析';var q=question(task.questionIds[task.idx]);$('#gateOpts').innerHTML=KBChildQuestion.options(q,picked,lastResult,'data-opt',false,!box.hidden);box.scrollIntoView({block:'nearest'});};
 
     $$('#gateOpts [data-opt]').forEach(function (b) {
       b.addEventListener('click', function () { onOption(b.dataset.opt); });
@@ -137,7 +138,7 @@
   /* ---------------- 答题交互 ---------------- */
   function onOption(key) {
     var s = state();
-    var q = bank().BY_ID[task.questionIds[task.idx]];
+    var q = question(task.questionIds[task.idx]);
     if (q.type === 'multi') {
       var i = picked.indexOf(key);
       if (i >= 0) picked.splice(i, 1); else picked.push(key);
@@ -191,18 +192,6 @@
   function finishBatch() {
     if(window.KBTutor)window.KBTutor.close();
     var s = state();
-    if (!C.taskPassed(s, task)) {
-      task.idx = task.questionIds.findIndex(function (id) {
-        var answer = task.answers[id];
-        return !answer || (s.gate.requireCorrect && answer.right !== true && answer.right !== 'partial');
-      });
-      phase = 'answer';
-      picked = [];
-      lastResult = null;
-      C.save(s);
-      renderGate();
-      return;
-    }
     C.finishTask(s, C.nowOf(s));
     C.save(s);
     var rec = C.dailyRec(s, C.nowOf(s));
@@ -284,7 +273,7 @@
       phase = 'result';
       picked = (answered.picked || []).slice();
       lastResult = { ok: correct, partial: answered.right === 'partial',
-        needRetry: !correct && (s.gate.requireCorrect || !answered.explained), explained: !!answered.explained, extra: false };
+        needRetry: !correct && !answered.explained, explained: !!answered.explained, extra: false };
     }
     $('#gate').hidden = false;
     hideLoading();

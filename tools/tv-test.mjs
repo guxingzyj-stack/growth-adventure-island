@@ -87,6 +87,28 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   ok('抽到的题都在候选池里', ids.every(id => pool.some(q => q.id === id)));
 }
 
+/* 同一批单选题的正确选项位置及题目快照 */
+{
+  const s = freshState();
+  const questions = ['苹果', '梨子', '香蕉', '橙子'].map((fruit, index) => ({
+    id: 'order-' + index, type: 'choice', grade: 3, semester: 1, subject: '数学',
+    stem: fruit + '有几组？', options: ['两组', '三组', '四组', '五组'],
+    answer: 'A', analysis: '由每组数量可知共有两组。'
+  }));
+  questions.push({...questions[0], id: 'order-reference', stem: '选项A所示的数量是多少？'});
+  const fixture = {QUESTIONS: questions, BY_ID: Object.fromEntries(questions.map(q => [q.id, q]))};
+  const batch = Core.buildTask(s, fixture, T0);
+  const displayed = questions.slice(0, 4).map(q => batch.questionSnapshot[q.id]);
+  ok('原题全为 A 时，新一轮的可调整正确选项位置分散', new Set(displayed.map(q => q.answer)).size >= 3);
+  eq('引用选项字母的题目保留原答案位置', batch.questionSnapshot['order-reference'].answer, 'A');
+  ok('调整后正确字母仍指向原正确内容', displayed.every(q => q.options[Core.LETTERS.indexOf(q.answer)] === '两组'));
+  ok('题库选项与答案保持原样', questions.every(q => q.answer === 'A' && q.options[0] === '两组'));
+  Core.save(s);
+  const saved = Core.load().gateState.pending;
+  eq('恢复练习使用原展示顺序', JSON.stringify(saved.questionSnapshot), JSON.stringify(batch.questionSnapshot));
+  ok('按展示后的答案判分', displayed.every(q => Core.submitAnswer(s, fixture, batch, q.id, [q.answer], T0).correct));
+}
+
 /* ---------- 4. 闸门计时 ---------- */
 {
   const s = freshState();
@@ -173,7 +195,7 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   s.profile.types = ['choice', 'multi'];
   const task = Core.buildTask(s, bank, T0);
   const qid = task.questionIds[0];
-  const q = bank.BY_ID[qid];
+  const q = task.questionSnapshot[qid];
 
   const wrongPick = (q.type === 'multi')
     ? [String(q.answer).split('').filter(c => c !== String(q.answer)[0])]
@@ -188,7 +210,7 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   eq('重做答对判正确', r2.correct, true);
 }
 
-/* ---------- 10. 连续错到上限 → 给出解析并继续重做 ---------- */
+/* ---------- 10. 连续错到上限 → 讲过答案后放行，但算未掌握 ---------- */
 {
   const s = freshState();
   s.gate.requireCorrect = true;
@@ -196,19 +218,14 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   s.profile.types = ['choice', 'multi'];   /* 同上：只出单选/多选，结果稳定 */
   const task = Core.buildTask(s, bank, T0);
   const qid = task.questionIds[0];
-  const q = bank.BY_ID[qid];
+  const q = task.questionSnapshot[qid];
   const wrongPick = q.type === 'multi'
     ? [String(q.answer).split('').filter(c => c !== String(q.answer)[0])]
     : [String(q.answer) === 'A' ? 'B' : 'A'];
   Core.submitAnswer(s, bank, task, qid, wrongPick, T0);
   const r2 = Core.submitAnswer(s, bank, task, qid, wrongPick, T0 + 1000);
-  eq('错到上限后仍未通过', r2.passed, false);
-  eq('查看解析后仍需重做', r2.needRetry, true);
+  eq('错到上限后放行', r2.passed, true);
   eq('但标记为已讲解', r2.explained, true);
-  const onlyA = { questionIds: [qid], answers: { [qid]: { picked: ['A'], right: false, explained: true } } };
-  eq('全选 A 且答错，旧任务也不能放行', Core.taskPassed(s, onlyA), false);
-  s.gate.requireCorrect = false;
-  eq('关闭答错重做时仍可按原规则完成', Core.taskPassed(s, onlyA), true);
   const st = Core.qStat(s, qid);
   ok('计入错误次数', st.wrong >= 2, 'wrong=' + st.wrong);
 }
@@ -219,7 +236,7 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   s.profile.types = ['choice', 'multi'];   /* 同上：只出单选/多选，结果稳定 */
   const task = Core.buildTask(s, bank, T0);
   const qid = task.questionIds[0];
-  const q = bank.BY_ID[qid];
+  const q = task.questionSnapshot[qid];
   const rightPick = q.type === 'multi' ? String(q.answer).split('') : [String(q.answer)];
   Core.submitAnswer(s, bank, task, qid, rightPick, T0);
   const app = Core.appState();
@@ -323,7 +340,7 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
   const s = freshState();
   const task = Core.buildTask(s, bank, T0);
   task.questionIds.forEach(function (qid, i) {
-    const q = bank.BY_ID[qid];
+    const q = task.questionSnapshot[qid];
     const pick = q.type === 'multi' ? String(q.answer).split('') : [String(q.answer)];
     Core.submitAnswer(s, bank, task, qid, pick, T0 + i * 1000);
   });
@@ -669,12 +686,12 @@ console.log('=== 电视模式核心逻辑自测 ===\n');
     eq('总数变成 2 道', st.total, 2);
     ok('补题没做完就不算完成', st.done === false);
 
-    /* 连续错两次 → 讲解析，答对后再补一次 */
+    /* 连续错两次 → 讲答案放行，也要补一道 */
     t = mkTask();
     Core.submitAnswer(s, bank, t, choiceQ.id, [wrongL], T0);
     r = Core.submitAnswer(s, bank, t, choiceQ.id, [wrongL], T0);
-    ok('连续错两次会给出解析并继续重做', r.explained === true && !r.passed);
-    eq('连续错误时不会提前补题', t.questionIds.length, 1);
+    ok('连续错两次会讲答案放行', r.explained === true);
+    eq('讲答案放行也要补一道题', t.questionIds.length, 2);
 
     /* 补题有上限：最多补到初始题量的两倍 */
     t = mkTask();

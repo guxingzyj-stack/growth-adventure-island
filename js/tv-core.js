@@ -315,6 +315,8 @@
   }
   function isCorrection(previous, current) {
     if (!previous || !current || previous.id !== current.id) return false;
+    if (previous.optionOrderSource) previous = merge(previous, previous.optionOrderSource);
+    if (current.optionOrderSource) current = merge(current, current.optionOrderSource);
     if (!current.replaces && !(current.variant && current.variant.replaces)) return false;
     var oldTip = current.replaces && current.replaces.tip;
     if (previous.tip !== current.tip && previous.tip !== oldTip) return false;
@@ -627,6 +629,50 @@
     return { trigger: false, reason: 'counting', delta: delta };
   }
 
+  function correctChoicePosition(q, length) {
+    if (!q || q.type !== 'choice' || !q.options || q.options.length !== length || !/^[A-F]$/.test(q.answer)) return -1;
+    var position = LETTERS.indexOf(q.answer);
+    return position < length ? position : -1;
+  }
+
+  function choiceCanMove(q) {
+    var options = q.options || [];
+    if (options.length < 2 || options.length > 6 || correctChoicePosition(q, options.length) < 0) return false;
+    var letter = /(^|[^A-Za-z0-9])[A-FＡ-Ｆ]{1,6}(?![A-Za-z0-9])|(?:选(?:择|项)?|第)\s*[a-fａ-ｆ](?![A-Za-z])/;
+    var position = /以上(?:都|均|皆|全|选项|各项)|上述(?:都|均|皆|全|各项)|(?:前|后|最先|最后)\s*(?:[一二三四五六两1-6]+\s*)?(?:个选项|项|个都)/;
+    return !options.some(function (value) { return /^\s*(?:以上|上述|前面|后面)/.test(value); }) &&
+      ![q.stem, q.analysis, q.tip].concat(options).some(function (value) {
+        return letter.test(value || '') || position.test(value || '');
+      });
+  }
+
+  function snapshotChoice(q, previous) {
+    var snapshot = clone(q);
+    if (!choiceCanMove(q)) return snapshot;
+    var options = q.options;
+    var correct = correctChoicePosition(q, options.length);
+    var counts = options.map(function () { return 0; });
+    var last = -1;
+    previous.forEach(function (item) {
+      var index = correctChoicePosition(item, options.length);
+      if (index >= 0) { counts[index]++; last = index; }
+    });
+    var fewest = Math.min.apply(null, counts);
+    var targets = counts.map(function (_, index) { return index; }).filter(function (index) { return counts[index] === fewest; });
+    if (targets.length > 1) targets = targets.filter(function (index) { return index !== last; });
+    var target = targets[Math.floor(Math.random() * targets.length)];
+    var reordered = options.filter(function (_, index) { return index !== correct; });
+    for (var i = reordered.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var option = reordered[i]; reordered[i] = reordered[j]; reordered[j] = option;
+    }
+    reordered.splice(target, 0, options[correct]);
+    snapshot.optionOrderSource = q.optionOrderSource || { options: options.slice(), answer: q.answer };
+    snapshot.options = reordered;
+    snapshot.answer = LETTERS[target];
+    return snapshot;
+  }
+
   function buildTask(state, bank, ts) {
     ts = ts == null ? nowOf(state) : ts;
     var pool = buildPool(state, bank);
@@ -639,11 +685,19 @@
     var ids = pickQuestions(state, pool, n, ts, {review:!!isReview,historyPool:bank.QUESTIONS});
     state.rotationNotice='';
     if(!ids.length){state.rotationNotice='本范围的题目正在轮换休息，暂不重复近期题。请家长补充配题或调整学习范围。';return null;}
+    var chosen = ids.map(function (id) { return bank.BY_ID[id]; });
+    var positions = chosen.filter(function (q) { return !choiceCanMove(q); });
+    var snapshots = {};
+    chosen.forEach(function (q) {
+      var snapshot = snapshotChoice(q, positions);
+      snapshots[q.id] = snapshot;
+      if (snapshot.optionOrderSource) positions.push(snapshot);
+    });
     var task = {
       rewardKind: isReview ? 'review' : 'practice',
       createdAt: ts, startedAt: ts, questionIds: ids, answers: {}, idx: 0, seconds: 0,
       bankRevision: bank.revision || 0,
-      questionSnapshot: ids.reduce(function (out, id) { out[id] = clone(bank.BY_ID[id]); return out; }, {}),
+      questionSnapshot: snapshots,
       /* 初始题量：用来算「最多补到几道」，防止一直错就一直加、永远做不完 */
       selectionNotice: ids.length<requestedCount?'本范围本轮可轮换题量不足，先完成这'+ids.length+'道，避免立即重复已练题。':(!isReview&&ids.every(function(id){return qStat(state,id).seen>0;})?'本范围暂无未练新题，本轮复习较早练过的题；可请家长扩充范围或补题。':''),
       baseCount: ids.length
@@ -673,14 +727,14 @@
       done: answered >= total
     };
   }
-  /* 严格模式按作答结果放行；解析可以帮助重做。 */
+  /* 任务是否允许放行：requireCorrect 时每题都得答对（或已讲过答案） */
   function taskPassed(state, task) {
     var st = taskStats(state, task);
     if (!st.done) return false;
     if (!state.gate.requireCorrect) return true;
     return task.questionIds.every(function (id) {
       var a = task.answers[id];
-      return a && (a.right === true || a.right === 'partial');
+      return a && (a.right === true || a.right === 'partial' || a.explained);
     });
   }
 
@@ -721,7 +775,8 @@
     if (!ids || !ids.length) return null;
     task.questionIds.push(ids[0]);
     task.questionSnapshot = task.questionSnapshot || {};
-    task.questionSnapshot[ids[0]] = clone(approved ? approved[ids[0]] : bank.BY_ID[ids[0]]);
+    var previous = task.questionIds.slice(0, -1).map(function (id) { return task.questionSnapshot[id] || bank.BY_ID[id]; });
+    task.questionSnapshot[ids[0]] = snapshotChoice(approved ? approved[ids[0]] : bank.BY_ID[ids[0]], previous);
     if(approved)bank.BY_ID[ids[0]]=task.questionSnapshot[ids[0]];
     return ids[0];
   }
@@ -730,7 +785,7 @@
    * 记录一次作答。
    * 返回 {right, correct, passed, needRetry, explained, extra}
    *   right   —— 判定结果（true / false / 'partial'）
-   *   passed  —— 这一题是否完成，严格模式必须答对或完成简答自评
+   *   passed  —— 这一题是否算「已经过关」（答对，或达到重试上限被讲解）
    *   extra   —— 因为这题做错过而**补出来的新题 id**（没有则为空）
    */
   function submitAnswer(state, bank, task, qid, picked, ts) {
@@ -754,13 +809,16 @@
       var extra = prev.tries > 1 ? appendExtraQuestion(state, bank, task, ts) : null;
       return { right: right, correct: ok, passed: true, extra: extra };
     } else {
-      /* 严格模式到重试阈值后给出解析，题目仍需重做。 */
+      /* 答错：先记一次错误，重试次数没超就要求重做 */
       recordResult(state, qid, false, ts, q);
-      prev.explained = !state.gate.requireCorrect || prev.tries >= state.gate.maxRetries;
-      task.answers[qid] = prev;
-      if (state.gate.requireCorrect) {
-        return { right: right, correct: false, passed: false, needRetry: true, explained: prev.explained };
+      if (state.gate.requireCorrect && prev.tries < state.gate.maxRetries) {
+        prev.explained = false;
+        task.answers[qid] = prev;
+        return { right: right, correct: false, passed: false, needRetry: true };
       }
+      prev.explained = true;      /* 连续错太多次 → 讲过答案后放行，但算未掌握 */
+      task.answers[qid] = prev;
+      /* 这题错过了（不管是被讲答案放行，还是错过又做对）→ 补一道新题 */
       var extra2 = appendExtraQuestion(state, bank, task, ts);
       return { right: right, correct: false, passed: true, explained: true, extra: extra2 };
     }
