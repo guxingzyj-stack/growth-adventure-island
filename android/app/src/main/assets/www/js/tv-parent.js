@@ -37,7 +37,7 @@
     $('#learningRules').hidden = !l.enabled;
     if(l.enabled&&(!l.confirmed||!(l.courseIds.length||(l.bookIds||[]).length)))$('#learningRules .task-options').open=true;
     $$('[data-study-parent="setup"]').forEach(function(el){el.hidden=!l.enabled;});
-    $('#taskModeHint').textContent = l.enabled ? '选 30 是每课最多 30 道。可用题不足时会少出。修改从下一轮生效。' : '只控制常规练习一轮的题数。修改从下一轮生效。';
+    $('#taskModeHint').textContent = l.enabled ? '选 30 表示每课最多 30 题，新设置下一轮生效。' : '控制每次弹出的题数，新设置下一轮生效。';
     $('#learningLaunchCourse').closest('.pfield').hidden = l.automatic === true;
     $('#btnLearningLaunch').textContent = l.automatic ? '开始系统推荐任务' : '发起本次任务';
   }
@@ -89,9 +89,9 @@
     $('#btnGuardRecover').hidden = !guardStatus || !guardStatus.enabled || guardStatus.running;
     $('#guardStatusNote').textContent = !guardStatus ? (busy ? '正在读取守护状态…' : '暂未读到电视守护状态，连接恢复后可操作。') :
       readOnly ? '当前账号仅可查看守护状态。' : '';
-    $('#saveStatus').textContent = busy ? busyText : !ready ? '读取电视配置后可编辑。' :
-      saveFeedback || (dirty ? '有未保存修改，电视仍使用上次保存的设置。' : demo ? '本机演示设置已保存。' : '已读取电视当前配置。');
-    if(readOnly&&ready)$('#saveStatus').textContent='当前家长账号仅可查看，管理权限由主管理员设置。';
+    $('#saveStatus').textContent = busy ? busyText : !ready ? '连接电视后可修改规则。' :
+      saveFeedback || (dirty ? '有未保存的修改，点击右侧立即同步到电视。' : demo ? '演示模式设置已保存。' : '与电视当前规则一致。');
+    if(readOnly&&ready)$('#saveStatus').textContent='当前为只读账号，如需修改请联系主管理员。';
     var ownerOnly = !(Family && Family.actor() && Family.actor().role !== 'owner');
     if ($('#tvUpdateBox')) $('#tvUpdateBox').hidden = demo || !ownerOnly;
     if ($('#btnApkUpload')) $('#btnApkUpload').disabled = !ready || busy || !ownerOnly;
@@ -214,7 +214,7 @@
     renderTaskMode(); renderUnits(); renderPool(); renderRuntime(); updateControls();
   }
   function renderRuntime() {
-    $('#curDiff').textContent = '盒子当前难度：' + Number(state.adaptive.currentDifficulty || 3).toFixed(1) + ' 星。起始难度用于后续调节。';
+    $('#curDiff').textContent = '电视当前难度：' + Number(state.adaptive.currentDifficulty || 3).toFixed(1) + ' 星。';
   }
   function renderUnits() {
     var opts = C.unitOptions(currentState(), bank), selected = draft.profile.unitIds;
@@ -222,8 +222,8 @@
       return '<button type="button" class="pchip' + (selected.indexOf(u.unitId) >= 0 ? ' on' : '') +
         '" data-unit="' + C.esc(u.unitId) + '" aria-pressed="' + (selected.indexOf(u.unitId) >= 0) + '">' +
         C.esc(u.name) + '（' + u.count + '）</button>';
-    }).join('') : '<span class="pnote">题库尚未加载，其他设置仍可编辑。</span>';
-    $('#unitsHint').textContent = selected.length ? '已选 ' + selected.length + ' 个单元' : '不选 = 当前范围全部单元';
+    }).join('') : '<span class="pnote">题库加载中…</span>';
+    $('#unitsHint').textContent = selected.length ? '已选 ' + selected.length + ' 单元' : '默认全部单元';
     $$('#cfgUnits [data-unit]').forEach(function (el) { el.addEventListener('click', function () {
       if (!ready || busy) return;
       var i = draft.profile.unitIds.indexOf(el.dataset.unit);
@@ -234,19 +234,21 @@
   function renderPool() {
     renderLearningCourses();
     var p = draft.profile;
-    $('#poolInfo').textContent = (demo ? '本机演示：' : dirty ? '待保存的出题范围：' : ready ? '盒子当前出题范围：' : '尚未连接：') +
+    $('#poolInfo').textContent = (demo ? '演示范围：' : dirty ? '待保存范围：' : ready ? '当前题库：' : '未连接：') +
       p.grade + '年级 · ' + p.subjects.join('/') + ' · ' +
-      (bank.QUESTIONS.length ? '候选 ' + C.buildPool(currentState(), bank).length + ' 题' : '题库待加载');
+      (bank.QUESTIONS.length ? '共 ' + C.buildPool(currentState(), bank).length + ' 题' : '题库加载中');
   }
   function renderBoard() {
     var flow=records.gateState&&records.gateState.pending&&records.gateState.pending.flow;
     var pending=records.gateState&&records.gateState.pending,round=$('#ruleRoundNote'),count=pending&&pending.questionIds&&pending.questionIds.length;
-    round.hidden=!count;round.textContent=count?'电视本轮已有 '+count+' 道题；保存后只影响新一轮。':'';
-    $('#learningCurrentTask').textContent=flow ? '当前任务：'+(flow.course?flow.course.title:'尚未选课')+' · '+({studyIntro:'待做起点测试',studyPlan:'查看自动计划',studyQuiz:'针对性练习',choose:'待选择',learning:'学习中',selecting:'正在选题',practice:'练习中',error:'需要处理'}[flow.stage]||flow.stage) : '当前没有正在进行的学习任务。';
+    round.hidden=!count;round.textContent=count?'电视本轮已有 '+count+' 道题；保存后下一轮生效。':'';
+    $('#learningCurrentTask').textContent=flow ? '进行中：'+(flow.course?flow.course.title:'待选课')+' · '+({studyIntro:'起点测试',studyPlan:'查看计划',studyQuiz:'配套练习',choose:'待选择',learning:'学习中',selecting:'选题中',practice:'练习中',error:'需处理'}[flow.stage]||flow.stage) : '当前无进行中的课程任务。';
     $('#btnLearningCancel').hidden=!flow;
+    var ring=$('#todayRingArc');
     if (!recordsLoaded) {
       ['#todayQs','#todayMin','#todayPct','#todayAccuracy'].forEach(function (id) { $(id).textContent = '—'; });
-      $('#recordSource').textContent = '尚未读取电视学习记录，请检查连接后重试。';
+      if(ring)ring.style.strokeDashoffset='226.2';
+      $('#recordSource').textContent = '待同步';
       $('#todayState').textContent = ''; $('#trend').innerHTML = ''; $('#kpTable').innerHTML = ''; $('#wrongTable').innerHTML = ''; return;
     }
     var s = currentState(), rec = C.dailyRec(s), budget = s.gate.dailyMinutes * 60;
@@ -256,37 +258,43 @@
     $('#todayAccuracy').textContent = rec.questions ? Math.round((rec.right || 0) / rec.questions * 100) + '%' : '—';
     $('#todayMin').textContent = C.fmtDuration(rec.seconds || 0); $('#todayPct').textContent = pct + '%';
     $('#todayBar').style.width = pct + '%';
-    $('#todayState').textContent = pct >= 100 ? '今日练习目标已完成，守护仍按娱乐间隔运行。' :
-      '练习目标 ' + s.gate.dailyMinutes + ' 分钟，还差 ' + C.fmtDuration(Math.max(0, budget - (rec.seconds || 0))) + '。';
+    if(ring)ring.style.strokeDashoffset = String(Math.max(0, 226.2 * (1 - pct / 100)).toFixed(1));
+    $('#todayState').textContent = pct >= 100 ? '今日目标已达成，电视继续按观看间隔守护。' :
+      '每日目标 ' + s.gate.dailyMinutes + ' 分钟，还差 ' + C.fmtDuration(Math.max(0, budget - (rec.seconds || 0))) + '。';
     var series = C.dailySeries(s, 7), max = Math.max.apply(null, [1].concat(series.map(function (x) { return x.questions; })));
     $('#trend').innerHTML = series.map(function (x) {
-      return '<div class="pb"><i style="height:' + Math.max(2, Math.round(x.questions / max * 88)) +
+      return '<div class="pb"><i style="height:' + Math.max(4, Math.round(x.questions / max * 64)) +
         'px"></i><em>' + C.esc(x.label) + '</em><em>' + x.questions + '题</em></div>';
     }).join('');
     var stats = D.learning(records, bank.QUESTIONS);
+    var kpBadge = $('#kpCountBadge'), wrongBadge = $('#wrongCountBadge');
+    if (kpBadge) kpBadge.textContent = stats.kps.length ? stats.kps.length + ' 项' : '暂无';
+    if (wrongBadge) { wrongBadge.textContent = stats.wrong.length ? stats.wrong.length + ' 题待巩固' : '无错题'; wrongBadge.classList.toggle('has-warn', stats.wrong.length > 0); }
     $('#kpTable').innerHTML = stats.kps.slice(0, 12).map(function (k) {
       return '<article class="learning-card"><b>' + C.esc(k.kp) + '</b><p>' + k.seen + ' 次练习 · 正确率 ' + Math.round(k.mastery * 100) +
         '%</p><div class="pbar"><i style="width:' + Math.round(k.mastery * 100) + '%"></i></div></article>';
-    }).join('') || '<p class="pnote">暂无知识点记录，孩子练习后会显示在这里。</p>';
+    }).join('') || '<p class="pnote">暂无知识点记录，练习后自动生成。</p>';
     $('#wrongTable').innerHTML = stats.wrong.slice(0, 20).map(function (x) {
-      return '<article class="learning-card"><small>' + C.esc(x.q.subject) + ' ' + x.q.grade + ' 年级 · ' + C.esc(x.q.unitName) + '</small><p>' + C.esc(x.q.stem) +
-        '</p><p>答错 ' + x.rec.wrong + ' 次</p><details><summary>答案与解析</summary><p>' + C.esc(Array.isArray(x.q.answer) ? x.q.answer.join('、') : x.q.answer) +
-        '</p><p>' + C.esc(x.q.analysis) + '</p></details><small>' + C.esc(x.q.id) + '</small></article>';
-    }).join('') || '<p class="pnote">' + (ready ? '电视没有待巩固的错题' : '连接后读取电视错题') + '</p>';
-    $('#recordSource').textContent = demo ? '数据来源：本机演示记录。' : ready ?
-      '来自电视的学习记录 · ' + new Date().toLocaleTimeString() + ' 更新。' : '尚未读取电视记录。';
+      return '<article class="learning-card"><small>' + C.esc(x.q.subject) + ' ' + x.q.grade + '年级 · ' + C.esc(x.q.unitName) + '</small><p>' + C.esc(x.q.stem) +
+        '</p><p class="wrong-count-tag">答错 ' + x.rec.wrong + ' 次</p><details><summary>查看答案与解析</summary><p><b>答案：</b>' + C.esc(Array.isArray(x.q.answer) ? x.q.answer.join('、') : x.q.answer) +
+        '</p><p>' + C.esc(x.q.analysis) + '</p></details></article>';
+    }).join('') || '<p class="pnote">' + (ready ? '真棒！目前没有待巩固错题' : '连接后同步错题') + '</p>';
+    var nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+    $('#recordSource').textContent = demo ? '演示数据' : ready ? ('已同步 ' + nowStr) : '待同步';
   }
   function showStatus(s) {
     var known = typeof s.enabled === 'boolean' && typeof s.running === 'boolean';
     guardStatus = known ? { enabled: s.enabled, running: s.running } : null;
-    var names = { counting: '正在计时', answering: '正在答题', learning:'学习任务中', stopped: '闸门未运行', standby: '屏幕待机', paused: '计时暂停' };
-    var phase = known && !s.enabled ? '守护已暂停' : known && !s.running ? '守护待恢复' : names[s.phase] || '状态未知';
-    $('#gatePhase').textContent = demo ? '本机演示' : phase + (s.childName && s.phase !== 'stopped' ? ' · ' + s.childName : '');
+    var dot = $('#guardLiveDot');
+    if (dot) { dot.classList.toggle('is-on', !!(known && s.enabled && s.running)); dot.classList.toggle('is-warn', !!(known && (!s.enabled || !s.running))); }
+    var names = { counting: '计时中', answering: '答题中', learning:'学习中', stopped: '未运行', standby: '待机中', paused: '已暂停' };
+    var phase = known && !s.enabled ? '守护已暂停' : known && !s.running ? '守护待恢复' : names[s.phase] || '未知';
+    $('#gatePhase').textContent = demo ? '演示模式' : phase + (s.childName && s.phase !== 'stopped' ? ' · ' + s.childName : '');
     var paused=s.phase==='paused'||s.phase==='standby';
-    var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前学习任务':s.phase==='answering'?'当前练习进度':paused?'剩余观看时间（计时暂停）':'下次任务倒计时';
-    $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选择本次任务') : s.phase === 'answering' ? '第 ' + ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + ' 题' :
+    var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前':s.phase==='answering'?'进度':paused?'剩余':'距出题';
+    $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选课中') : s.phase === 'answering' ? ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + '题' :
       s.phase === 'counting' || paused ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
-    $('#verInfo').textContent = '盒子程序 ' + (s.version || '—') + ' · 核心 ' + C.CORE_VER;
+    $('#verInfo').textContent = '电视端版本 ' + (s.version || '—') + ' · 内核 ' + C.CORE_VER;
     updateControls();
   }
   function adopt(snapshot) {
@@ -468,8 +476,8 @@
       window.scrollTo(0, positions[tab.dataset.page] || 0);
     }); });
     $('#bankLink').addEventListener('click', function (e) {
-      if (demo) { e.preventDefault(); message('题库发布需要连接真实盒子。', true); }
-      else if (!ready) { e.preventDefault(); message('请先连接盒子。', true); }
+      if (demo) { e.preventDefault(); message('演示模式不支持修改题库。', true); }
+      else if (!ready) { e.preventDefault(); message('请先连接电视。', true); }
     });
     function change(id, setter) { $(id).addEventListener($(id).tagName === 'INPUT' && $(id).type !== 'checkbox' ? 'input' : 'change', function () {
       if (!ready || busy) return; setter(this); markDirty();
@@ -516,15 +524,15 @@
     if(Family)Family.beforeChange(function(){if(busy)return false;persistDraft();dirty=false;saveFeedback='';++epoch;return true;});
     window.addEventListener('kb-child-change',function(){ready=false;recordsLoaded=false;connect();});
     window.addEventListener('kb-family-updated',updateControls);
-    $('#btnForce').addEventListener('click', function () { action('/api/force', '盒子已接受弹题请求；待其显示题页。'); });
+    $('#btnForce').addEventListener('click', function () { action('/api/force', '已通知电视弹出练习题。'); });
     $('#btnGuardToggle').addEventListener('click', function () { if (guardStatus) changeGuard(!guardStatus.enabled); });
     $('#btnGuardRecover').addEventListener('click', function () { changeGuard(true); });
     var armed = false;
     $('#btnReset').addEventListener('click', function () {
       if (!ready || busy) return;
-      if (!armed) { armed = true; this.textContent = '再次点击：重置电视计时与统计';
-        setTimeout(function () { armed = false; $('#btnReset').textContent = '重置电视计时与统计'; }, 4000); return; }
-      armed = false; action('/api/reset', '盒子已重置电视计时与统计，孩子档案和共享错题记录保留。');
+      if (!armed) { armed = true; this.textContent = '再点一次确认重置';
+        setTimeout(function () { armed = false; $('#btnReset').textContent = '重置今日计时与统计'; }, 4000); return; }
+      armed = false; action('/api/reset', '已重置电视计时与今日统计，错题与成长档案保留。');
     });
     if ($('#btnApkUpload')) $('#btnApkUpload').addEventListener('click', uploadApkToTv);
     if ($('#btnUpdateCheck')) $('#btnUpdateCheck').addEventListener('click', function () {

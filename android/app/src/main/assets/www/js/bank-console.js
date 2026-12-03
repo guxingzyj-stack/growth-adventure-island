@@ -54,15 +54,17 @@
   }
   function renderRows() {
     var list = filtered(); if (page * pageSize >= list.length) page = 0;
+    var subTone = { '语文':'sub-yw', '数学':'sub-sx', '英语':'sub-yy' };
     $('#questionRows').innerHTML = list.slice(page * pageSize, (page + 1) * pageSize).map(function (q) {
       var disabled = catalog.disabled.indexOf(q.id) >= 0;
+      var stars = '★'.repeat(Math.max(1, Math.min(5, q.difficulty || 3)));
       return '<tr><td><input type="checkbox" data-select="' + esc(q.id) + '" aria-label="选择 ' + esc(q.id) + '"' + (selected.has(q.id) ? ' checked' : '') +
-        '></td><td>' + esc(q.id) + '<span class="question-meta">' + esc(q.subject + ' ' + q.grade + '年级 · ' + q.unitName) +
-        '</span></td><td class="question-preview">' + esc(q.stem.slice(0, 140)) + '</td><td>' +
-        esc({choice:'单选',multi:'多选',fill:'填空',short:'简答'}[q.type]) + '<br><span class="bank-tag' + (disabled ? ' disabled' : '') + '">' +
-        (disabled ? '已停用' : '启用中') + '</span></td><td><button class="pbtn" data-edit="' + esc(q.id) + '">查看 / 修订</button></td></tr>';
-    }).join('') || '<tr><td colspan="5">当前筛选没有题目。</td></tr>';
-    $('#pageInfo').textContent = '共 ' + list.length + ' 题 · 第 ' + (page + 1) + '/' + Math.max(1, Math.ceil(list.length / pageSize)) + ' 页 · 已选 ' + selected.size + ' 题';
+        '></td><td><span class="q-sub-badge ' + (subTone[q.subject] || 'sub-other') + '">' + esc(q.subject + ' ' + q.grade + '年级') + '</span><span class="question-meta">' + esc(q.unitName || q.id) +
+        '</span></td><td class="question-preview">' + esc(q.stem.slice(0, 140)) + '</td><td><span class="q-type-line">' +
+        esc({choice:'单选',multi:'多选',fill:'填空',short:'简答'}[q.type]) + ' · <em>' + stars + '</em></span><span class="bank-tag' + (disabled ? ' disabled' : '') + '">' +
+        (disabled ? '已停用' : '启用中') + '</span></td><td><button class="pbtn q-edit-btn" data-edit="' + esc(q.id) + '">查看</button></td></tr>';
+    }).join('') || '<tr><td colspan="5">没有匹配的题目。</td></tr>';
+    $('#pageInfo').textContent = '共 ' + list.length + ' 题 · 第 ' + (page + 1) + '/' + Math.max(1, Math.ceil(list.length / pageSize)) + ' 页' + (selected.size ? ' · 已选 ' + selected.size + ' 题' : '');
     try { sessionStorage.setItem('kb_bank_view', JSON.stringify({grade:$('#filterGrade').value,subject:$('#filterSubject').value,status:$('#filterStatus').value,search:$('#bankSearch').value,page:page})); } catch (_) {}
     document.querySelectorAll('[data-edit]').forEach(function (el) { el.onclick = function () { openEditor(catalog.questions.find(function (q) { return q.id === el.dataset.edit; })); }; });
     document.querySelectorAll('[data-select]').forEach(function (el) { el.onchange = function () {
@@ -216,12 +218,12 @@
       }).catch(function (e) { $('#workerState').textContent = '暂时无法读取任务：' + e.message; }); });
     }, 1200);
   }
-  var connectionStatus=null, connectionDirty=false;
+  var connectionStatus=null, connectionDirty=false, aiInitialFolded=false;
   function providerFields() {
     var ds=$('#aiProvider').value==='deepseek';
     $('#aiVolcFields').hidden=ds;$('#aiDeepSeekFields').hidden=!ds;$('#aiVolcRemove').hidden=ds;
     var saved=connectionStatus&&connectionStatus.providers&&connectionStatus.providers[$('#aiProvider').value];
-    $('#aiProviderSaved').textContent=(ds?'DeepSeek 官方':'火山引擎')+'：'+(saved&&saved.configured?'文字密钥已保存':'文字密钥待填写')+'，'+(saved&&saved.speechConfigured?'语音密钥已保存':'语音密钥待填写')+'。';
+    $('#aiProviderSaved').textContent=(ds?'DeepSeek':'火山豆包')+'：'+(saved&&saved.configured?'文字已存':'文字未填')+' · '+(saved&&saved.speechConfigured?'语音已存':'语音未填');
   }
   function checkWorker(force) {
     var owner=Auth&&Auth.actor()&&Auth.actor().role==='owner';
@@ -234,9 +236,28 @@
         $('#aiModel').value=volc.model||'doubao-seed-2-0-mini-260428';$('#aiVoice').value=volc.voice||'zh_female_xiaohe_uranus_bigtts';
         $('#aiDeepseekModel').value=ds.model||'deepseek-flash';$('#aiDeepseekVoice').value=ds.voice||'stella';providerFields();
       }
-      $('#workerState').textContent=(s.modelProvider==='deepseek'?'DeepSeek 官方':'火山引擎')+' · 无需电脑在线。\n文字：'+(s.configured?(s.verified?'接口已验证 · ':'已保存，待验证 · ')+s.model:'待配置密钥')+
-        '\n朗读：'+(s.speechConfigured?(s.ttsVerified?'接口已验证':'密钥已保存，待验证'):'待配置语音密钥')+
-        '\n识别：'+(s.speechConfigured?(s.asrVerified?'接口已验证':'密钥已保存，待验证'):'待配置语音密钥')+'。实际声音和麦克风需在电视上测试。';
+      var provName = s.modelProvider==='deepseek'?'DeepSeek 官方':'火山豆包';
+      var voiceMap = {'zh_female_xiaohe_uranus_bigtts':'小何','zh_female_xiaoxue_uranus_bigtts':'绘本女声','zh_male_taocheng_uranus_bigtts':'小天','stella':'海星','tide':'暗潮'};
+      var curVoice = voiceMap[s.voice] || '';
+      var pProv = $('#aiPillProvider'), pText = $('#aiPillText'), pSpeech = $('#aiPillSpeech'), badge = $('#aiReadyBadge'), sum = $('#aiSettingsSummary');
+      if (pProv) pProv.textContent = '平台：' + provName;
+      if (pText) {
+        pText.textContent = s.configured ? (s.verified ? '文字讲题：已就绪' : '文字讲题：待测试') : '文字讲题：未填写';
+        pText.className = 'ai-pill ' + (s.configured ? (s.verified ? 'is-ok' : 'is-warn') : '');
+      }
+      if (pSpeech) {
+        var spOk = s.speechConfigured && (s.ttsVerified || s.asrVerified);
+        pSpeech.textContent = s.speechConfigured ? ((spOk ? '语音读题：已就绪' : '语音读题：待测试') + (curVoice ? ' · ' + curVoice : '')) : '语音读题：未填写';
+        pSpeech.className = 'ai-pill ' + (s.speechConfigured ? (spOk ? 'is-ok' : 'is-warn') : '');
+      }
+      var allReady = !!(s.configured && s.verified);
+      if (badge) { badge.textContent = allReady ? '运行正常' : (s.configured ? '待测试' : '待配置'); badge.className = 'cat-tag ' + (allReady ? 'tag-forest' : 'tag-amber'); }
+      if (sum) sum.textContent = allReady ? '修改密钥与星芽声音' : '填写星芽密钥（首次配置）';
+      if (!aiInitialFolded) {
+        aiInitialFolded = true;
+        if (owner && location.hash !== '#aiConnectionSettings') $('#aiConnectionSettings').open = !allReady;
+      }
+      $('#workerState').textContent = provName + ' · ' + (s.configured ? '讲题已配置' : '待填密钥');
       return ai('/api/ai/jobs').then(function (data) { if (Array.isArray(data.jobs)) { jobs = data.jobs.slice(0,12); renderJobs(); var waiting = jobs.find(function (j) { return j.status === 'running' || j.status === 'queued'; }); if (waiting) { jobs = jobs.filter(function (j) { return j.id !== waiting.id; }); watchJob(waiting); } } });
     });
   }

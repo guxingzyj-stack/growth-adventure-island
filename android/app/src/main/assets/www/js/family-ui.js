@@ -16,10 +16,11 @@
   '<form id="renameParentForm"><h3>我的账号</h3><label class="pfield"><span>登录账号</span><input name="name" value="'+esc(actor.name)+'" autocomplete="username" maxlength="20" required></label><button class="pbtn" type="submit">修改我的账号</button></form><form id="changePinForm"><h3>修改我的密码</h3>'+pinFields()+'<button class="pbtn" type="submit">保存我的密码</button></form></details>'+
   '<details class="pdetails"><summary>最近由谁修改</summary>'+data.events.slice().reverse().slice(0,12).map(function(e){return'<p class="pnote">'+esc(e.parent)+' · '+esc(e.action)+' · '+esc(new Date(e.at).toLocaleString())+'</p>';}).join('')+'</details><button class="pbtn" id="refreshFamily" type="button">刷新家庭信息</button></details></section>';
   var card=mount.querySelector('.pcard'),manage=$('#familyManage'),label=$('#familyChild').closest('label'),actorLine=card.querySelector('p'),viewerLine=label.nextElementSibling;
-  card.classList.add('family-context-card');actorLine.classList.add('family-actor');viewerLine.classList.add('family-viewers');label.querySelector('span').textContent='查看孩子';
+  card.classList.add('family-context-card');actorLine.classList.add('family-actor');viewerLine.classList.add('family-viewers');label.querySelector('span').textContent='当前孩子';
+  actorLine.textContent=actor.name+'（'+roleLabel(actor.role)+'）';
   var context=document.createElement('div');context.className='family-context-row';var toggle=document.createElement('button');toggle.type='button';toggle.className='pbtn family-open';toggle.textContent='家庭管理';toggle.setAttribute('aria-controls','familyManage');context.appendChild(label);context.appendChild(toggle);card.insertBefore(context,card.firstChild);
   toggle.onclick=function(){openPanel();};
-  viewerLine.textContent='电视正在看：'+data.children.filter(function(c){return data.viewingIds.indexOf(c.id)>=0;}).map(function(c){return c.name;}).join('、');
+  viewerLine.textContent='电视观看中：'+data.children.filter(function(c){return data.viewingIds.indexOf(c.id)>=0;}).map(function(c){return c.name;}).join('、');
   function foldForm(id,title){var form=$(id);if(!form)return;var part=document.createElement('details');part.className='pdetails';var summary=document.createElement('summary');summary.textContent=title;part.appendChild(summary);form.parentNode.insertBefore(part,form);part.appendChild(form);}
   foldForm('#addChildForm','添加孩子');foldForm('#addParentForm','添加共同家长');foldForm('#renameParentForm','修改我的账号');foldForm('#changePinForm','修改我的管理密码');
   mount.querySelectorAll('details').forEach(function(detail){var s=detail.querySelector('summary');if(s&&openSections.indexOf(s.textContent)>=0)detail.open=true;});

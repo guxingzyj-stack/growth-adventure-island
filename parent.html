@@ -1,14 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>家长管理 · 成长冒险岛</title><link rel="stylesheet" href="css/tv.css?v=tv8"><link rel="stylesheet" href="css/parent-mobile.css?v=tv8"><link rel="stylesheet" href="css/study-parent.css?v=530"><link rel="stylesheet" href="css/parent-theme.css?v=531"><link rel="stylesheet" href="css/parent-flow.css?v=5631"></head>
+<title>家长管理 · 成长冒险岛</title><link rel="stylesheet" href="css/tv.css?v=tv8"><link rel="stylesheet" href="css/parent-mobile.css?v=tv8"><link rel="stylesheet" href="css/study-parent.css?v=530"><link rel="stylesheet" href="css/parent-theme.css?v=531"><link rel="stylesheet" href="css/parent-flow.css?v=5640"></head>
 <body class="parentbody" data-page="board" data-ready="false">
-<header class="phead"><p class="eyebrow">成长冒险岛 · 家长中心</p><h1 id="parentPageTitle">今天的成长</h1>
-<p class="pstatus" id="connectionStatus">连接电视，查看真实状态</p><p id="pMsg" class="parent-message" role="status" aria-live="polite" hidden=""></p></header>
+<header class="phead"><div class="phead-row"><div><p class="eyebrow">成长冒险岛 · 家长中心</p><h1 id="parentPageTitle">今日成长</h1></div><p class="pstatus" id="connectionStatus">正在连接电视…</p></div><p id="pMsg" class="parent-message" role="status" aria-live="polite" hidden=""></p></header>
 <main class="pwrap">
 
 <div id="parentAuthMount"></div>
+
+<div class="top-hub connected-only" id="topHub">
+<div id="familyMount" class="connected-only"></div>
 <section class="pcard device-summary connected-only device-hero accent-guard" id="deviceSummary">
-<div class="card-heading"><h2>电视守护</h2><span class="bank-note" id="bankVersion" data-page="board">—</span><button class="pbtn compact-link" type="button" data-parent-jump="setup" data-page="board">调整规则</button></div>
+<div class="guard-bar-top">
+  <div class="guard-title-group">
+    <span class="live-dot" id="guardLiveDot" aria-hidden="true"></span>
+    <h2>电视守护</h2>
+    <span class="guard-inline-pill" data-page="board"><b id="gatePhase">未连接</b> · <span id="nextGateLabel">下次</span> <b id="nextGate">—</b></span>
+  </div>
+  <div class="guard-top-actions">
+    <span class="bank-note" id="bankVersion" data-page="board" hidden>—</span>
+    <button class="pbtn compact-link" type="button" data-parent-jump="setup" data-page="board">改规则</button>
+  </div>
+</div>
 <div class="guard-control" id="guardControl" hidden>
   <button class="pbtn guard-switch" id="btnGuardToggle" type="button" role="switch" aria-label="守护总开关" aria-checked="false" aria-describedby="guardStatusNote" disabled>
     <span>守护总开关</span><span class="guard-switch-track" aria-hidden="true"></span>
@@ -17,77 +29,108 @@
   <button class="pbtn" id="btnGuardRecover" type="button" hidden>重新启动守护</button>
   <p class="pnote" id="guardFeedback" role="status"></p>
 </div>
-<div data-page="board"><div class="pstats"><div class="pstat"><b id="gatePhase">未连接</b><span>守护状态</span></div><div class="pstat"><b id="nextGate">—</b><span id="nextGateLabel">距下一批练习</span></div></div><p class="pnote" id="poolInfo"></p></div>
+<p class="pnote guard-pool-line" id="poolInfo" data-page="board"></p>
 </section>
-<div id="familyMount" class="connected-only"></div>
+</div>
+
 <div class="board-cols connected-only" data-page="board">
 <div class="board-col">
-<section class="pcard connected-only today-card accent-growth" data-page="board"><div class="card-heading"><h2>今天的成长</h2><span class="cat-tag tag-amber">今日记录</span></div><p class="pdesc" id="recordSource">连接后读取电视记录</p><div class="today-metrics"><div class="pstat stat-time"><b id="todayLearnMin">—</b><span>学习时长</span></div><div class="pstat stat-count"><b id="todayLessons">—</b><span>学习次数</span></div><div class="pstat stat-quiz"><b id="todayQs">—</b><span>完成题目</span></div><div class="pstat stat-acc"><b id="todayAccuracy">—</b><span>答题正确率</span></div><div class="pstat stat-time"><b id="todayMin">—</b><span>练习时长</span></div></div>
-<div class="goal-heading"><span>每日练习目标</span><span id="todayPct">—</span></div><div class="pbar"><i id="todayBar"></i></div><p class="pnote" id="todayState"></p></section>
+<section class="pcard connected-only today-card accent-growth" data-page="board">
+  <div class="card-heading"><h2>今日成长</h2><span class="cat-tag tag-forest" id="recordSource">待同步</span></div>
+  <div class="today-dashboard">
+    <div class="goal-ring-box">
+      <svg class="goal-ring-svg" viewBox="0 0 88 88" aria-hidden="true">
+        <circle class="ring-bg" cx="44" cy="44" r="36"></circle>
+        <circle class="ring-fg" id="todayRingArc" cx="44" cy="44" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"></circle>
+      </svg>
+      <div class="goal-ring-label"><strong id="todayPct">0%</strong><span>今日目标</span></div>
+    </div>
+    <div class="today-metrics">
+      <div class="pstat stat-time"><b id="todayMin">—</b><span>练习时长</span></div>
+      <div class="pstat stat-quiz"><b id="todayQs">—</b><span>完成题数</span></div>
+      <div class="pstat stat-acc"><b id="todayAccuracy">—</b><span>答题正确率</span></div>
+      <div class="pstat stat-count"><b id="todayLearnMin">—</b><span>课程学习 <em id="todayLessons" class="sub-em">0次</em></span></div>
+    </div>
+  </div>
+  <div class="pbar today-thin-bar"><i id="todayBar"></i></div>
+  <p class="pnote today-state-note" id="todayState"></p>
+</section>
 <details id="rewardsParent" class="pcard pdetails connected-only accent-growth" data-page="board"><summary>成长与奖励</summary></details>
 </div>
+
 <div class="board-col">
 <section class="pcard connected-only accent-plan" data-page="board" data-study-parent="board"></section>
-<section class="pcard connected-only accent-review" data-page="board"><div class="card-heading"><h2>学习回顾</h2><span class="cat-tag tag-indigo">错题巩固</span></div><details class="pdetails"><summary>近七天的练习</summary><div class="pbars" id="trend"></div></details><details class="pdetails"><summary>需要巩固的知识点</summary><div class="learning-cards" id="kpTable"></div></details><details class="pdetails"><summary>查看错题</summary><div class="learning-cards" id="wrongTable"></div></details></section>
+<section class="pcard connected-only accent-review" data-page="board">
+  <div class="card-heading"><h2>学习回顾</h2><span class="cat-tag tag-sage">趋势与错题</span></div>
+  <details class="pdetails" open><summary>近 7 天练习趋势</summary><div class="pbars" id="trend"></div></details>
+  <details class="pdetails"><summary>薄弱知识点 <span class="count-pill" id="kpCountBadge"></span></summary><div class="learning-cards" id="kpTable"></div></details>
+  <details class="pdetails"><summary>错题本 <span class="count-pill" id="wrongCountBadge"></span></summary><div class="learning-cards" id="wrongTable"></div></details>
+</section>
 </div>
 </div>
 
 <fieldset id="settingsForm" class="parent-fieldset connected-only" data-page="setup" disabled="">
 <div class="setup-cols">
 <div class="setup-col">
-<section class="pcard rule-card accent-plan"><div class="card-heading"><h2>学习范围</h2><span class="cat-tag tag-blue">学科课本</span></div>
+<section class="pcard rule-card accent-plan"><div class="card-heading"><h2>学习范围</h2><span class="cat-tag tag-forest">学科课本</span></div>
 <div class="prow two-fields"><label class="pfield"><span>年级</span><select id="cfgGrade"><option value="1">1 年级</option><option value="2">2 年级</option><option value="3">3 年级</option><option value="4">4 年级</option><option value="5">5 年级</option><option value="6">6 年级</option></select></label>
 <label class="pfield"><span>学期</span><select id="cfgSem"><option value="0">全年</option><option value="1">上学期</option><option value="2">下学期</option></select></label></div>
 <div class="pfield"><span>科目（可多选）</span><div class="pchips" id="cfgSubjects"><button type="button" class="pchip" data-sub="语文">语文</button><button type="button" class="pchip" data-sub="数学">数学</button><button type="button" class="pchip" data-sub="英语">英语</button><details class="pdetails inline-more"><summary>更多学科</summary><div class="pchips"><button type="button" class="pchip" data-sub="道德与法治">道德与法治</button><button type="button" class="pchip" data-sub="科学">科学</button><button type="button" class="pchip" data-sub="体育与健康">体育与健康</button><button type="button" class="pchip" data-sub="劳动与技术">劳动与技术</button><button type="button" class="pchip" data-sub="艺术·美术">艺术·美术</button><button type="button" class="pchip" data-sub="艺术·音乐">艺术·音乐</button><button type="button" class="pchip" data-sub="艺术·舞蹈/影视/戏剧">艺术·舞蹈/影视/戏剧</button><button type="button" class="pchip" data-sub="语文·书法练习指导">语文·书法练习指导</button><button type="button" class="pchip" data-sub="信息科技">信息科技</button></div></details></div></div>
 <details class="pdetails" id="cfgUnitsWrap"><summary>限定单元（可选） <span class="pnote-inline" id="unitsHint"></span></summary><div class="punits" id="cfgUnits"></div></details></section>
 
-<section class="pcard rule-card accent-tutor" id="scheduleAndTutorCard"><div class="card-heading"><h2>时段、开机与星芽</h2><span class="cat-tag tag-purple">守护与精灵</span></div>
-<div class="prow two-fields"><label class="pfield"><span>生效开始</span><input type="text" id="cfgFrom" placeholder="19:00" inputmode="numeric" maxlength="5"></label><label class="pfield"><span>生效结束</span><input type="text" id="cfgTo" placeholder="21:30" inputmode="numeric" maxlength="5"></label></div>
-<div class="time-presets"><button type="button" class="pchip" data-time-preset="08:00,22:00">白天 08:00–22:00</button><button type="button" class="pchip" data-time-preset="19:00,21:30">晚间 19:00–21:30</button><a class="pchip key-jump" href="bank.html#aiConnectionSettings">配置星芽密钥 →</a></div>
+<section class="pcard rule-card accent-tutor" id="scheduleAndTutorCard"><div class="card-heading"><h2>时段与星芽</h2><span class="cat-tag tag-sage">守护开关</span></div>
+<div class="prow two-fields"><label class="pfield"><span>守护开始</span><input type="text" id="cfgFrom" placeholder="19:00" inputmode="numeric" maxlength="5"></label><label class="pfield"><span>守护结束</span><input type="text" id="cfgTo" placeholder="21:30" inputmode="numeric" maxlength="5"></label></div>
+<div class="time-presets"><button type="button" class="pchip" data-time-preset="08:00,22:00">全天 08:00–22:00</button><button type="button" class="pchip" data-time-preset="19:00,21:30">晚间 19:00–21:30</button><a class="pchip key-jump" href="bank.html#aiConnectionSettings">星芽密钥 →</a></div>
 <div class="switch-list">
-<label class="pchip pchip-check" id="bootQuizField"><input type="checkbox" id="cfgBootQuiz">开机先完成一批练习</label>
-<label class="pchip pchip-check"><input type="checkbox" id="cfgTutorEnabled">允许孩子召唤星芽讲题</label>
+<label class="pchip pchip-check" id="bootQuizField"><input type="checkbox" id="cfgBootQuiz">开机先做一组题</label>
+<label class="pchip pchip-check"><input type="checkbox" id="cfgTutorEnabled">允许召唤星芽讲题</label>
 <label class="pchip pchip-check"><input type="checkbox" id="cfgTutorVoiceEnabled">开启语音问答与读题</label>
 </div></section>
 </div>
 
 <div class="setup-col">
 <section class="pcard rule-card accent-time"><div class="card-heading"><h2>观看与休息</h2><span class="cat-tag tag-teal">时长题量</span></div>
-<label class="pfield"><span>到时间安排什么</span><select id="cfgTaskKind"><option value="practice">只做常规练习</option><option value="learning">课程学习与配套练习</option></select></label>
+<label class="pfield"><span>任务方式</span><select id="cfgTaskKind"><option value="practice">只做常规练习</option><option value="learning">先学课程再练习</option></select></label>
 <div class="rule-quantity rule-time"><h3>时间设置</h3>
 <div class="prow two-fields">
-<label class="pfield"><span>看多久后出任务</span><select id="cfgInterval" aria-describedby="cfgIntervalHint"></select><small id="cfgIntervalHint">累计观看达时触发任务</small></label>
-<label class="pfield"><span>每天练习时长目标</span><select id="cfgDaily" aria-describedby="cfgDailyHint"></select><small id="cfgDailyHint">今日进度，选 30 是每天练 30 分钟</small></label>
+<label class="pfield"><span>看多久出题</span><select id="cfgInterval" aria-describedby="cfgIntervalHint"></select><small id="cfgIntervalHint">累计观看满时弹出</small></label>
+<label class="pfield"><span>每日练习目标</span><select id="cfgDaily" aria-describedby="cfgDailyHint"></select><small id="cfgDailyHint">选 30 是每天练 30 分钟</small></label>
 </div>
-<div id="learningQuantity" hidden><label class="pfield"><span>每次学练用时</span><select id="cfgLearningMinutes" aria-describedby="cfgLearningMinutesHint"></select><small id="cfgLearningMinutesHint">单轮学练或学习观看目标时长</small></label></div>
+<div id="learningQuantity" hidden><label class="pfield"><span>单次学练用时</span><select id="cfgLearningMinutes" aria-describedby="cfgLearningMinutesHint"></select><small id="cfgLearningMinutesHint">单轮学练目标时长</small></label></div>
 </div>
 <div class="rule-quantity rule-questions"><h3>题数设置</h3>
-<div id="courseQuantity" hidden><label class="pfield"><span>每课最多练几道</span><select id="cfgLearningQuestions" aria-describedby="taskModeHint"></select></label></div>
-<div id="practiceQuantity"><label class="pfield"><span>每轮练习几道</span><select id="cfgBatch" aria-describedby="taskModeHint"></select></label></div>
+<div id="courseQuantity" hidden><label class="pfield"><span>每课最多几题</span><select id="cfgLearningQuestions" aria-describedby="taskModeHint"></select></label></div>
+<div id="practiceQuantity"><label class="pfield"><span>每轮做几题</span><select id="cfgBatch" aria-describedby="taskModeHint"></select></label></div>
 <p class="pnote" id="taskModeHint"></p><p class="rule-round-note" id="ruleRoundNote" hidden></p></div></section>
 
-<details class="pcard pdetails advanced-section" id="learningRules"><summary>进阶：课程视频与自动学练计划（不常用）</summary>
+<details class="pcard pdetails advanced-section" id="learningRules"><summary>进阶：课程视频与自动计划（不常用）</summary>
 <div class="sub-study-box" data-study-parent="setup"></div>
-<details class="pdetails task-options"><summary>可选模式与课程范围</summary><div class="pfield"><span>孩子可以选择</span><div class="pchips" id="cfgLearningModes"><button type="button" class="pchip" data-mode="learn">只学习</button><button type="button" class="pchip" data-mode="practice">只练习</button><button type="button" class="pchip" data-mode="both">先学后练</button></div></div><label class="pfield"><span>自由选课的默认模式</span><select id="cfgLearningDefault"><option value="learn">只学习</option><option value="practice">只练习</option><option value="both">先学后练</option></select></label><div class="pfield"><span>可选课程</span><div id="cfgLearningCourses" class="learning-cards"></div></div><label class="pchip pchip-check"><input id="cfgLearningConfirmed" type="checkbox">已核对所选知识点与孩子教材相符</label></details><label class="pchip pchip-check"><input type="checkbox" id="cfgLearningAutomatic">系统按表现安排（已配套范围）</label><input type="checkbox" id="cfgLearningOn" hidden>
-<p><a class="pchip" href="courses.html">查看教学视频与教材</a></p>
-<details class="pdetails"><summary>现在安排一次任务</summary><label class="pfield"><span>本次课程</span><select id="learningLaunchCourse"></select></label><button class="pbtn" type="button" id="btnLearningLaunch">发起本次任务</button><p class="pnote" id="learningCurrentTask"></p><button class="pbtn warn" id="btnLearningCancel" type="button" hidden="">取消当前任务</button></details></details>
+<details class="pdetails task-options"><summary>可选模式与课程范围</summary><div class="pfield"><span>孩子可选模式</span><div class="pchips" id="cfgLearningModes"><button type="button" class="pchip" data-mode="learn">只学习</button><button type="button" class="pchip" data-mode="practice">只练习</button><button type="button" class="pchip" data-mode="both">先学后练</button></div></div><label class="pfield"><span>默认模式</span><select id="cfgLearningDefault"><option value="learn">只学习</option><option value="practice">只练习</option><option value="both">先学后练</option></select></label><div class="pfield"><span>可选课程</span><div id="cfgLearningCourses" class="learning-cards"></div></div><label class="pchip pchip-check"><input id="cfgLearningConfirmed" type="checkbox">已核对与孩子课本一致</label></details><label class="pchip pchip-check"><input type="checkbox" id="cfgLearningAutomatic">系统按表现自动安排</label><input type="checkbox" id="cfgLearningOn" hidden>
+<p><a class="pchip" href="courses.html">查看教学视频与教材 →</a></p>
+<details class="pdetails"><summary>立即发起一次课程任务</summary><label class="pfield"><span>选择课程</span><select id="learningLaunchCourse"></select></label><button class="pbtn" type="button" id="btnLearningLaunch">发起本次任务</button><p class="pnote" id="learningCurrentTask"></p><button class="pbtn warn" id="btnLearningCancel" type="button" hidden="">取消当前任务</button></details></details>
 
-<details class="pcard pdetails advanced-section" id="moreRules"><summary>进阶：题型、重做与难度调节（不常用）</summary>
-<label class="pchip pchip-check"><input type="checkbox" id="cfgRequireCorrect">答错后需要重做</label>
-<div class="pfield"><span>电视题型</span><div class="pchips" id="cfgTypes"><button type="button" class="pchip" data-type="choice">单选</button><button type="button" class="pchip" data-type="multi">多选</button><button type="button" class="pchip" data-type="short">简答自评</button></div></div>
+<details class="pcard pdetails advanced-section" id="moreRules"><summary>进阶：题型、重做与难度（不常用）</summary>
+<label class="pchip pchip-check"><input type="checkbox" id="cfgRequireCorrect">答错后需重做</label>
+<div class="pfield"><span>出题题型</span><div class="pchips" id="cfgTypes"><button type="button" class="pchip" data-type="choice">单选</button><button type="button" class="pchip" data-type="multi">多选</button><button type="button" class="pchip" data-type="short">简答自评</button></div></div>
 <label class="pchip pchip-check"><input type="checkbox" id="cfgAdaptiveOn">自动调节难度</label>
 <div class="prow two-fields"><label class="pfield"><span>目标正确率（%）</span><input type="number" id="cfgTarget" min="40" max="95" inputmode="numeric"></label><label class="pfield"><span>起始难度</span><select id="cfgStartDiff"><option value="1">基础</option><option value="2">容易</option><option value="3">中等</option><option value="4">较难</option><option value="5">挑战</option></select></label></div><p class="pnote" id="curDiff"></p></details>
 </div>
 </div>
 <div class="save-panel" role="region" aria-label="保存规则"><p id="saveStatus" role="status">读取电视设置后可编辑。</p><div class="save-actions"><button class="pbtn primary" id="btnSave" type="button" disabled="">保存到电视</button><button class="pbtn" id="btnReload" type="button">重新读取</button></div></div>
 </fieldset>
-<section class="pcard rule-card update-card connected-only accent-time" id="tvUpdateBox" data-page="device"><div class="card-heading"><h2>在线更新电视</h2><span class="cat-tag tag-teal">无线升级</span></div><p class="pnote" id="tvUpdateState" role="status">连接电视后可查看版本与更新。</p><div class="pbar update-progress" id="tvUpdateBarWrap" hidden=""><i id="tvUpdateBar"></i></div><div class="update-row"><label class="pfield pgrow"><span>选新安装包（.apk）直传电视（手机/电脑均可）</span><input type="file" id="apkUploadFile" accept=".apk,application/vnd.android.package-archive"></label><button class="pbtn primary" id="btnApkUpload" type="button">上传并安装到电视</button></div><details class="pdetails"><summary>通过网址更新（不常用）</summary><div class="update-row"><label class="pfield pgrow"><span>填更新地址（网址直链或更新清单）</span><input type="url" id="updateUrlInput" placeholder="https://.../update.json 或 .apk 地址"></label><button class="pbtn" id="btnUpdateCheck" type="button">下载并更新</button></div></details><div class="update-row"><button class="pbtn primary" id="btnUpdateInstall" type="button" hidden="">在电视弹出安装确认</button></div><p class="pnote" id="verInfo"></p></section>
-<section class="pcard connected-only accent-warn" id="deviceToolsBox" data-page="device"><div class="card-heading"><h2>设备维护与重置</h2><span class="cat-tag tag-rose">谨慎操作</span></div><p class="pdesc">影响当前练习或统计，请先确认孩子没有正在作答。</p><div class="prow"><button class="pbtn" id="btnForce">测试显示练习</button><button class="pbtn warn" id="btnReset">重置当前孩子的电视计时与练习统计</button><button class="pbtn warn" id="btnResetSetup" type="button">重置初始设置（重走 5 步向导）</button><button class="pbtn" id="parentLock" type="button">结束本次家长管理</button></div></section>
-<details class="pcard pdetails" id="connectionPanel" data-page="device"><summary>连接与设备信息 <span id="deviceInfo" class="pnote-inline"></span></summary>
-<form id="connectionForm" class="prow"><label class="pfield pgrow"><span>电视地址</span><input id="boxAddress" type="url" placeholder="电视上显示的地址" autocomplete="url" required=""></label>
-<input id="boxToken" type="hidden"><button class="pbtn primary" id="btnConnect" type="submit">前往登录</button></form>
-<p class="pnote">手机和电视连同一网络。首次扫码，之后用家长密码登录。</p><p class="pnote" id="demoNotice" hidden="">本机演示，修改不会发送到电视。</p></details></main>
-<nav class="ptabs bottom-nav" id="pTabs" aria-label="家长管理"><button class="ptab on" data-page="board">首页</button><button class="ptab" data-page="setup">规则</button><a class="ptab" id="bankLink" href="bank.html">星芽与题库</a><button class="ptab" data-page="device">设备</button></nav>
-<script>window.KB_DATA=[];</script><script src="js/kb-bridge.js?v=519"></script><script src="js/tv-core.js?v=5594"></script><script src="js/parent-domain.js?v=551"></script><script src="js/parent-auth.js?v=541"></script><script src="js/family-ui.js?v=541"></script><script src="js/tv-parent.js?v=5630"></script><script src="js/reward-parent.js?v=519"></script><script src="js/study-parent.js?v=5631"></script>
-<script src="js/parent-shell.js?v=5630"></script>
-<script src="js/parent-setup.js?v=5630"></script></body></html>
+
+<section class="pcard rule-card update-card connected-only accent-time" id="tvUpdateBox" data-page="device"><div class="card-heading"><h2>无线更新电视</h2><span class="cat-tag tag-teal">免 U 盘升级</span></div><p class="pnote" id="tvUpdateState" role="status">连接电视后显示当前版本。</p><div class="pbar update-progress" id="tvUpdateBarWrap" hidden=""><i id="tvUpdateBar"></i></div><div class="update-row"><label class="pfield pgrow"><span>选择新安装包（.apk）发送到电视</span><input type="file" id="apkUploadFile" accept=".apk,application/vnd.android.package-archive"></label><button class="pbtn primary" id="btnApkUpload" type="button">上传并安装到电视</button></div><details class="pdetails"><summary>用网址更新（不常用）</summary><div class="update-row"><label class="pfield pgrow"><span>安装包或清单网址</span><input type="url" id="updateUrlInput" placeholder="https://.../update.json 或 .apk"></label><button class="pbtn" id="btnUpdateCheck" type="button">下载并更新</button></div></details><div class="update-row"><button class="pbtn primary" id="btnUpdateInstall" type="button" hidden="">在电视弹出安装确认</button></div><p class="pnote" id="verInfo"></p></section>
+<section class="pcard connected-only accent-warn" id="deviceToolsBox" data-page="device"><div class="card-heading"><h2>验机与重置</h2><span class="cat-tag tag-rose">谨慎操作</span></div><p class="pdesc">操作前请确认孩子未在答题。</p><div class="device-action-grid"><button class="pbtn" id="btnForce">试弹一道题</button><button class="pbtn" id="parentLock" type="button">退出本次登录</button><button class="pbtn warn" id="btnReset">重置今日计时与统计</button><button class="pbtn warn" id="btnResetSetup" type="button">重置初始设置向导</button></div></section>
+<details class="pcard pdetails" id="connectionPanel" data-page="device"><summary>连接信息 <span id="deviceInfo" class="pnote-inline"></span></summary>
+<form id="connectionForm" class="prow"><label class="pfield pgrow"><span>电视地址</span><input id="boxAddress" type="url" placeholder="电视屏幕显示的地址" autocomplete="url" required=""></label>
+<input id="boxToken" type="hidden"><button class="pbtn primary" id="btnConnect" type="submit">连接登录</button></form>
+<p class="pnote">手机或电脑与电视连同一 Wi-Fi 即可管理。</p><p class="pnote" id="demoNotice" hidden="">当前为演示模式，修改不发送到电视。</p></details></main>
+<nav class="ptabs bottom-nav" id="pTabs" aria-label="家长管理">
+  <button class="ptab on" data-page="board"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/></svg><span>首页</span></button>
+  <button class="ptab" data-page="setup"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M14 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM4 12h4M12 12h8M8 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM4 17h12M20 17h0M16 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg><span>规则</span></button>
+  <a class="ptab" id="bankLink" href="bank.html"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11A2.5 2.5 0 0 1 18.5 7v12.5H7a2 2 0 0 1-2-2V4.5Zm0 11h13.5M10 8.5l1.2 2.3 2.3 1.2-2.3 1.2L10 15.5l-1.2-2.3-2.3-1.2 2.3-1.2L10 8.5Z"/></svg><span>星芽题库</span></a>
+  <button class="ptab" data-page="device"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg><span>设备</span></button>
+</nav>
+<script>window.KB_DATA=[];</script><script src="js/kb-bridge.js?v=519"></script><script src="js/tv-core.js?v=5594"></script><script src="js/parent-domain.js?v=551"></script><script src="js/parent-auth.js?v=5640"></script><script src="js/family-ui.js?v=5640"></script><script src="js/tv-parent.js?v=5640"></script><script src="js/reward-parent.js?v=5640"></script><script src="js/study-parent.js?v=5640"></script>
+<script src="js/parent-shell.js?v=5640"></script>
+<script src="js/parent-setup.js?v=5640"></script></body></html>
