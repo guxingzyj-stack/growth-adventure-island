@@ -2,7 +2,10 @@ package com.kids.quizgate
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import android.os.Build
+import android.system.Os
 import android.util.Log
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -14,6 +17,7 @@ import java.security.MessageDigest
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 电视端在线更新：支持手机直传 APK 或从 HTTPS/HTTP 更新地址下载清单与安装包。
@@ -44,20 +48,54 @@ object AppUpdater {
 
     @Volatile private var state: String = "idle"
     @Volatile private var targetVersion: String = ""
-    @Volatile private var targetCode: Int = 0
+    @Volatile private var targetCode: Long = 0
     @Volatile private var progress: Int = 0
     @Volatile private var notes: String = ""
     @Volatile private var sha256: String = ""
     @Volatile private var message: String = ""
-    @Volatile private var busy: Boolean = false
+    private val busy = AtomicBoolean(false)
+    private var readyAvailable: Boolean? = null
+
+    internal data class ApkIdentity(val packageName: String, val code: Long, val signers: Set<String>)
+
+    internal fun requireUpgrade(installed: ApkIdentity, next: ApkIdentity, manifestCode: Int? = null) {
+        require(next.packageName == installed.packageName) { "安装包的应用与当前电视应用不同" }
+        require(next.code > installed.code) { "安装包版本必须高于电视当前版本" }
+        require(next.signers.isNotEmpty() && next.signers == installed.signers) { "安装包签名与当前电视应用不一致" }
+        require(manifestCode == null || next.code == manifestCode.toLong()) { "安装包版本号与更新清单不一致" }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun PackageInfo.identity(): ApkIdentity {
+        val modern = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+        val certificates = if (modern) signingInfo?.apkContentsSigners else signatures
+        val code = if (modern) longVersionCode else versionCode.toLong()
+        return ApkIdentity(packageName, code, certificates.orEmpty().map { it.toCharsString() }.toSet())
+    }
+
+    @Suppress("DEPRECATION")
+    private fun verifyArchive(ctx: Context, file: File, manifestCode: Int? = null): PackageInfo {
+        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) PackageManager.GET_SIGNING_CERTIFICATES
+                    else PackageManager.GET_SIGNATURES
+        val pm = ctx.packageManager
+        val archive = requireNotNull(pm.getPackageArchiveInfo(file.absolutePath, flags)) { "无法读取或验证 APK 安装包" }
+        requireUpgrade(pm.getPackageInfo(ctx.packageName, flags).identity(), archive.identity(), manifestCode)
+        return archive
+    }
+
+    // After an application update the process restarts. An equal-version archive is no longer ready.
+    @Synchronized private fun hasReadyApk(ctx: Context): Boolean {
+        val file = ApkFileProvider.apkFile(ctx)
+        if (!file.isFile) return false
+        return readyAvailable ?: runCatching { verifyArchive(ctx, file) }.isSuccess.also { readyAvailable = it }
+    }
 
     fun status(ctx: Context): JSONObject {
-        val readyFile = ApkFileProvider.apkFile(ctx)
         val canInstall = PermissionNavigator.canInstallPackages(ctx)
         return JSONObject()
             .put("ok", true)
             .put("state", state)
-            .put("busy", busy)
+            .put("busy", busy.get())
             .put("currentVersion", BuildConfig.VERSION_NAME)
             .put("currentCode", BuildConfig.VERSION_CODE)
             .put("targetVersion", targetVersion)
@@ -66,7 +104,7 @@ object AppUpdater {
             .put("notes", notes)
             .put("sha256", sha256)
             .put("canInstall", canInstall)
-            .put("hasReadyApk", readyFile.exists() && readyFile.length() > 0L)
+            .put("hasReadyApk", hasReadyApk(ctx))
             .put("savedUrl", Prefs.app(ctx).getString(PREF_SAVED_URL, "") ?: "")
             .put("message", message)
     }
@@ -76,12 +114,11 @@ object AppUpdater {
         if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
             return JSONObject().put("ok", false).put("error", "更新地址必须以 http:// 或 https:// 开头")
         }
-        if (busy) {
+        if (!busy.compareAndSet(false, true)) {
             return status(ctx).put("ok", false).put("error", "正在下载或准备更新，请稍候")
         }
         val app = ctx.applicationContext
         Prefs.app(app).edit().putString(PREF_SAVED_URL, url).apply()
-        busy = true
         state = "checking"
         progress = 0
         message = "正在检查更新..."
@@ -93,7 +130,7 @@ object AppUpdater {
                 state = "error"
                 message = "更新失败：${e.message ?: e.javaClass.simpleName}"
             } finally {
-                busy = false
+                busy.set(false)
             }
         }
         return status(app)
@@ -128,7 +165,7 @@ object AppUpdater {
                 return
             }
             targetVersion = decision.versionName
-            targetCode = decision.versionCode
+            targetCode = decision.versionCode.toLong()
             notes = decision.notes
             if (!decision.hasUpdate) {
                 state = "idle"
@@ -136,11 +173,11 @@ object AppUpdater {
                 message = "当前已是最新版本（${BuildConfig.VERSION_NAME}）"
                 return
             }
-            downloadApk(ctx, decision.apkUrl, decision.sha256, autoInstall)
+            downloadApk(ctx, decision.apkUrl, decision.sha256, autoInstall, decision.versionCode)
         }
     }
 
-    private fun downloadApk(ctx: Context, apkUrl: String, expectedSha: String, autoInstall: Boolean) {
+    private fun downloadApk(ctx: Context, apkUrl: String, expectedSha: String, autoInstall: Boolean, manifestCode: Int? = null) {
         if (!apkUrl.startsWith("http://", ignoreCase = true) && !apkUrl.startsWith("https://", ignoreCase = true)) {
             state = "error"
             message = "安装包地址无效"
@@ -157,7 +194,7 @@ object AppUpdater {
                 return
             }
             val body = resp.body ?: throw IllegalStateException("安装包内容为空")
-            saveStreamAsApk(ctx, body.byteStream(), body.contentLength(), expectedSha, autoInstall)
+            saveStreamAsApk(ctx, body.byteStream(), body.contentLength(), expectedSha, autoInstall, manifestCode)
         }
     }
 
@@ -167,13 +204,12 @@ object AppUpdater {
         contentLength: Long,
         expectedSha256: String = ""
     ): JSONObject {
-        if (busy) {
-            return JSONObject().put("ok", false).put("error", "电视正在处理上一个更新包，请稍候")
-        }
         if (contentLength <= 0L || contentLength > MAX_APK_BYTES) {
             return JSONObject().put("ok", false).put("error", "安装包大小无效或超过 64 MB")
         }
-        busy = true
+        if (!busy.compareAndSet(false, true)) {
+            return JSONObject().put("ok", false).put("error", "电视正在处理上一个更新包，请稍候")
+        }
         state = "downloading"
         progress = 0
         targetVersion = ""
@@ -181,15 +217,14 @@ object AppUpdater {
         notes = "手机本地上传"
         message = "正在接收手机上传的安装包..."
         return try {
-            saveStreamAsApk(ctx.applicationContext, input, contentLength, expectedSha256, autoInstall = true)
-            status(ctx)
+            saveStreamAsApk(ctx.applicationContext, input, contentLength, expectedSha256, autoInstall = true).put("busy", false)
         } catch (e: Exception) {
             Log.w(TAG, "接收上传失败", e)
             state = "error"
             message = "接收安装包失败：${e.message ?: e.javaClass.simpleName}"
-            status(ctx).put("ok", false).put("error", message)
+            status(ctx).put("ok", false).put("error", message).put("busy", false)
         } finally {
-            busy = false
+            busy.set(false)
         }
     }
 
@@ -198,64 +233,60 @@ object AppUpdater {
         input: InputStream,
         totalBytes: Long,
         expectedSha256: String,
-        autoInstall: Boolean
-    ) {
+        autoInstall: Boolean,
+        manifestCode: Int? = null
+    ): JSONObject {
         val target = ApkFileProvider.apkFile(ctx)
         target.parentFile?.mkdirs()
-        val part = File(target.parentFile, "update.apk.part")
-        if (part.exists()) part.delete()
-
-        val digest = MessageDigest.getInstance("SHA-256")
-        val header = ByteArray(4)
-        var headerLen = 0
-
-        FileOutputStream(part).use { out ->
-            copyExact(input, out, totalBytes, MAX_APK_BYTES) { chunk, read, written ->
-                if (headerLen < header.size) {
-                    val copy = minOf(read, header.size - headerLen)
-                    System.arraycopy(chunk, 0, header, headerLen, copy)
-                    headerLen += copy
-                }
-                digest.update(chunk, 0, read)
-                if (totalBytes > 0L) {
-                    progress = ((written * 100L) / totalBytes).toInt().coerceIn(0, 99)
+        // The platform archive parser on older TVs expects the .apk suffix.
+        val part = File.createTempFile("incoming-", ".apk", target.parentFile)
+        try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            FileOutputStream(part).use { out ->
+                copyExact(input, out, totalBytes, MAX_APK_BYTES) { chunk, read, written ->
+                    digest.update(chunk, 0, read)
+                    if (totalBytes > 0L) progress = ((written * 100L) / totalBytes).toInt().coerceIn(0, 99)
                 }
             }
-        }
-
-        if (headerLen < 2 || !isApkMagic(header)) {
+            val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
+            val expected = expectedSha256.trim().lowercase(Locale.ROOT)
+            require(expected.isEmpty() || actualSha == expected) { "安装包校验和不一致，已丢弃" }
+            val archive = verifyArchive(ctx, part, manifestCode)
+            synchronized(this) {
+                // Same-directory rename atomically replaces the previous verified package.
+                Os.rename(part.absolutePath, target.absolutePath)
+                readyAvailable = true
+            }
+            sha256 = actualSha
+            targetVersion = archive.versionName.orEmpty()
+            targetCode = archive.identity().code
+            progress = 100
+            state = "ready"
+            message = "安装包已校验，可以在电视上确认安装"
+            return if (autoInstall) openInstaller(ctx) else status(ctx)
+        } finally {
             part.delete()
-            throw IllegalStateException("上传或下载的文件不是有效的 APK 安装包")
-        }
-
-        val actualSha = digest.digest().joinToString("") { "%02x".format(it) }
-        val expected = expectedSha256.trim().lowercase(Locale.ROOT)
-        if (expected.isNotEmpty() && actualSha != expected) {
-            part.delete()
-            throw IllegalStateException("安装包校验和不一致，已丢弃")
-        }
-
-        if (target.exists()) target.delete()
-        if (!part.renameTo(target)) {
-            part.copyTo(target, overwrite = true)
-            part.delete()
-        }
-        sha256 = actualSha
-        progress = 100
-        state = "ready"
-        message = "安装包已就绪，准备在电视弹出安装确认"
-        if (autoInstall) {
-            installReadyApk(ctx)
         }
     }
 
     fun installReadyApk(ctx: Context): JSONObject {
-        val file = ApkFileProvider.apkFile(ctx)
-        if (!file.exists() || file.length() <= 0L) {
+        if (!busy.compareAndSet(false, true)) return status(ctx).put("ok", false).put("error", "请等更新包处理完成后再安装")
+        return try {
+            val file = ApkFileProvider.apkFile(ctx)
+            require(file.isFile) { "没有找到待安装的新版本安装包" }
+            verifyArchive(ctx, file)
+            openInstaller(ctx).put("busy", false)
+        } catch (e: Exception) {
+            synchronized(this) { readyAvailable = false }
             state = "error"
-            message = "没有找到待安装的新版本安装包"
-            return status(ctx).put("ok", false).put("error", message)
+            message = e.message ?: "无法验证待安装的更新包"
+            status(ctx).put("ok", false).put("error", message).put("busy", false)
+        } finally {
+            busy.set(false)
         }
+    }
+
+    private fun openInstaller(ctx: Context): JSONObject {
         if (!PermissionNavigator.canInstallPackages(ctx)) {
             state = "need_permission"
             message = "请在电视上开启「允许安装未知应用」权限，开启后再点一次安装"
@@ -280,9 +311,6 @@ object AppUpdater {
             status(ctx).put("ok", false).put("error", message)
         }
     }
-
-    internal fun isApkMagic(bytes: ByteArray): Boolean =
-        bytes.size >= 2 && bytes[0] == 0x50.toByte() && bytes[1] == 0x4B.toByte()
 
     internal fun copyExact(
         input: InputStream,

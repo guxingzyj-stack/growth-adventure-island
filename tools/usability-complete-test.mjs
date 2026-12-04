@@ -51,6 +51,48 @@ async function openWizard(p){await p.locator('.setup-entry button').click();awai
 async function courseSteps(p){await p.locator('#setupNext').click();await p.selectOption('#setupMode','auto');await p.selectOption('#setupSubject','数学');await p.selectOption('#setupBook','f547036d-8c1a-4dca-b8ef-b148a180bac8');await p.locator('#setupBookConfirmed').check();await p.locator('#setupNext').click();await p.selectOption('#setupInterval','15');await p.selectOption('#setupMinutes','5');await p.selectOption('#setupQuestions','30');await p.locator('#setupQuestions').evaluate(el=>{if(el.tagName!=='SELECT'||Number(el.value)!==30)throw Error('30 questions must be valid');});await p.locator('#setupNext').click();}
 try{
  {
+  const {p}=await fixture(390);
+  await p.evaluate(base=>localStorage.setItem('kb_onboarding_tested:'+base,'1'),base);
+  await p.reload();
+  await p.waitForFunction(()=>document.body.dataset.ready==='true'&&document.querySelector('#onboardingCard [data-onb-act="test"]'));
+  assert.equal(await p.locator('#onboardingCard [data-onb-act="test"]').textContent(),'试弹一题');
+  let attempts=0;
+  await p.route('**/api/setup-trial',route=>{
+   const {requestId}=route.request().postDataJSON();
+   attempts++;
+   const result=attempts===1?{ok:true}:attempts===2?{requestId:'stale',rendered:true,renderedAt:1000}:attempts===3?{rendered:false,error:'电视有进行中的任务'}:{requestId,rendered:true,renderedAt:Date.now()};
+   return route.fulfill({status:attempts===3?409:200,json:result});
+  });
+  await p.locator('#pTabs [data-page=device]').click();
+  await p.evaluate(()=>{
+   const testQuiz=window.KBQuickSetup.testQuiz;
+   window.KBQuickSetup.testQuiz=notify=>(window.trialRequest=testQuiz(notify));
+  });
+  const text=p.locator('#pMsg');
+  for (const expected of ['尚未收到本次样题','尚未收到本次样题','电视有进行中的任务','电视已显示本次验机样题']){
+   await p.locator('#btnForce').click();
+   await p.evaluate(()=>window.trialRequest);
+   await text.filter({hasText:expected}).waitFor();
+  }
+  assert.equal(attempts,4);
+  await p.close();
+  reports.push('验机拒绝旧浏览器标记、下发成功和陈旧回执，显示真实任务阻塞原因，仅接受本次渲染回执');
+ }
+ {
+  const {p}=await fixture(390);
+  let phase='paused',guardReason='outside';
+  await p.route('**/api/status',route=>route.fulfill({json:{enabled:true,running:true,phase,guardReason,remainingSeconds:83,intervalMinutes:25,bonusSeconds:600,accumulatedSec:0}}));
+  for (const [reason,expected] of [['outside','不在观看成员的守护时段内'],['foreground','返回观看节目后继续计时'],['counting','正在累计观看时间']]){
+   guardReason=reason;
+   phase=reason==='counting'?'counting':'paused';
+   await p.reload();await p.locator('#pTabs [data-page=board]').click();
+   await p.locator('#guardStatusNote').filter({hasText:expected}).waitFor();
+   assert.equal(await p.locator('#nextGate').textContent(),reason==='counting'?C.fmtDuration(83):'—');
+  }
+  reports.push('家长概况能区分时段外、应用在前台与正在计时，只在计时中显示电视实际剩余时间');
+  await p.close();
+ }
+ {
   const f=await fixture(390),{p}=f;
   const toggle=p.getByRole('switch',{name:'守护总开关'});
   const feedback=p.locator('#guardFeedback');

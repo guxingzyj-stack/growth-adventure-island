@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { BankStore, atomicJSON } from './lib/bank-store.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const core = require('../js/tv-core.js');
@@ -90,4 +93,42 @@ for (const current of [bigNumber, length, corners]) {
   assert.deepEqual(resume(previous, answered), previous);
   assert.deepEqual(resume(previous, {}, {questions:[{...current, tip:'家长自编提示'}]}), previous);
 }
-console.log('原题与变式、旧发布版本、未答题快照、已作答快照、家庭修订和旧选项顺序通过。');
+// Use isolated on-disk revisions to exercise normal publish and rollback paths.
+const oldBanks = [
+  '3c5f24d7d8419c2258f4414f1bc2926d6924e02fa4d807d2815ca1cc18823612',
+  '844d5d7bdb02d60628271c024a61ff2b373147d53c2ebf751d084a6adf57e02f'
+];
+assert.ok(base.compatibleBaseHashes.includes('20592470513dffd2d09b270580f05414704da84b087dbe2676e1654e1cb7ad8b'));
+for (const baseHash of oldBanks) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-bank-rebase-'));
+  try {
+    const store = new BankStore(new URL('../data/bank-base.json', import.meta.url), dir);
+    const custom = {...row('066'), tip:'家长保留的提示'};
+    const old = {schema:1, baseHash, baseVersion:'v1.6', revision:4, questions:[custom], disabled:[row('003').id], createdAt:1, note:'家庭题库'};
+    const previous = {...old, revision:3, disabled:[]};
+    atomicJSON(path.join(dir, 'published.json'), old);
+    atomicJSON(path.join(dir, 'history', '3.json'), previous);
+    // These beforeHash values come from the actual old question records.
+    const stale = {id:'stale', action:'disable', question:questions['yw-g1-s1-003'], disabledBefore:false,
+      beforeHash:'6999beca60a32dd555a05cb4bdc85089f571e60652ce630aca2c8c6cbd2f9295'};
+    const unchanged = {...stale, id:'unchanged', question:row('002'),
+      beforeHash:'b906d04229b0511e1beaacb81f4f0233ad279cc52f8cece4f086ed59d63be5f5'};
+    atomicJSON(path.join(dir, 'drafts.json'), [stale, unchanged]);
+    assert.deepEqual(store.published(), {...old, baseHash:base.baseHash, baseVersion:base.baseVersion});
+    assert.deepEqual(store.read('published.json'), old);
+    assert.deepEqual(store.history().map(item => item.revision), [4, 3]);
+    assert.throws(() => store.commit({expectedRevision:4, parentApproved:true, draftIds:['stale']}), {status:409});
+    assert.deepEqual(store.drafts(), [stale, unchanged]);
+    store.commit({expectedRevision:4, parentApproved:true, draftIds:['unchanged']});
+    assert.deepEqual(store.published().disabled, [row('002').id,row('003').id]);
+    store.rollback({expectedRevision:5, parentApproved:true, targetRevision:3});
+    const restored = store.published();
+    assert.deepEqual([restored.baseHash,restored.revision,restored.questions,restored.disabled], [base.baseHash,6,[custom],[]]);
+    assert.deepEqual(store.drafts(), [stale]);
+    assert.deepEqual(store.read('history/3.json'), previous);
+    assert.throws(() => store.compatibleBase({...old, baseHash:'unknown'}), {status:409});
+  } finally {
+    fs.rmSync(dir, {recursive:true, force:true});
+  }
+}
+console.log('原题、旧任务、家庭发布升级、历史回退与草稿冲突检查通过。');

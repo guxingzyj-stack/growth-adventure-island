@@ -45,7 +45,7 @@
  }
  function check(){if(step===0){if(model.child==='new'&&!model.name.trim())return '请填写孩子名字';if(!(model.grade>=1&&model.grade<=6))return '请选择年级';}if(step===1&&model.mode==='practice'&&!practiceSubjectsList().length)return '请至少选择一个科目';if(step===1&&model.mode!=='practice'&&!keepCourse()){var b=selectedBook();if(!b||!fits(b))return '请选择适用教材';if(model.mode==='auto'&&!supported(b))return '本册暂缺配题，请换教材或自由选课';if(!model.confirmed)return '请勾选确认与孩子课本一致';}if(step===2){var g=model.config.gate,course=model.mode!=='practice';if(!D.validRuleChoice('interval',model.interval,g.intervalMinutes))return '请选择观看间隔';if(!D.validRuleChoice('questions',model.questions,course?g.learning.questions:g.batchQuestions))return '请选择题数';if(course&&!D.validRuleChoice('study',model.minutes,g.learning.minutes))return '请选择学练用时';}return '';}
  async function next(){if(busy)return;var error=check();if(error){status(error);return;}if(step<3){step++;persist();render();focusHeading();if(step===3)refreshHealth();}else await save();}
- function showHealth(){var mount=layer&&layer.querySelector('#setupHealth');if(!mount)return;if(!health){mount.innerHTML='<p class="pnote">电视状态检测中…</p>';return;}mount.innerHTML='<h3>电视状态</h3><p>'+e(health.displayAvailable&&health.webViewAvailable?'弹题画面正常':'弹题画面需检查')+' · '+e(health.running&&health.enabled?'守护运行中':'守护未开启')+'</p>'+(finished&&!health.running?'<button type="button" class="pbtn" id="setupStartGuard">开启守护</button>':'');var start=mount.querySelector('#setupStartGuard');if(start)start.onclick=async function(){start.disabled=true;try{await api('/api/service',{action:'start'});await refreshHealth();status(health&&health.running?'守护已开启':'已请求开启，请看电视');}catch(err){status(err.message);}finally{start.disabled=false;}};}
+ function showHealth(){var mount=layer&&layer.querySelector('#setupHealth');if(!mount)return;if(!health){mount.innerHTML='<p class="pnote">暂未读到电视状态。</p>';return;}mount.innerHTML='<h3>电视状态</h3><p>'+e(health.setupTrialRenderedAt>0?'本版本已显示过验机样题':health.displayAvailable&&health.webViewAvailable?'等待试弹验机':'请检查题页显示权限与网页组件')+' · '+e(health.running&&health.enabled?'守护运行中':health.enabled?'守护服务待恢复':'守护未开启')+'</p>'+(finished&&!health.running?'<button type="button" class="pbtn" id="setupStartGuard">开启守护</button>':'');var start=mount.querySelector('#setupStartGuard');if(start)start.onclick=async function(){start.disabled=true;try{await api('/api/service',{action:'start'});await refreshHealth();status(health&&health.running&&health.enabled?'守护已开启':'已请求开启，请看电视');}catch(err){status(err.message);}finally{start.disabled=false;}};}
  async function refreshHealth(){try{health=await api('/api/device-health');showHealth();}catch(_){health=null;showHealth();}}
  function readFailure(error,retry){
   layer.innerHTML='<div class="setup-wrap"><h2 tabindex="-1">暂时无法设置</h2><p role="status"></p><button class="pbtn primary" type="button" id="setupRetry">重新读取</button><button class="pbtn" type="button" id="setupBack">返回</button></div>';
@@ -116,8 +116,21 @@
  function onboardingKey(name){return 'kb_onboarding_'+name+':'+((conn()||{}).base||'');}
  function prefGet(name){try{return localStorage.getItem(onboardingKey(name))==='1';}catch(_){return false;}}
  function prefSet(name,on){try{if(on)localStorage.setItem(onboardingKey(name),'1');else localStorage.removeItem(onboardingKey(name));}catch(_){}}
- async function triggerTestQuiz(onMsg){try{await api('/api/force',{});prefSet('tested',true);if(onMsg)onMsg('已通知电视弹题，请看电视屏幕。');refreshOnboarding();}catch(err){if(onMsg)onMsg(A.errorText?A.errorText(err):err.message);}}
- var onboardingCard=null,onboardingBusy=false,onboardingNote='',onboardingOpen=false;
+ var trialBusy=false;
+ async function triggerTestQuiz(onMsg){
+  if(!readable()||trialBusy)return;
+  trialBusy=true;
+  var id='trial-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  onMsg('正在等待电视显示验机样题…');
+  try{
+   var result=await api('/api/setup-trial',{requestId:id});
+   if(result.requestId!==id||result.rendered!==true||!(result.renderedAt>0))throw Error('尚未收到本次样题的显示回执，请查看电视后重试。');
+   onMsg('电视已显示本次验机样题，可以用遥控器作答。');
+   await refreshHealth();
+  }catch(err){onMsg(err.message||'验机失败，请重试。',true);}
+  finally{trialBusy=false;await refreshOnboarding();}
+ }
+ var onboardingCard=null,onboardingBusy=false,onboardingNote='',onboardingOpen=false,onboardingRevision=0;
  function ensureOnboardingCard(){
   if(onboardingCard)return onboardingCard;
   var anchor=document.getElementById('topHub')||document.getElementById('deviceSummary');if(!anchor)return null;
@@ -125,6 +138,7 @@
   anchor.after(onboardingCard);return onboardingCard;
  }
  async function refreshOnboarding(){
+  var revision=++onboardingRevision;
   var card=ensureOnboardingCard();if(!card)return;
   if(!readable()||prefGet('dismissed')){card.hidden=true;return;}
   var child=F&&F.id?F.id():'';
@@ -134,6 +148,7 @@
    api('/api/ai/status').catch(function(){return null;})
   ]);
   if(!readable()||prefGet('dismissed')){card.hidden=true;return;}
+  if(revision!==onboardingRevision)return;
   var settings=results[0],dev=results[1],ai=results[2];
   var cfg=settings&&settings.config||{},gate=cfg.gate||{},prof=cfg.profile||{};
   var scopeDone=!!(gate.setupVersion>=1||(prof.subjects&&prof.subjects.length&&prof.grade));
@@ -141,13 +156,13 @@
   var aiSkipped=prefGet('skip_ai');
   var aiDone=!!(aiSkipped||(ai&&(ai.verified||ai.ttsVerified)));
   var guardDone=!!(dev&&dev.running&&dev.enabled);
-  var testedDone=prefGet('tested');
+  var testedDone=!!(dev&&dev.setupTrialRenderedAt>0);
   var items=[
    {title:'1. 孩子与课本范围',done:scopeDone,note:(prof.grade?prof.grade+'年级 · ':'')+((prof.subjects||[]).join('、')||'待选'),action:'wizard0',btn:scopeDone?'修改':'设置'},
    {title:'2. 观看间隔与时段',done:timeDone,note:'每 '+(gate.intervalMinutes||'—')+' 分钟 · '+(gate.activeFrom||'19:00')+'–'+(gate.activeTo||'21:30'),action:'wizard2',btn:timeDone?'调整':'设置'},
    {title:'3. 星芽讲题与读题',done:aiDone,note:aiSkipped?'暂只用内置题库':(ai&&ai.configured?(ai.verified?'已就绪':'待测试'):'可选配置'),action:'ai',btn:aiDone?'查看':'去配置'},
    {title:'4. 电视守护开关',done:guardDone,note:guardDone?'运行正常':'尚未开启',action:'guard',btn:guardDone?'已开启':'开启'},
-   {title:'5. 试弹一题验机',done:testedDone,note:testedDone?'已确认正常':'看电视能否正常弹题',action:'test',btn:testedDone?'再试':'试弹一题'}
+   {title:'5. 试弹一题验机',done:testedDone,note:testedDone?'电视已显示本版本样题':'等待电视实际显示样题',action:'test',btn:testedDone?'再试':'试弹一题'}
   ];
   var doneCount=items.filter(function(x){return x.done;}).length;
   if(doneCount===items.length){prefSet('dismissed',true);card.hidden=true;return;}
@@ -157,8 +172,7 @@
   var shouldOpen=onboardingOpen||doneCount<=1;
   card.innerHTML='<details class="onboarding-details"'+(shouldOpen?' open':'')+'><summary class="onboarding-summary"><div class="onb-sum-left"><span class="onboarding-count">'+doneCount+'/'+items.length+'</span><div><b>新装机引导</b><small>'+(nextTodo?'还差：'+e(nextTodo.title.replace(/^\d+\.\s*/,'')):'即将完成')+'</small></div></div><div class="onb-sum-right"><div class="pbar onb-mini-bar"><i style="width:'+pct+'%"></i></div><span class="onb-toggle-hint">明细</span></div></summary>'+
    '<div class="onboarding-body"><ul class="onboarding-list">'+items.map(function(x,i){
-    var extra=!x.done&&x.action==='ai'?'<button type="button" class="pbtn" data-onb-skip-ai="1">跳过</button>':
-      (!x.done&&x.action==='test'?'<button type="button" class="pbtn" data-onb-tested="1">已试过</button>':'');
+    var extra=!x.done&&x.action==='ai'?'<button type="button" class="pbtn" data-onb-skip-ai="1">跳过</button>':'';
     return '<li class="onboarding-item"><div class="onboarding-main"><span class="onboarding-badge '+(x.done?'is-done':'is-todo')+'">'+(x.done?'已就绪':'待设')+'</span><div><b>'+e(x.title)+'</b><small>'+e(x.note)+'</small></div></div><div class="onboarding-row-btns">'+extra+(x.action==='ai'?'<a class="pbtn" href="bank.html#aiConnectionSettings">'+e(x.btn)+'</a>':'<button type="button" class="pbtn" data-onb-act="'+x.action+'" data-idx="'+i+'"'+(onboardingBusy?' disabled':'')+'>'+e(x.btn)+'</button>')+'</div></li>';
    }).join('')+'</ul>'+
    (onboardingNote?'<p class="pnote" role="status">'+e(onboardingNote)+'</p>':'')+
@@ -168,16 +182,15 @@
   card.querySelector('#onbStartWizard').onclick=function(){open();};
   card.querySelector('#onbDismiss').onclick=function(){prefSet('dismissed',true);card.hidden=true;};
   card.querySelectorAll('[data-onb-skip-ai]').forEach(function(b){b.onclick=function(){prefSet('skip_ai',true);refreshOnboarding();};});
-  card.querySelectorAll('[data-onb-tested]').forEach(function(b){b.onclick=function(){prefSet('tested',true);refreshOnboarding();};});
   card.querySelectorAll('[data-onb-act]').forEach(function(b){b.onclick=async function(){
    var act=b.dataset.onbAct;
    if(act==='wizard0'||act==='wizard2'){await open();if(act==='wizard2'&&model){step=2;render();}return;}
    if(onboardingBusy)return;onboardingBusy=true;onboardingOpen=true;
    try{
-    if(act==='guard'){await api('/api/service',{action:'start'});onboardingNote='已开启电视守护。';await refreshOnboarding();}
-    else if(act==='test'){await triggerTestQuiz(function(t){onboardingNote=t;});}
+    if(act==='guard'){await api('/api/service',{action:'start'});await refreshHealth();onboardingNote=health&&health.enabled&&health.running?'已开启电视守护。':'已请求开启，等待电视确认。';}
+    else if(act==='test'){await triggerTestQuiz(function(t){onboardingNote=t;refreshOnboarding();});}
    }catch(err){onboardingNote=A.errorText?A.errorText(err):err.message;await refreshOnboarding();}
-   finally{onboardingBusy=false;}
+   finally{onboardingBusy=false;await refreshOnboarding();}
   };});
  }
  function bindResetSetup(){
@@ -186,7 +199,7 @@
   btn.dataset.bound='1';
   btn.onclick=async function(){
    if(!readable())return;
-   if(!window.confirm('确认重置当前孩子的初始设置？会清空今日计时与统计，并重新打开装机引导（管理密码和星芽密钥保留）。'))return;
+   if(!window.confirm('重新打开当前孩子的装机引导？现有规则、计时、待答题和学习记录都会保留。'))return;
    btn.disabled=true;
    try{
     var child=F&&F.id?F.id():'';
@@ -207,5 +220,5 @@
  window.addEventListener('kb-family-updated',function(){syncEntry();refreshOnboarding();});
  window.addEventListener('kb-study-changed',refreshOnboarding);
  syncEntry();refreshOnboarding();bindResetSetup();
- window.KBQuickSetup={open:open};
+ window.KBQuickSetup={open:open,testQuiz:triggerTestQuiz};
 })();

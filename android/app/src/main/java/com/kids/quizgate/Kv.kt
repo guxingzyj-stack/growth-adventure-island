@@ -92,6 +92,11 @@ object Kv {
         put("progress", JSONObject())
     }
 
+    fun resetToday(tv: JSONObject, today: String, now: Long): JSONObject = canonicalTv(tv).apply {
+        getJSONObject("daily").remove(today)
+        getJSONObject("gateState").put("accumulatedSec", 0).put("lastTickAt", now)
+    }
+
     /* ---------------- 深合并（和 tv-core.js 的 merge() 一个意思） ---------------- */
     /** 只有两边都是「对象」才递归，其他情况直接用 over 的值覆盖 */
     fun merge(base: JSONObject, over: JSONObject): JSONObject {

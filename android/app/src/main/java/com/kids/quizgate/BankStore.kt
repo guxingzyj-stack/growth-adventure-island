@@ -22,14 +22,26 @@ object BankStore {
         val extra = supplement(ctx).getJSONObject("units")
         extra.keys().forEach { key -> require(!result.has(key)) { "补充单元与基础目录重复" }; result.put(key, extra.getJSONObject(key)) }
     }
-    private fun folder(ctx: Context) = File(ctx.filesDir, "question-bank").apply { mkdirs() }
+    // A restored generation becomes active in the same preference transaction as the family records.
+    internal const val GENERATION = "family_bank_generation_v1"
+    private fun folder(ctx: Context): File {
+        val generation = Prefs.tv(ctx).getString(GENERATION, null)
+        val name = if (generation == null) "question-bank" else {
+            require(Regex("[0-9a-f-]{36}").matches(generation)) { "家庭题库目录无效" }
+            "restored-bank/$generation"
+        }
+        return File(ctx.filesDir, name).apply { mkdirs() }
+    }
     private fun read(ctx: Context, name: String): JSONObject? {
         val f = AtomicFile(File(folder(ctx), name))
         return if (!f.baseFile.exists() && !File(f.baseFile.path + ".bak").exists()) null
         else JSONObject(String(f.readFully(), Charsets.UTF_8))
     }
     private fun write(ctx: Context, name: String, obj: JSONObject) {
-        val file = File(folder(ctx), name); file.parentFile?.mkdirs()
+        writeFile(File(folder(ctx), name), obj)
+    }
+    private fun writeFile(file: File, obj: JSONObject) {
+        file.parentFile?.mkdirs()
         val atomic = AtomicFile(file); val stream = atomic.startWrite()
         try { stream.write(obj.toString().toByteArray(Charsets.UTF_8)); atomic.finishWrite(stream) }
         catch (e: Exception) { atomic.failWrite(stream); throw e }
@@ -59,6 +71,22 @@ object BankStore {
         }
         // Rebase only this known revision. Preserve explicit family edits and disabled IDs.
         return published.put("baseHash", current).put("baseVersion", base.getString("baseVersion"))
+    }
+    internal fun validateBackup(ctx: Context, value: JSONObject): JSONObject {
+        val data = compatibleBase(base(ctx), copy(value))
+        require(data.getInt("schema") == 1 && data.getInt("revision") in 0 until Int.MAX_VALUE) { "题库版本无效" }
+        val questions = objects(data.getJSONArray("questions"))
+        require(questions.distinctBy { it.getString("id") }.size == questions.size) { "家庭题库含重复题号" }
+        questions.forEach { validate(ctx, it) }
+        val disabled = strings(data.getJSONArray("disabled"))
+        val all = merged(ctx, data)
+        require(disabled.distinct().size == disabled.size && disabled.all { it in all }) { "停用题目清单无效" }
+        return data
+    }
+    internal fun stageBackup(ctx: Context, data: JSONObject): String {
+        val generation = UUID.randomUUID().toString()
+        writeFile(File(ctx.filesDir, "restored-bank/$generation/published.json"), data)
+        return generation
     }
     private fun merged(ctx: Context, p: JSONObject): LinkedHashMap<String, JSONObject> {
         val map = linkedMapOf<String, JSONObject>()

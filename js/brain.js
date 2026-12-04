@@ -50,7 +50,7 @@
        * 暂停状态下也会生效——那是家长主动要求的，不该被拦。 */
       notify('trigger', { reason: r.reason || 'interval' });
     }
-    return watchSnapshot(countdown(s, now), r && r.trigger);
+    return watchSnapshot(countdown(s, now), r && r.trigger, s.gateState.pending ? 'task' : 'outside', s.childId);
   }
 
   // null means no viewing clock is advancing. Use the same threshold as C.tick.
@@ -58,14 +58,16 @@
     if (paused || s.gateState.pending || !C.inActiveWindow(s, now)) return null;
     return C.remainingWatchSeconds(s);
   }
-  function watchSnapshot(remaining, triggered) {
+  function watchSnapshot(remaining, triggered, idleReason, childId) {
     return {
+      clockReason: triggered ? 'due' : paused ? 'paused' : remaining === null ? idleReason : 'counting',
+      countingChild: !triggered && remaining !== null ? (childId || '') : '',
       remainingSeconds: triggered ? null : remaining,
       delayMs: triggered || (remaining !== null && remaining <= 5) ? 1000 : 5000
     };
   }
   function tickFamily(family) {
-    var now=Date.now(), trigger=false, earliest=null, rows=family.children.map(function(child){return C.withChild(child.id,function(){return {child:child,state:C.load()};});});
+    var now=Date.now(), trigger=false, earliest=null, earliestChild='', hasViewer=false, rows=family.children.map(function(child){return C.withChild(child.id,function(){return {child:child,state:C.load()};});});
     var work=rows.some(function(row){var s=row.state,g=s.gateState;return !!(g.pending||g.force||g.pendingDue||(s.signal.forceAt||0)>(g.seenForceAt||0));});
     rows.forEach(function(row){C.withChild(row.child.id,function(){
       var child=row.child,s=row.state,watching=family.viewingIds.indexOf(child.id)>=0&&child.enabled!==false&&!child.archived;
@@ -74,13 +76,17 @@
       var r=watching||s.gateState.pending||needed?C.tick(s,now):null;
       if(r&&r.trigger){if(!s.gateState.pending)s.gateState.force=true;trigger=true;}
       if (watching && !work) {
+        hasViewer = true;
         var remaining = countdown(s, now);
-        if (remaining !== null && (earliest === null || remaining < earliest)) earliest = remaining;
+        if (remaining !== null && (earliest === null || remaining < earliest)) {
+          earliest = remaining;
+          earliestChild = child.id;
+        }
       }
       C.save(s);
     });});
     if(trigger)notify('trigger',{reason:'family-due'});
-    return watchSnapshot(earliest, trigger);
+    return watchSnapshot(earliest, trigger, work ? 'task' : hasViewer ? 'outside' : 'no_viewers', earliestChild);
   }
 
   window.KBBrain = {

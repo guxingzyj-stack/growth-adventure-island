@@ -25,6 +25,7 @@ object DeviceHealth {
         val lastError = GateService.lastError
         return JSONObject().put("manufacturer", Build.MANUFACTURER).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("sdk", Build.VERSION.SDK_INT)
             .put("displayAvailable", display).put("webViewAvailable", webView).put("parentConfigured", ParentGuard.configured(ctx))
+            .put("setupTrialRenderedAt", SetupTrial.renderedAt(ctx))
             .put("running", GateService.running).put("enabled", enabled).put("manufacturerAdapter", policy.optBoolean("supported"))
             .put("backgroundAllowed", policy.optBoolean("backgroundAllowed")).put("startupAllowed", policy.optBoolean("startupAllowed"))
             .put("lastError", lastError).put("verified", app.getString("validated_fingerprint", "") == Build.FINGERPRINT &&

@@ -8,7 +8,7 @@ import java.security.MessageDigest
 
 /** Per-child, per-curriculum evidence. All grading, timing and rewards stay on the TV. */
 object AdaptiveStudy {
-    private const val KEY="adaptive_study_v1"
+    internal const val KEY="adaptive_study_v1"
     private val clocks=mutableMapOf<String,Long>()
     private var bundledCache:List<JSONObject>?=null
     fun pause(){clocks.clear()}

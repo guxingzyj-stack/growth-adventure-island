@@ -121,6 +121,18 @@
 
 <section class="pcard rule-card update-card connected-only accent-time" id="tvUpdateBox" data-page="device"><div class="card-heading"><h2>无线更新电视</h2><span class="cat-tag tag-teal">免 U 盘升级</span></div><p class="pnote" id="tvUpdateState" role="status">连接电视后显示当前版本。</p><div class="pbar update-progress" id="tvUpdateBarWrap" hidden=""><i id="tvUpdateBar"></i></div><div class="update-row"><label class="pfield pgrow"><span>选择新安装包（.apk）发送到电视</span><input type="file" id="apkUploadFile" accept=".apk,application/vnd.android.package-archive"></label><button class="pbtn primary" id="btnApkUpload" type="button">上传并安装到电视</button></div><details class="pdetails"><summary>用网址更新（不常用）</summary><div class="update-row"><label class="pfield pgrow"><span>安装包或清单网址</span><input type="url" id="updateUrlInput" placeholder="https://.../update.json 或 .apk"></label><button class="pbtn" id="btnUpdateCheck" type="button">下载并更新</button></div></details><div class="update-row"><button class="pbtn primary" id="btnUpdateInstall" type="button" hidden="">在电视弹出安装确认</button></div><p class="pnote" id="verInfo"></p></section>
 <section class="pcard connected-only accent-warn" id="deviceToolsBox" data-page="device"><div class="card-heading"><h2>验机与重置</h2><span class="cat-tag tag-rose">谨慎操作</span></div><p class="pdesc">操作前请确认孩子未在答题。</p><div class="device-action-grid"><button class="pbtn" id="btnForce">试弹一道题</button><button class="pbtn" id="parentLock" type="button">退出本次登录</button><button class="pbtn warn" id="btnReset">重置今日计时与统计</button><button class="pbtn warn" id="btnResetSetup" type="button">重置初始设置向导</button></div></section>
+<section class="pcard connected-only" data-page="device" id="familyBackupPanel" hidden>
+<h2>家庭备份与恢复</h2>
+<p class="pnote">将孩子档案、观看成员、各自规则、已记录的答题与课程进度、积分及已发布的家庭题库保存到本机。文件含孩子的学习记录，请妥善保管。</p>
+<button type="button" class="pbtn" id="backupExport">导出家庭备份</button> <a class="pbtn" id="backupDownload" hidden>保存备份文件</a>
+<details class="pdetails"><summary>从文件恢复到这台电视</summary>
+<p class="pnote">恢复会替换本机上述数据，建议先导出本机备份。设备开关、账号密码、服务密钥和官网登录需在设备上管理。进行中的任务、题库草稿、历史发布和逐课自配题不随文件迁移。</p>
+<label class="pfield"><span>家庭备份文件（JSON，最多 12 MB）</span><input type="file" id="backupFile" accept=".json,application/json"></label>
+<button type="button" class="pbtn" id="backupPreview" disabled>预览文件与本机数据</button>
+<div id="backupComparison" hidden><p id="backupIncoming"></p><p id="backupCurrent"></p>
+<label class="pchip pchip-check"><input type="checkbox" id="backupConfirm">已核对家庭和设备，确认替换本机数据</label>
+<button type="button" class="pbtn warn" id="backupRestore" disabled>恢复到这台电视</button></div>
+</details><p class="pnote" id="backupMessage" role="status" aria-live="polite"></p></section>
 <details class="pcard pdetails" id="connectionPanel" data-page="device"><summary>连接信息 <span id="deviceInfo" class="pnote-inline"></span></summary>
 <form id="connectionForm" class="prow"><label class="pfield pgrow"><span>电视地址</span><input id="boxAddress" type="url" placeholder="电视屏幕显示的地址" autocomplete="url" required=""></label>
 <input id="boxToken" type="hidden"><button class="pbtn primary" id="btnConnect" type="submit">连接登录</button></form>
@@ -132,5 +144,6 @@
   <button class="ptab" data-page="device"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg><span>设备</span></button>
 </nav>
 <script>window.KB_DATA=[];</script><script src="js/kb-bridge.js?v=519"></script><script src="js/tv-core.js?v=5594"></script><script src="js/parent-domain.js?v=551"></script><script src="js/parent-auth.js?v=5640"></script><script src="js/family-ui.js?v=5640"></script><script src="js/tv-parent.js?v=5640"></script><script src="js/reward-parent.js?v=5640"></script><script src="js/study-parent.js?v=5640"></script>
+<script src="js/family-backup.js"></script>
 <script src="js/parent-shell.js?v=5640"></script>
 <script src="js/parent-setup.js?v=5640"></script></body></html>

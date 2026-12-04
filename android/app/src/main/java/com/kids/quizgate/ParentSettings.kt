@@ -45,7 +45,7 @@ object ParentSettings {
         snapshot(ctx, id)
     } }
 
-    private fun validate(value: JSONObject) {
+    internal fun validate(value: JSONObject) {
         val p = value.getJSONObject("profile")
         val g = value.getJSONObject("gate")
         val a = value.getJSONObject("adaptive")
@@ -97,15 +97,31 @@ object ParentSettings {
         .put("bankRevision", BankStore.published(ctx).getInt("revision"))
 
     fun guardStatus(ctx: Context): JSONObject {
-        val id = FamilyStore.activeId(Prefs.tv(ctx))
+        val sp = Prefs.tv(ctx)
+        val clock = GateService.live?.watchClock
+        val workId = FamilyStore.ids(sp).firstOrNull { FamilyStore.hasWork(sp, it) }
+        val id = if (workId != null) FamilyStore.activeId(sp)
+            else clock?.child?.takeIf { it.isNotEmpty() && it in FamilyStore.viewing(sp) } ?: FamilyStore.activeId(sp)
         val cfg = Kv.readCfg(Prefs.tv(ctx), id)
         val gs = Kv.readTv(Prefs.tv(ctx), id).getJSONObject("gateState")
         val pending = gs.optJSONObject("pending")
         val screenOn = (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
         val enabled = Prefs.app(ctx).getBoolean(Prefs.P_ENABLED, false)
+        val reason = when {
+            !enabled -> "disabled"
+            !GateService.running -> "stopped"
+            !screenOn -> "standby"
+            pending?.optJSONObject("flow")?.optString("stage") in listOf("choose", "learning", "selecting", "error", "studyIntro", "studyPlan", "studyQuiz") -> "learning"
+            pending != null -> "answering"
+            workId != null -> "due"
+            GateService.appInForeground -> "foreground"
+            else -> clock?.reason ?: "starting"
+        }
         return JSONObject().put("running", GateService.running).put("enabled", enabled).put("screenOn", screenOn)
             .put("activeChildId", id).put("childName", FamilyStore.child(Prefs.tv(ctx), id).getString("name"))
-            .put("phase", when { !GateService.running || !enabled -> "stopped"; pending?.optJSONObject("flow")?.optString("stage") in listOf("choose", "learning", "selecting", "error", "studyIntro", "studyPlan", "studyQuiz") -> "learning"; pending != null -> "answering"; !screenOn -> "standby"; GateService.appInForeground -> "paused"; else -> "counting" })
+            .put("phase", when (reason) { "disabled", "stopped" -> "stopped"; "counting", "answering", "learning", "standby" -> reason; else -> "paused" })
+            .put("guardReason", reason)
+            .put("remainingSeconds", if (reason == "counting") clock?.remainingNow() ?: JSONObject.NULL else JSONObject.NULL)
             .put("taskStage", pending?.optJSONObject("flow")?.optString("stage") ?: "").put("courseTitle", pending?.optJSONObject("flow")?.optJSONObject("course")?.optString("title") ?: "")
             .put("bonusSeconds", RewardStore.bonus(Prefs.tv(ctx), id)).put("accumulatedSec", gs.optInt("accumulatedSec")).put("intervalMinutes", cfg.getJSONObject("gate").optInt("intervalMinutes"))
             .put("pendingCount", pending?.optJSONArray("questionIds")?.length() ?: 0).put("pendingIndex", pending?.optInt("idx") ?: 0)

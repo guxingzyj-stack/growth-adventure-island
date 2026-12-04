@@ -52,8 +52,7 @@ object HomeLauncherMode {
     fun openHomeChooser(ctx: Context): Boolean {
         val candidates = listOf(
             Intent(Settings.ACTION_HOME_SETTINGS),
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
-            Intent(Settings.ACTION_SETTINGS)
+            Intent(Settings.ACTION_SETTINGS),
         )
         for (intent in candidates) {
             try {
@@ -65,6 +64,21 @@ object HomeLauncherMode {
             }
         }
         return false
+    }
+
+    fun openTelevisionHome(ctx: Context): Boolean {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (!isDefaultHome(ctx)) return runCatching { ctx.startActivity(home) }.isSuccess
+
+        // An implicit HOME intent would reopen this app when our alias is the default.
+        return ctx.packageManager.queryIntentActivities(home, PackageManager.MATCH_DEFAULT_ONLY)
+            .map { it.activityInfo }
+            .filter { it.packageName != ctx.packageName && it.exported && it.enabled }
+            .any { candidate ->
+                val target = Intent(home).setClassName(candidate.packageName, candidate.name)
+                runCatching { ctx.startActivity(target) }.isSuccess
+            }
     }
 
     fun stateText(ctx: Context): String = when {

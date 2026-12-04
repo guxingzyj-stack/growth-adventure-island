@@ -3,6 +3,7 @@ package com.kids.quizgate
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -46,6 +47,26 @@ class KvRepairTest {
         assertTrue(tv.has("daily"))
         assertTrue(tv.has("progress"))
         assertEquals(0, tv.getJSONObject("gateState").getInt("accumulatedSec"))
+    }
+
+    @Test
+    fun `resetting today's timer preserves existing task and learning history`() {
+        val tv = Kv.defaultTv()
+        val pending = JSONObject().put("questionIds", JSONArray(listOf("q1")))
+        tv.getJSONObject("gateState").put("pending", pending).put("accumulatedSec", 60).put("pendingDue", true)
+        tv.getJSONObject("daily").put("2026-12-03", JSONObject().put("watchSeconds", 90))
+            .put("2026-12-04", JSONObject().put("watchSeconds", 60))
+        tv.getJSONObject("progress").put("q1", JSONObject().put("wrong", 1))
+
+        val result = Kv.resetToday(tv, "2026-12-04", 12345L)
+        val gate = result.getJSONObject("gateState")
+        assertEquals(pending.toString(), gate.getJSONObject("pending").toString())
+        assertTrue(gate.getBoolean("pendingDue"))
+        assertEquals(0, gate.getInt("accumulatedSec"))
+        assertEquals(12345L, gate.getLong("lastTickAt"))
+        assertFalse(result.getJSONObject("daily").has("2026-12-04"))
+        assertTrue(result.getJSONObject("daily").has("2026-12-03"))
+        assertEquals(tv.getJSONObject("progress").toString(), result.getJSONObject("progress").toString())
     }
 
     private fun jsonArrayToList(arr: JSONArray): List<String> =

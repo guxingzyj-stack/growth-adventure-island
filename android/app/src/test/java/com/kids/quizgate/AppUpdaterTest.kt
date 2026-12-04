@@ -3,6 +3,7 @@ package com.kids.quizgate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class AppUpdaterTest {
@@ -48,10 +49,16 @@ class AppUpdaterTest {
     }
 
     @Test
-    fun `isApkMagic validates zip header bytes`() {
-        assertTrue(AppUpdater.isApkMagic(byteArrayOf(0x50, 0x4B, 0x03, 0x04)))
-        assertFalse(AppUpdater.isApkMagic(byteArrayOf(0x7B, 0x22)))
-        assertFalse(AppUpdater.isApkMagic(byteArrayOf(0x50)))
+    fun `only newer updates with matching package and full current signer set pass`() {
+        val installed = AppUpdater.ApkIdentity("com.kids.quizgate", 136, setOf("signer A", "signer B"))
+        val upgrade = installed.copy(code = 157, signers = setOf("signer B", "signer A"))
+        AppUpdater.requireUpgrade(installed, upgrade)
+        AppUpdater.requireUpgrade(installed, upgrade, manifestCode = 157)
+        val invalid = listOf(upgrade.copy(packageName = "com.kids.quizgate.logintest"),
+            upgrade.copy(code = 136), upgrade.copy(code = 135), upgrade.copy(signers = emptySet()),
+            upgrade.copy(signers = setOf("different")), upgrade.copy(signers = setOf("signer A")))
+        invalid.forEach { assertThrows(IllegalArgumentException::class.java) { AppUpdater.requireUpgrade(installed, it) } }
+        assertThrows(IllegalArgumentException::class.java) { AppUpdater.requireUpgrade(installed, upgrade, manifestCode = 158) }
     }
 
     @Test

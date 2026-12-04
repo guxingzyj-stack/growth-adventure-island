@@ -21,7 +21,7 @@
  *   GET  /api/progress  → 同上
  *   POST /api/force     → 让电视立刻弹题
  *   POST /api/clock     → { minutes } 虚拟时钟往前拨
- *   POST /api/reset     → 清空记录
+ *   POST /api/reset     → 重置今日计时与统计，或重新开始初始设置向导
  *   GET  /api/ping      → { ok, version, ip, port }
  */
 import http from 'node:http';
@@ -262,6 +262,10 @@ const server = http.createServer(async (req, res) => {
         sendJSON(res, 200, STATE.tv);
         return;
 
+      case '/api/setup-trial':
+        sendJSON(res, 409, { rendered: false, error: '本地预览无法验证电视画面，请连接电视后再验机。' });
+        return;
+
       case '/api/force':
         STATE.cfg.signal = STATE.cfg.signal || { forceAt: 0 };
         STATE.cfg.signal.forceAt = Date.now();
@@ -279,13 +283,17 @@ const server = http.createServer(async (req, res) => {
       }
 
       case '/api/reset': {
-        /* 清记录，但**保留家长设的年级、题型这些设置**——
-           不然家长点一下「清空记录」，自己刚填的设置也没了。
-           （安卓侧的 /api/reset 行为一致，两边必须一样。） */
-        const d = defaults();
-        STATE.tv = d.tv;
-        STATE.cfg.clock = d.cfg.clock;
-        STATE.cfg.signal = d.cfg.signal;
+        if (req.method !== 'POST') { sendJSON(res, 405, { ok: false, error: '不支持的方法' }); return; }
+        if (body?.resetSetup === true) {
+          delete STATE.cfg.gate.setupVersion;
+        } else {
+          const now = Date.now() + (STATE.cfg.clock?.offsetMs || 0);
+          const local = new Date(now);
+          const today = [local.getFullYear(), local.getMonth() + 1, local.getDate()]
+            .map(part => String(part).padStart(2, '0')).join('-');
+          delete STATE.tv.daily[today];
+          Object.assign(STATE.tv.gateState, { accumulatedSec: 0, lastTickAt: now });
+        }
         saveState();
         sendJSON(res, 200, { ok: true });
         return;

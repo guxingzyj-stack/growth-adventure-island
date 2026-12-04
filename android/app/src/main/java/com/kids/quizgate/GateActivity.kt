@@ -262,13 +262,8 @@ class GateActivity : Activity(), WebHost {
     /** 仅用于首页主动返回；周期答题完成只关闭自身，露出原来的任务。 */
     private fun launchTelevisionHome() {
         if (homeLaunched) return
-        try {
-            startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            homeLaunched = true
-        } catch (e: Exception) {
-            android.util.Log.e("KBGateActivity", "无法返回盒子桌面", e)
-        }
+        homeLaunched = HomeLauncherMode.openTelevisionHome(this)
+        if (!homeLaunched) android.util.Log.w("KBGateActivity", "无法返回盒子桌面")
     }
 
     /**

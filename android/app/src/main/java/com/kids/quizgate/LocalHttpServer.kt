@@ -32,7 +32,7 @@ import org.json.JSONObject
  *   POST /api/progress  → 同上
  *   POST /api/force     → 让电视立刻弹题
  *   POST /api/clock     → { minutes } 虚拟时钟往前拨
- *   POST /api/reset     → 清空记录（保留家长的设置）
+ *   POST /api/reset     → 重置今日计时与统计，或重新开始初始设置向导
  *   GET  /api/ping      → { ok, version, ip, port }
  *   GET  /api/diag      → 诊断报告：设备/服务/权限/开机/生效时段（只读）
  *   POST /api/gate-test → { path } 实测某一条弹层路（overlay/fs/activity/dream）
@@ -141,8 +141,42 @@ class LocalHttpServer(
                 sendBytes(out, 204, "text/plain; charset=utf-8", ByteArray(0))
                 return
             }
+            if (path.startsWith("/api/family-backup/")) {
+                val session = headers["x-kb-parent"]
+                if (!ParentGuard.owner(session)) {
+                    sendJson(out, if (ParentGuard.authorized(session)) 403 else 401,
+                        JSONObject().put("error", "请使用主管理员账号登录后管理家庭备份"))
+                    return
+                }
+                try {
+                    val result = when {
+                        path == "/api/family-backup/export" && method == "GET" -> FamilyBackup.export(ctx)
+                        path in setOf("/api/family-backup/preview", "/api/family-backup/restore") && method == "POST" -> {
+                            val bytes = headers["content-length"]?.toIntOrNull() ?: 0
+                            require(bytes in 1..FamilyBackup.MAX_BYTES) { "请选择 12 MB 以内的家庭备份文件" }
+                            socket.soTimeout = 60000
+                            val content = ByteArray(bytes)
+                            java.io.DataInputStream(input).readFully(content)
+                            if (!ParentGuard.owner(session)) {
+                                sendJson(out, 401, JSONObject().put("error", "请重新登录主管理员账号"))
+                                return
+                            }
+                            val file = JSONObject(String(content, Charsets.UTF_8))
+                            if (path.endsWith("/preview")) FamilyBackup.preview(ctx, file, session!!)
+                            else FamilyBackup.restore(ctx, file, session!!, queryParam(query, "ticket").orEmpty())
+                        }
+                        else -> { sendJson(out, 405, JSONObject().put("error", "家庭备份请求方式有误")); return }
+                    }
+                    sendJson(out, 200, result)
+                } catch (e: ParentSettings.Conflict) {
+                    sendJson(out, 409, JSONObject().put("error", e.message))
+                } catch (e: Exception) {
+                    sendJson(out, 400, JSONObject().put("error", e.message ?: "无法处理家庭备份"))
+                }
+                return
+            }
             if (path == "/api/update/upload") {
-                handleUpdateUpload(socket, out, method, query, headers, input)
+                handleUpdateUpload(socket, out, method, headers, input)
                 out.flush()
                 return
             }
@@ -170,7 +204,6 @@ class LocalHttpServer(
         socket: Socket,
         out: OutputStream,
         method: String,
-        query: String,
         headers: Map<String, String>,
         input: InputStream
     ) {
@@ -179,18 +212,10 @@ class LocalHttpServer(
             return
         }
         val parentSession = headers["x-kb-parent"]
-        val parentAuthorized = ParentGuard.authorized(parentSession)
-        val hasToken = token.isNotEmpty() && (headers["x-kb-token"] == token || queryParam(query, "t") == token)
-        if (token.isNotEmpty() && !hasToken && !parentAuthorized) {
-            if (!parentSession.isNullOrEmpty()) {
-                sendJson(out, 401, JSONObject().put("error", "家长管理已过期，请重新输入管理密码").put("parentAuthRequired", true))
-            } else {
-                sendJson(out, 403, JSONObject().put("ok", false).put("error", "口令不对"))
-            }
-            return
-        }
-        if (parentAuthorized && !ParentGuard.owner(parentSession)) {
-            sendJson(out, 403, JSONObject().put("ok", false).put("error", "上传安装包需要主管理员账号"))
+        if (!ParentGuard.owner(parentSession)) {
+            val loggedIn = ParentGuard.authorized(parentSession)
+            sendJson(out, if (loggedIn) 403 else 401, JSONObject().put("ok", false)
+                .put("error", "请使用主管理员账号登录后上传安装包").put("parentAuthRequired", !loggedIn))
             return
         }
         val len = headers["content-length"]?.toLongOrNull() ?: -1L
@@ -315,7 +340,7 @@ class LocalHttpServer(
         if (ParentGuard.readOnly(parentSession) && method == "GET" && !readOnly && !familyRoute && !path.startsWith("/api/parent-auth")) {
             sendJson(out, 403, JSONObject().put("error", "当前家长账号仅可查看")); return
         }
-        val dailyWrite = path in setOf("/api/rewards", "/api/tasks", "/api/settings", "/api/family", "/api/parents", "/api/bank/drafts", "/api/bank/publish", "/api/bank/rollback", "/api/ai/jobs", "/api/ai/test", "/api/service", "/api/force") || path.startsWith("/api/parent-auth")
+        val dailyWrite = path in setOf("/api/rewards", "/api/tasks", "/api/settings", "/api/family", "/api/parents", "/api/bank/drafts", "/api/bank/publish", "/api/bank/rollback", "/api/ai/jobs", "/api/ai/test", "/api/service", "/api/force", "/api/setup-trial") || path.startsWith("/api/parent-auth")
         if (protectedWrite && !dailyWrite && path!="/api/study" && !path.startsWith("/api/courses/") && !ParentGuard.owner(parentSession)) { sendJson(out, 403, JSONObject().put("error", "此设备维护操作需要主管理员账号")); return }
         val requestedChild = queryParam(query, "child")
         if (path.startsWith("/api/ai/")) {
@@ -485,6 +510,13 @@ class LocalHttpServer(
                 } catch (e: Exception) { sendJson(out, 400, JSONObject().put("error", e.message ?: "验证失败")) }
             }
             "/api/device-health" -> sendJson(out, 200, DeviceHealth.snapshot(ctx))
+            "/api/setup-trial" -> {
+                if (method != "POST") { sendJson(out, 405, JSONObject().put("error", "请用 POST 发起验机")); return }
+                val id = json.optString("requestId")
+                if (!id.matches(Regex("[A-Za-z0-9-]{8,80}"))) { sendJson(out, 400, JSONObject().put("error", "验机请求标识无效")); return }
+                val receipt = SetupTrial.run(ctx, id)
+                sendJson(out, if (receipt.optBoolean("rendered")) 200 else 409, receipt)
+            }
             "/api/update/status" -> {
                 if (method == "GET") sendJson(out, 200, AppUpdater.status(ctx))
                 else sendJson(out, 405, JSONObject().put("error", "仅支持 GET"))
@@ -567,8 +599,11 @@ class LocalHttpServer(
                 else sendJson(out, 405, JSONObject().put("error", "状态只读"))
             }
             "/api/ping" -> sendJson(out, 200, JSONObject().apply {
+                put("familyBackup", 1)
                 put("ok", true)
                 put("version", VERSION)
+                put("versionName", BuildConfig.VERSION_NAME)
+                put("versionCode", BuildConfig.VERSION_CODE)
                 put("ip", lanIp())
                 put("port", port)
                 put("time", System.currentTimeMillis())
@@ -1023,19 +1058,21 @@ class LocalHttpServer(
             }
 
             "/api/reset" -> {
-                /* 清记录，但**保留家长设的年级、题型这些设置**——
-                   不然家长点一下「清空记录」，自己刚填的设置也没了。 */
+                if (method != "POST") { sendJson(out, 405, JSONObject().put("error", "不支持的方法")); return }
                 val childId = requestedChild ?: FamilyStore.activeId(sp)
-                val cfg = Kv.readCfg(sp, childId)
-                val clock = Kv.defaultClock()
-                val signal = Kv.defaultSignal()
-                cfg.put("clock", clock)
-                cfg.put("signal", signal)
-                if (json.optBoolean("resetSetup", false)) {
-                    cfg.optJSONObject("gate")?.remove("setupVersion")
+                if (childId !in FamilyStore.ids(sp)) { sendJson(out, 404, JSONObject().put("error", "找不到孩子档案")); return }
+                synchronized(Kv) {
+                    val cfg = Kv.readCfg(sp, childId)
+                    if (json.optBoolean("resetSetup", false)) {
+                        cfg.getJSONObject("gate").remove("setupVersion")
+                        Kv.writeCfg(sp, cfg, childId)
+                        SetupTrial.clearReceipt(ctx)
+                    } else {
+                        val now = System.currentTimeMillis() + cfg.getJSONObject("clock").optLong("offsetMs")
+                        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(now)
+                        Kv.writeTv(sp, Kv.resetToday(Kv.readTv(sp, childId), today, now), childId)
+                    }
                 }
-                Kv.writeCfg(sp, cfg, childId)
-                Kv.writeTv(sp, Kv.defaultTv(), childId)
                 sendJson(out, 200, JSONObject().apply { put("ok", true) })
             }
 

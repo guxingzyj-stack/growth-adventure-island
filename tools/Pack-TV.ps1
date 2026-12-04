@@ -6,10 +6,11 @@ New-Item -ItemType Directory -Force -Path $currentDir | Out-Null
 $versionMatch = [regex]::Match([System.IO.File]::ReadAllText((Join-Path $root 'android\app\build.gradle')), 'versionName\s+"([0-9.]+)"')
 if (-not $versionMatch.Success) { throw '无法读取程序版本，未打包' }
 $releaseVersion = $versionMatch.Groups[1].Value
+$apkName = "成长冒险岛-v$releaseVersion.apk"
 $zipName = "成长冒险岛-$releaseVersion-电视部署包.zip"
 $zipPath = Join-Path $currentDir $zipName
 $items = @(
-  @{ Source = 'android\dist\成长冒险岛-debug.apk'; Name = '成长冒险岛-debug.apk' },
+  @{ Source = "android\dist\$apkName"; Name = $apkName },
   @{ Source = 'docs\电视安装说明.html'; Name = '安装说明.html' },
   @{ Source = 'android\dist\版本与校验.txt'; Name = '版本与校验.txt' }
 )

@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电视验机样题</title>
+<style>html,body{height:100%;margin:0;background:#173b35;color:#fff;font:24px sans-serif}main{position:absolute;top:50%;left:12%;transform:translateY(-50%)}h1{font-size:48px}button{padding:12px 40px;margin-right:18px;font-size:32px;border-radius:12px}button:focus{outline:5px solid #ffc856}small{color:#c6e4da}</style>
+<main><small>电视验机样题 · 不计入学习记录</small><h1 id="question">2 加 3 等于几？</h1>
+<button autofocus onclick="answer(false)">4</button><button onclick="answer(true)">5</button>
+<p id="result" role="status">用方向键选答案，按确认作答。按返回可关闭。</p></main>
+<script>function answer(ok){document.getElementById('result').textContent=ok?'答对了，2 加 3 等于 5。':'再试试，2 加 3 等于几？';}</script></html>

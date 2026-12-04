@@ -250,8 +250,11 @@ class GateService : Service(), WebHost {
     private var brainTickInFlight=false
     private var brainTickTicket=0L
     private var brainConfigDirty=false
-    private var watchRemaining: Int? = null
-    private var watchSnapshotAt=0L
+    data class WatchClock(val at: Long, val remaining: Int?, val reason: String, val child: String) {
+        fun remainingNow(): Int? = remaining?.let { (it - ((android.os.SystemClock.uptimeMillis() - at) / 1000L).toInt()).coerceAtLeast(0) }
+    }
+    @Volatile var watchClock: WatchClock? = null
+        private set
     private val ruleChanges=android.content.SharedPreferences.OnSharedPreferenceChangeListener { _,key ->
         if(key==FamilyStore.KEY||key==RewardStore.KEY||key==Prefs.CFG_KEY||key?.endsWith("_"+Prefs.CFG_KEY)==true)notifyConfigChanged()
     }
@@ -271,8 +274,8 @@ class GateService : Service(), WebHost {
             val delay = snapshot?.optLong("delayMs", 1000L)?.coerceIn(1000L, 5000L) ?: 1000L
             nextBrainTickAt=if(brainConfigDirty)0L else brainTickStartedAt+delay
             if (!brainConfigDirty) {
-                watchRemaining = snapshot?.optInt("remainingSeconds", -1)?.takeIf { it >= 0 }
-                watchSnapshotAt = if (snapshot == null) 0L else brainTickStartedAt
+                watchClock = snapshot?.let { WatchClock(brainTickStartedAt, it.optInt("remainingSeconds", -1).takeIf { sec -> sec >= 0 },
+                    it.optString("clockReason", "unknown"), it.optString("countingChild")) }
             }
             if(brainConfigDirty)handler.post{requestBrainTick(true)}
         }}catch(e:Exception){brainTickInFlight=false;nextBrainTickAt=now+1000L;Log.w(TAG,"计时驱动失败",e)}
@@ -282,15 +285,14 @@ class GateService : Service(), WebHost {
             if(!running)return
             try{
                 applyPause();requestBrainTick(brainConfigDirty)
-                val remaining = watchRemaining
+                val clock = watchClock
+                val remaining = clock?.remainingNow()
                 val text = when {
                     appInForeground || !screenOn || gateOpen -> "观看计时已暂停"
-                    !brainReady || watchSnapshotAt == 0L -> "正在读取观看计时"
+                    !brainReady || clock == null -> "正在读取观看计时"
                     remaining == null -> "观看计时已暂停"
                     else -> {
-                        val elapsed = ((android.os.SystemClock.uptimeMillis() - watchSnapshotAt) / 1000L).toInt()
-                        val left = (remaining - elapsed).coerceAtLeast(0)
-                        "练习倒计时 " + String.format(java.util.Locale.ROOT, "%02d:%02d", left / 60, left % 60)
+                        "练习倒计时 " + String.format(java.util.Locale.ROOT, "%02d:%02d", remaining / 60, remaining % 60)
                     }
                 }
                 status?.update(text, appInForeground || gateOpen || activityVisible || LearningVideoActivity.visible, screenOn)
@@ -544,6 +546,7 @@ class GateService : Service(), WebHost {
     }
 
     override fun onDestroy() {
+        SetupTrial.cancel("电视守护已停止。")
         running = false
         prefs.unregisterOnSharedPreferenceChangeListener(ruleChanges)
         live = null
@@ -665,7 +668,7 @@ class GateService : Service(), WebHost {
         w.setBackgroundColor(Color.WHITE)
         brain = w
         brainReady = false
-        brainTickInFlight=false;nextBrainTickAt=0L;watchSnapshotAt=0L
+        brainTickInFlight=false;nextBrainTickAt=0L;watchClock=null
         lastBrainPaused = null
         w.loadUrl(ASSET_ROOT + "brain.html")
         Log.i(TAG, "脑子已启动")
@@ -793,7 +796,7 @@ class GateService : Service(), WebHost {
         val paused = appInForeground || !screenOn || gateOpen
         if (!brainReady || lastBrainPaused == paused) return
         lastBrainPaused = paused
-        nextBrainTickAt=0L;watchSnapshotAt=0L
+        nextBrainTickAt=0L;watchClock=null
         if (brainTickInFlight) brainConfigDirty = true
         val js = if (paused) {
             "window.KBBrain && window.KBBrain.pause();"
@@ -1041,6 +1044,7 @@ class GateService : Service(), WebHost {
     }
 
     private fun showGate(recovering: Boolean = false) {
+        SetupTrial.cancel("学习任务已到点，请完成后再验机。")
         if (LearningVideoActivity.visible || overlayRoot != null || gateProbing) return
         val returningToActivity = recovering && activityAlive && !GateActivity.isResumed()
         if (gateOpen && !returningToActivity) return
@@ -1709,6 +1713,6 @@ class GateService : Service(), WebHost {
 
     /** Rule changes wake the timer immediately, including while the child UI is paused. */
     fun notifyConfigChanged(){
-        handler.post{brainConfigDirty=true;nextBrainTickAt=0L;watchSnapshotAt=0L;requestBrainTick(true)}
+        handler.post{brainConfigDirty=true;nextBrainTickAt=0L;watchClock=null;requestBrainTick(true)}
     }
 }

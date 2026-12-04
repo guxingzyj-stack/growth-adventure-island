@@ -48,6 +48,10 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
     </queries>
 
     <application
@@ -95,6 +99,8 @@
             android:grantUriPermissions="true" />
 
         <activity android:name=".SetupActivity" android:exported="false" />
+        <activity android:name=".SetupTrialActivity" android:exported="false" android:taskAffinity=""
+            android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
         <activity android:name=".ChildHubActivity" android:exported="false" />
         <activity android:name=".MaintenanceActivity" android:exported="false" />
         <activity android:name=".VoiceInputActivity" android:exported="false" android:excludeFromRecents="true" />

@@ -88,7 +88,7 @@
     $('#btnGuardRecover').disabled = guardDisabled;
     $('#btnGuardRecover').hidden = !guardStatus || !guardStatus.enabled || guardStatus.running;
     $('#guardStatusNote').textContent = !guardStatus ? (busy ? '正在读取守护状态…' : '暂未读到电视守护状态，连接恢复后可操作。') :
-      readOnly ? '当前账号仅可查看守护状态。' : '';
+      [guardStatus.note, readOnly ? '当前账号仅可查看守护状态。' : ''].filter(Boolean).join(' ');
     $('#saveStatus').textContent = busy ? busyText : !ready ? '连接电视后可修改规则。' :
       saveFeedback || (dirty ? '有未保存的修改，点击右侧立即同步到电视。' : demo ? '演示模式设置已保存。' : '与电视当前规则一致。');
     if(readOnly&&ready)$('#saveStatus').textContent='当前为只读账号，如需修改请联系主管理员。';
@@ -284,7 +284,9 @@
   }
   function showStatus(s) {
     var known = typeof s.enabled === 'boolean' && typeof s.running === 'boolean';
-    guardStatus = known ? { enabled: s.enabled, running: s.running } : null;
+    var notes = {disabled:'家长已暂停守护，开启后继续计时。', stopped:'已启用守护，但电视服务未运行，请重新启动。', standby:'电视已待机，唤醒后继续计时。', foreground:'电视正在使用成长冒险岛，返回观看节目后继续计时。', outside:'当前不在观看成员的守护时段内。', no_viewers:'请先选择本次观看的孩子。', answering:'电视上有未完成的练习，完成后继续计时。', learning:'电视上有课程任务，完成后继续计时。', due:'任务已到点，等待电视显示题页。', task:'正在处理已有学习任务。', starting:'电视正在读取观看计时。', paused:'观看计时已暂停。', counting:'正在累计观看时间，到点后显示学习任务。'};
+    var reason = known && !s.enabled ? 'disabled' : known && !s.running ? 'stopped' : (s.guardReason || s.phase);
+    guardStatus = known ? { enabled: s.enabled, running: s.running, note: notes[reason] || '等待电视确认计时状态。' } : null;
     var dot = $('#guardLiveDot');
     if (dot) { dot.classList.toggle('is-on', !!(known && s.enabled && s.running)); dot.classList.toggle('is-warn', !!(known && (!s.enabled || !s.running))); }
     var names = { counting: '计时中', answering: '答题中', learning:'学习中', stopped: '未运行', standby: '待机中', paused: '已暂停' };
@@ -293,7 +295,8 @@
     var paused=s.phase==='paused'||s.phase==='standby';
     var nextLabel=$('#nextGateLabel');if(nextLabel)nextLabel.textContent=s.phase==='learning'?'当前':s.phase==='answering'?'进度':paused?'剩余':'距出题';
     $('#nextGate').textContent = s.phase === 'learning' ? (s.courseTitle || '选课中') : s.phase === 'answering' ? ((s.pendingIndex || 0) + 1) + '/' + s.pendingCount + '题' :
-      s.phase === 'counting' || paused ? C.fmtDuration(Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
+      s.phase === 'counting' ? C.fmtDuration(typeof s.remainingSeconds === 'number' ? s.remainingSeconds :
+        Math.max(0, (s.intervalMinutes || draft.gate.intervalMinutes) * 60 + (s.bonusSeconds || 0) - (s.accumulatedSec || 0))) : '—';
     $('#verInfo').textContent = '电视端版本 ' + (s.version || '—') + ' · 内核 ' + C.CORE_VER;
     updateControls();
   }
@@ -524,7 +527,10 @@
     if(Family)Family.beforeChange(function(){if(busy)return false;persistDraft();dirty=false;saveFeedback='';++epoch;return true;});
     window.addEventListener('kb-child-change',function(){ready=false;recordsLoaded=false;connect();});
     window.addEventListener('kb-family-updated',updateControls);
-    $('#btnForce').addEventListener('click', function () { action('/api/force', '已通知电视弹出练习题。'); });
+    $('#btnForce').addEventListener('click', function () {
+      if (demo || !window.KBQuickSetup) { message('请连接电视后再验机。', true); return; }
+      window.KBQuickSetup.testQuiz(function (text, error) { message(text, error); });
+    });
     $('#btnGuardToggle').addEventListener('click', function () { if (guardStatus) changeGuard(!guardStatus.enabled); });
     $('#btnGuardRecover').addEventListener('click', function () { changeGuard(true); });
     var armed = false;

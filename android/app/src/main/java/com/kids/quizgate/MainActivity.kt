@@ -127,9 +127,9 @@ class MainActivity : Activity() {
     private fun returnToTV() {
         if (FamilyStore.ids(Prefs.tv(this)).any { FamilyStore.hasWork(Prefs.tv(this), it) }) {
             startActivity(Intent(this, GateActivity::class.java).putExtra(GateActivity.EXTRA_PLAY, true))
-        } else {
-            startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish()
-        }
+        } else if (HomeLauncherMode.openTelevisionHome(this)) {
+            finish()
+        } else android.widget.Toast.makeText(this, "暂时找不到电视桌面，请家长检查默认桌面设置", android.widget.Toast.LENGTH_LONG).show()
     }
     private fun showPairing() {
         val origin = DeviceHealth.origin(this)

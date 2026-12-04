@@ -3,6 +3,12 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def releaseKeystore = providers.environmentVariable('KB_RELEASE_KEYSTORE').orNull
+def releaseStorePassword = providers.environmentVariable('KB_RELEASE_STORE_PASSWORD').orNull
+def releaseKeyAlias = providers.environmentVariable('KB_RELEASE_KEY_ALIAS').orNull
+def releaseKeyPassword = providers.environmentVariable('KB_RELEASE_KEY_PASSWORD').orNull
+def hasReleaseSigning = [releaseKeystore, releaseStorePassword, releaseKeyAlias, releaseKeyPassword].every { it }
+
 android {
     buildFeatures { buildConfig true }
     namespace 'com.kids.quizgate'
@@ -13,12 +19,25 @@ android {
         applicationId project.hasProperty('kbAuthTest') ? "com.kids.quizgate.logintest" : "com.kids.quizgate"
         minSdk 24            // Android 7.0，电视盒子基本都够
         targetSdk 34
-        versionCode 156
-        versionName "5.64.0"
+        versionCode 157
+        versionName "5.64.1"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            familyRelease {
+                storeFile file(releaseKeystore)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (hasReleaseSigning) signingConfig signingConfigs.familyRelease
+            debuggable false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -48,67 +67,26 @@ dependencies {
     implementation 'androidx.media3:media3-datasource-okhttp:1.4.1'
 }
 
-
-// ---------------------------------------------------------------------------
-// 编译完自动把 APK 拷一份出去
-//
-// 默认保存在工程 android/dist/；共享盘仅在显式指定 -PkbApkCopyDir=Z:/ 时额外导出。
-// 部署包与便于查找的安装文件由 tools/Pack-TV.ps1 保存到项目交付文件/当前版本。
-//
-// 为什么放在构建里：每次编译完手动拷一遍是典型的「这次忘了」来源。
-// 可选导出目录未挂载时不影响工程内产物。
-// ---------------------------------------------------------------------------
+// Delivery requires a signed release. Debug builds are for development.
 def apkCopyDir = project.findProperty('kbApkCopyDir')
 def apkCopyName = project.findProperty('kbApkCopyName') ?: "成长冒险岛-v${android.defaultConfig.versionName}.apk"
 
 tasks.register('copyApkOut') {
-    dependsOn ':settings-bridge:assembleDebug'
+    dependsOn 'assembleRelease'
     doLast {
-        if (project.hasProperty('kbAuthTest')) return
-        def src = layout.buildDirectory.file('outputs/apk/debug/app-debug.apk').get().asFile
-        if (!src.exists()) {
-            logger.warn('[copyApkOut] 没找到 APK，跳过')
-            return
+        if (project.hasProperty('kbAuthTest') || !hasReleaseSigning) {
+            throw new GradleException('请使用正式应用 ID 和 KB_RELEASE_* 签名配置生成交付包。')
         }
-        def targets = [new File(rootProject.projectDir, 'dist/' + apkCopyName)]
-        def dstDir = apkCopyDir ? new File(apkCopyDir as String) : null
-        if (dstDir != null) {
-            if (dstDir.exists()) targets << new File(dstDir, apkCopyName as String)
-            else logger.warn("[copyApkOut] 可选导出目录不存在，跳过：${dstDir}")
-        }
+        def src = layout.buildDirectory.file('outputs/apk/release/app-release.apk').get().asFile
+        if (!src.isFile()) throw new GradleException('没有找到已签名的正式 APK。')
 
-        targets.each { dst ->
-            try {
-                dst.parentFile.mkdirs()
-                src.withInputStream { ins ->
-                    dst.withOutputStream { outs ->
-                        outs << ins
-                    }
-                }
-                logger.lifecycle("[copyApkOut] 已拷贝 → ${dst}（${String.format('%.2f', src.length() / 1024 / 1024)} MB）")
-            } catch (Exception e) {
-                logger.warn("[copyApkOut] 拷贝失败（不影响编译）：${e.message}")
-            }
-        }
-        def bridge = new File(rootProject.projectDir, 'settings-bridge/build/outputs/apk/debug/settings-bridge-debug.apk')
-        if (bridge.exists()) {
-            def folders = [new File(rootProject.projectDir, 'dist')]
-            if (dstDir != null && dstDir.exists()) folders << dstDir
-            folders.each { folder ->
-                try {
-                    def dst = new File(folder, '闸门后台许可-debug.apk')
-                    folder.mkdirs()
-                    bridge.withInputStream { ins -> dst.withOutputStream { outs -> outs << ins } }
-                    logger.lifecycle("[copyApkOut] 已拷贝后台许可组件 → ${dst}")
-                } catch (Exception e) { logger.warn("[copyApkOut] 后台许可组件拷贝失败：${e.message}") }
-            }
+        def targets = [new File(rootProject.projectDir, 'dist')]
+        if (apkCopyDir) targets << new File(apkCopyDir as String)
+        targets.each { target ->
+            def dst = new File(target, apkCopyName)
+            java.nio.file.Files.createDirectories(target.toPath())
+            java.nio.file.Files.copy(src.toPath(), dst.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            logger.lifecycle("安装包已生成：${dst}")
         }
     }
-}
-
-// 用 configureEach 而不是 tasks.named：
-// AGP 是延迟注册变体任务的，脚本跑到这一行时 assembleDebug 还不存在，
-// 直接 named 会报「Task with name 'assembleDebug' not found」。
-tasks.matching { it.name == 'assembleDebug' }.configureEach {
-    finalizedBy 'copyApkOut'
 }
